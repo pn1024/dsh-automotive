@@ -2443,7 +2443,7 @@ function BrandStrip(props) {
                       type: 'button', className: 'ap-ctl',
                       style: { marginLeft: 'auto', borderColor: 'rgba(34,211,238,.45)', color: '#67e8f9' },
                       onClick: () => setView({ kind: 'overseasPage' })
-                    }, '打开海外市场 ↗')))(),
+                    }, '打开海外市场 ↗'))),
 
                 (() => {
                   const financials = data.financials || {}
