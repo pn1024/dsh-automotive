@@ -1868,9 +1868,9 @@ function BrandStrip(props) {
                   const layers = analysis && analysis.layers ? analysis.layers : null
                   if (!layers) return null
                   const groups = [
-                    { key: 'macro', label: '宏观', sub: '全国政策供给', rows: (layers.macro && layers.macro.findings) || [] },
-                    { key: 'meso', label: '中观', sub: '市场与区域结构', rows: (layers.meso && layers.meso.findings) || [] },
-                    { key: 'micro', label: '微观', sub: '企业与条款证据', rows: (layers.micro && layers.micro.findings) || [] }
+                    { key: 'macro', label: '宏观', sub: (layers.macro && layers.macro.object) || '总量与政策环境', question: (layers.macro && layers.macro.question) || '', metrics: (layers.macro && layers.macro.metrics) || '', rows: (layers.macro && layers.macro.findings) || [] },
+                    { key: 'meso', label: '中观', sub: (layers.meso && layers.meso.object) || '产业与市场结构', question: (layers.meso && layers.meso.question) || '', metrics: (layers.meso && layers.meso.metrics) || '', rows: (layers.meso && layers.meso.findings) || [] },
+                    { key: 'micro', label: '微观', sub: (layers.micro && layers.micro.object) || '企业与条款', question: (layers.micro && layers.micro.question) || '', metrics: (layers.micro && layers.micro.metrics) || '', rows: (layers.micro && layers.micro.findings) || [] }
                   ]
                   const total = groups.reduce((sum, group) => sum + group.rows.length, 0)
                   if (total === 0) return null
@@ -1905,6 +1905,10 @@ function BrandStrip(props) {
                         h('span', { style: { fontSize: 12, fontWeight: 700, color: '#eaf6ff' } }, group.label),
                         h('span', { style: { fontSize: 9.5, color: '#6f88ab' } }, group.sub),
                         h('span', { className: 'ap-tag ap-mono', style: { marginLeft: 'auto' } }, group.rows.length + ' 条')),
+                      group.question
+                        ? h('div', { style: { fontSize: 9.5, color: '#7c9bc4', lineHeight: 1.55, marginBottom: 5 }, title: group.metrics ? '指标口径：' + group.metrics : undefined },
+                          group.question)
+                        : null,
                       group.rows.length === 0
                         ? h('div', { style: { fontSize: 10.5, color: '#5d7593' } }, '本期无结论')
                         : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 240, overflowY: 'auto', paddingRight: 2 } },
@@ -1912,12 +1916,12 @@ function BrandStrip(props) {
 
                   return h('div', { className: 'ap-card' },
                     h('div', { className: 'ap-card-head' },
-                      h('span', { className: 'ap-card-title' }, '三层分析 · 宏观 / 中观 / 微观'),
+                      h('span', { className: 'ap-card-title' }, '三层分析 · 按分析对象分层'),
                       h('span', { className: 'ap-card-sub' }, total + ' 条结论 · 每条可追溯到证据')),
                     h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 } },
                       groups.map(renderGroup)),
                     h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
-                      '宏观看政策供给，中观看市场与区域结构，微观看企业与条款。点证据编号可穿透到原文或数据来源；结论由规则引擎生成，不含模型推断。')
+                      '宏观=总量与政策环境，中观=产业与市场结构，微观=企业与条款；行政层级不作为分层依据。点证据编号可穿透到原文或数据来源；结论由规则引擎生成，不含模型推断。')
                   )
                 })(),
 

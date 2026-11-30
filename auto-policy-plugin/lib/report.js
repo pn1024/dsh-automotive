@@ -3,9 +3,9 @@ import { percent, thousands } from './indicators.js?v=20261130a'
 const REQUIRED_SECTIONS = [
   '## 一、执行摘要',
   '## 二、关键指标',
-  '## 三、宏观：全国政策证据',
-  '## 四、中观：区域与市场结构',
-  '## 五、微观：品牌与条款证据',
+  '## 三、宏观：总量与政策环境',
+  '## 四、中观：产业与市场结构',
+  '## 五、微观：企业与条款',
   '## 六、品牌专项',
   '## 七、资本市场映射',
   '## 八、研究边界与跟踪清单',
@@ -109,8 +109,18 @@ export function renderReport(analysis, extras = {}) {
   if (hasNumber(sales?.momNational)) lines.push(`全国乘用车零售环比 ${percent(sales.momNational)}，按相邻两个同源月份计算。〔D-SALES-CN-${month}〕`)
   lines.push('')
 
-  // 三、宏观：先列政策证据，再讲结构。
-  lines.push('## 三、宏观：全国政策证据')
+  // 三、宏观：总量与政策环境
+  lines.push('## 三、宏观：总量与政策环境')
+  lines.push('')
+  lines.push('')
+  table(lines, ['层次', '分析对象', '回答的问题', '主要指标'], [
+    ['宏观', layers.macro?.object ?? '总量与政策环境', layers.macro?.question ?? '政策环境是松还是紧，方向往哪走？', layers.macro?.metrics ?? '政策强度、条数、工具结构、顶层战略'],
+    ['中观', layers.meso?.object ?? '产业与市场结构', layers.meso?.question ?? '行业景气与竞争结构怎么变？', layers.meso?.metrics ?? '销量、渗透率、集中度、车型结构'],
+    ['微观', layers.micro?.object ?? '企业与条款', layers.micro?.question ?? '谁会受影响，影响落在哪一条？', layers.micro?.metrics ?? '企业财务、企业官方数据、条款']
+  ])
+  lines.push('三层按分析对象划分，不按政策行政层级划分：同一份国家级文件也可能落到微观层，只要它讲的是具体企业和条款。')
+  lines.push('')
+  lines.push('> ' + `本层回答：${layers.macro?.question ?? '政策环境是松还是紧，方向往哪走？'}　口径：${layers.macro?.metrics ?? '政策强度、政策条数与层级、工具结构、顶层战略'}。宏观层看的是政策与总量环境，不展开企业细节；行政层级只是政策属性，不决定它归入哪一层。`)
   lines.push('')
   if (evidenceIndex.length > 0) {
     table(lines, ['发布日期', '政策', '发布机构', '工具', '原文'], evidenceIndex.slice(0, 10).map((policy) => [
@@ -163,8 +173,10 @@ export function renderReport(analysis, extras = {}) {
     lines.push('')
   }
 
-  // 四、中观：有区域证据才写区域，没区域销量不填数字。
-  lines.push('## 四、中观：区域与市场结构')
+  // 四、中观：产业与市场结构
+  lines.push('## 四、中观：产业与市场结构')
+  lines.push('')
+  lines.push('> ' + `本层回答：${layers.meso?.question ?? '行业景气与竞争结构怎么变？'}　口径：${layers.meso?.metrics ?? '销量、渗透率、集中度、车型结构、区域政策密度'}。中观层看行业与市场结构，不评价单个企业经营优劣；品牌的经营细节放到微观层。`)
   lines.push('')
   findings(lines, layers.meso.findings)
   if (regionStats) {
@@ -183,9 +195,12 @@ export function renderReport(analysis, extras = {}) {
     ])
   }
 
-  // 五、微观：品牌份额 + 条款原文定位。
-  lines.push('## 五、微观：品牌与条款证据')
+  // 五、微观：企业与条款
+  lines.push('## 五、微观：企业与条款')
   lines.push('')
+  lines.push('> ' + `本层回答：${layers.micro?.question ?? '谁会受影响，影响落在哪一条？'}　口径：${layers.micro?.metrics ?? '上市车企营收与毛利率、奇瑞官方数据、条款级作用对象与方向'}。微观层看单个企业与具体条款，不做行业总量判断；同一政策的多个条款已合并到一行。`)
+  lines.push('')
+  findings(lines, layers.micro.findings)
   if (brands?.rows?.length > 0) {
     const withYoy = brands.rows.some((row) => hasNumber(row.yoy))
     table(lines, ['品牌', '零售（辆）', '全国份额', ...(withYoy ? ['同比'] : []), '证据'], brands.rows.map((row) => [
