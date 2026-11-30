@@ -233,7 +233,7 @@ window.__ModuleLoader__.load({
 .ap-clause { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: start; padding: 7px 0; border-bottom: 1px dashed rgba(90,150,220,.14); }
 .ap-clause > * { min-width: 0; }
 .ap-clause .ap-tag { white-space: nowrap; }
-.ap-clause-policy { display: block; width: 100%; max-width: 100%; border: 0; background: transparent; padding: 0; text-align: left; font-size: 11px; font-weight: 600; color: #dbeafe; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.ap-clause-policy { display: -webkit-box; width: 100%; max-width: 100%; border: 0; background: transparent; padding: 0; text-align: left; font-size: 11px; font-weight: 600; color: #dbeafe; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; word-break: break-word; line-height: 1.5; cursor: pointer; }
 .ap-clause-policy:hover { color: #67e8f9; }
 .ap-clause-text { font-size: 10.5px; color: #8aa0c0; margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; cursor: pointer; word-break: break-word; }
 .ap-clause-text[data-open="true"] { -webkit-line-clamp: unset; display: block; }
@@ -332,6 +332,26 @@ a.ap-quote-link:hover { color: #22d3ee; border-bottom-color: #22d3ee; }
     const LIME = '#a3e635'
     const ROSE = '#fb7185'
     const AMBER = '#f59e0b'
+
+    /**
+     * 列表里的标题太长的，往往是因为前面排了一串联合发文部委（最长见过 108 字）。
+     * 这里在显示时只保留《文件名》部分；完整标题仍放在 title 属性与详情页里。
+     */
+    const displayPolicyTitle = (title) => {
+      const text = String(title ?? '')
+      if (text.length <= 46) return text
+      const bracket = text.indexOf('《')
+      if (bracket > 10) return text.slice(bracket)
+      const about = text.indexOf('关于')
+      if (about > 10) return text.slice(about)
+      // 「中华人民共和国工业和信息化部 交通运输部 …」这类纯部委串起头的标题，去掉前半段部委名
+      const parts = text.split(/\s+/)
+      if (parts.length > 2 && /部$|局$|委$|院$|会$|总局$|署$/.test(parts[0])) {
+        const fromMatter = parts.findIndex((part) => /关于|印发|公告|通知|办法|方案|规定|意见|细则/.test(part))
+        if (fromMatter > 0) return parts.slice(fromMatter).join(' ')
+      }
+      return text
+    }
 
     const DIRECTION = {
       positive: { label: '利好', tone: 'up', color: LIME },
@@ -2123,17 +2143,18 @@ function BrandStrip(props) {
                       return h('div', { className: 'ap-clauses', style: { maxHeight: 420, overflowY: 'auto', paddingRight: 4 } },
                         visible.map((policy) =>
                           h('div', { className: 'ap-clause', key: policy.id },
-                            h('span', { className: 'ap-tag' }, policy.levelName),
+                            h('div', { style: { display: 'flex', flexDirection: 'column', gap: 3, alignItems: 'flex-start' } },
+                              h('span', { className: 'ap-tag' }, policy.levelName),
                               policy.direction === 'positive'
                                 ? h('span', { className: 'ap-tag', 'data-tone': 'up', title: '按正文措辞判定的方向' }, '利好')
                                 : policy.direction === 'negative'
                                   ? h('span', { className: 'ap-tag', 'data-tone': 'down', title: '按正文措辞判定的方向' }, '约束')
-                                  : null,
+                                  : null),
                             h('div', { style: { minWidth: 0 } },
                               h('button', {
                                 type: 'button', className: 'ap-clause-policy ap-link', title: policy.title,
                                 onClick: () => openPolicy(policy.id)
-                              }, policy.title),
+                              }, displayPolicyTitle(policy.title)),
                               h('div', { className: 'ap-clause-text' },
                                 policy.publishDate + ' · ' + (policy.issuer || '未标注机构') +
                                 (policy.tools && policy.tools.length ? ' · ' + policy.tools.join('/') : ''))),
