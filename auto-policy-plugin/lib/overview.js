@@ -244,6 +244,7 @@ export function buildOverview(library, { month, region, brand } = {}) {
     })(),
     overseas: library.overseas,
     overseasFactories: library.overseasFactories,
+    globalBrands: library.globalBrands,
     overseasSales: library.overseasSales,
     modelMonthly: library.modelMonthly,
     // 近三个月工具结构：单月可能只有一两条政策，用一个窗口才看得出结构

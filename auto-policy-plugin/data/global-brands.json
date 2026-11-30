@@ -1,0 +1,54 @@
+{
+  "dataset": {
+    "name": "全球车企销量与份额",
+    "updatedAt": "2026-11-30",
+    "note": "按车企集团口径的全球份额与销量，非单一品牌。份额来自乘联会崔东树口径的 2026 年上半年世界销量份额榜；销量来自各集团公布的 2025 年全球销量。两期口径不同，不能直接相加对比。"
+  },
+  "periods": [
+    {
+      "period": "2026-H1",
+      "label": "2026 年上半年 · 世界销量份额",
+      "metric": "share",
+      "unit": "%",
+      "chinaTotalShare": 13.5,
+      "chinaShareOfWorld": 31,
+      "rows": [
+        { "rank": 1, "group": "丰田", "origin": "日本", "share": 11.0 },
+        { "rank": 2, "group": "大众集团", "origin": "德国", "share": 8.1 },
+        { "rank": 3, "group": "现代起亚", "origin": "韩国", "share": 7.6 },
+        { "rank": 4, "group": "Stellantis", "origin": "欧洲", "share": 6.0 },
+        { "rank": 5, "group": "雷诺日产", "origin": "法国/日本", "share": 5.4 },
+        { "rank": 6, "group": "比亚迪", "origin": "中国", "share": 4.8 },
+        { "rank": 7, "group": "吉利集团", "origin": "中国", "share": 4.6 },
+        { "rank": 8, "group": "通用汽车", "origin": "美国", "share": 4.5 },
+        { "rank": 9, "group": "奇瑞集团", "origin": "中国", "share": 4.1 },
+        { "rank": 9, "group": "福特", "origin": "美国", "share": 4.1 }
+      ],
+      "sourceName": "大河财立方：2026 年上半年国际汽车集团世界销量份额榜（乘联会崔东树口径）",
+      "sourceUrl": "https://app.dahecube.com/nweb/wap/article.html?artid=282684",
+      "asOf": "2026-08-06"
+    },
+    {
+      "period": "2025",
+      "label": "2025 年全年 · 全球销量",
+      "metric": "sales",
+      "unit": "万辆",
+      "chinaTotalShare": null,
+      "chinaShareOfWorld": 31,
+      "rows": [
+        { "rank": 1, "group": "丰田", "origin": "日本", "sales": 1132 },
+        { "rank": 2, "group": "大众集团", "origin": "德国", "sales": 898.4 },
+        { "rank": 3, "group": "现代起亚", "origin": "韩国", "sales": 727 },
+        { "rank": 4, "group": "通用汽车", "origin": "美国", "sales": 618 },
+        { "rank": 5, "group": "Stellantis", "origin": "欧洲", "sales": 548 },
+        { "rank": 6, "group": "比亚迪", "origin": "中国", "sales": 460 },
+        { "rank": 7, "group": "上汽集团", "origin": "中国", "sales": 451 },
+        { "rank": 8, "group": "福特", "origin": "美国", "sales": 440 },
+        { "rank": 9, "group": "吉利控股", "origin": "中国", "sales": 412 }
+      ],
+      "sourceName": "新浪财经：全球十大车企揭晓，中企稳中有升（各集团公布口径）",
+      "sourceUrl": "https://finance.sina.com.cn/jjxw/2026-02-26/doc-inhpckas1556483.shtml",
+      "asOf": "2026-02-26"
+    }
+  ]
+}

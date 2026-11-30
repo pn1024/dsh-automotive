@@ -1450,6 +1450,7 @@ function BrandStrip(props) {
     /** 海外独立页面：地图、关税、产能、销量、全球口径全部放这里 */
     function OverseasPage(props) {
       const { data, onBack, tab, setTab, onPickCountry, brand } = props
+      const [globalPeriod, setGlobalPeriod] = useState('2026-H1')
       const overseas = data.overseas || {}
       const factories = (data.overseasFactories && data.overseasFactories.factories) || []
       const salesDoc = data.overseasSales || {}
@@ -1481,6 +1482,7 @@ function BrandStrip(props) {
       const codes = ['USD', 'EUR', 'JPY', 'GBP', 'BRL', 'THB', 'MXN', 'TRY', 'AUD', 'RUB']
       const fxChips = fx && fx.rates ? codes.filter((code) => fx.rates[code]).map((code) => ({ code, value: fx.rates[code] })) : []
       const fxStamp = fx && fx.asOf ? String(fx.asOf).slice(0, 10) : ''
+      const globalBrandDoc = data.globalBrands || null
 
       // 图表数据：市场销量、关税水平、工厂产能
       const marketBarRows = (() => {
@@ -1586,23 +1588,43 @@ function BrandStrip(props) {
           marketBarRows.length === 0
             ? h('div', { className: 'ap-empty' }, '暂无品牌销量数据。')
             : h(HBars, { rows: marketBarRows })),
-        OCard('海外品牌份额（全球口径）', '中国品牌合计 ÷ 该市场当月总注册量',
-          shareRows.length === 0
-            ? h('div', { className: 'ap-empty' }, '缺少市场总量，暂无法计算份额。')
-            : h('div', null,
-              h(HBars, { rows: shareRows }),
-              h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
-                '合计口径：已纳入统计的市场中国品牌共 ' + num(globalChina) + ' 辆，对应市场总量 ' + num(globalTotal) + ' 辆，' +
-                '整体份额 ' + (globalTotal > 0 ? Math.round((globalChina / globalTotal) * 1000) / 10 : '—') + '%。' +
-                '份额按各市场当月总量计算，不同市场月份可能不同。'))),
-        OCard('海外零售对比', '各市场中国品牌月度合计（有数据的月份才连线）',
-          marketSeriesRows.length === 0
-            ? h('div', { className: 'ap-empty' }, '暂无跨月数据。')
-            : h(MultiBrandChart, {
-              months: marketMonths,
-              rows: marketSeriesRows,
-              selected: marketSeriesRows.map((row) => row.brand)
-            })),
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 } },
+          OCard('全球车企销量份额', '按集团口径 · 可切换期间',
+            globalBrandDoc && globalBrandDoc.periods
+              ? h('div', null,
+                h('div', { style: { display: 'flex', gap: 6, marginBottom: 6 } },
+                  globalBrandDoc.periods.map((period) => h('button', {
+                    key: period.period,
+                    type: 'button',
+                    className: 'ap-ctl',
+                    style: {
+                      padding: '2px 8px',
+                      fontSize: 10,
+                      background: globalPeriod === period.period ? 'rgba(34,211,238,.16)' : 'transparent',
+                      borderColor: globalPeriod === period.period ? 'rgba(34,211,238,.55)' : 'rgba(120,180,255,.22)',
+                      color: globalPeriod === period.period ? '#67e8f9' : '#9db4d6'
+                    },
+                    onClick: () => setGlobalPeriod(period.period)
+                  }, period.label))),
+                h(HBars, {
+                  rows: (globalBrandDoc.periods.find((period) => period.period === globalPeriod) || globalBrandDoc.periods[0]).rows.map((row) => ({
+                    name: row.group,
+                    value: row.share !== undefined ? row.share : row.sales,
+                    display: row.share !== undefined ? row.share + '%' : num(row.sales) + ' 万辆'
+                  }))
+                }),
+                h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
+                  '中国车企在榜：比亚迪、吉利、奇瑞（2026H1 合计 13.5%）；中国汽车占世界份额约 31%。' +
+                  ' 份额与销量为两个口径，切换期间不可直接相减。'))
+              : h('div', { className: 'ap-empty' }, '暂无全球车企份额数据。')),
+          OCard('海外零售对比', '各市场中国品牌月度合计',
+            marketSeriesRows.length === 0
+              ? h('div', { className: 'ap-empty' }, '暂无跨月数据。')
+              : h(MultiBrandChart, {
+                months: marketMonths,
+                rows: marketSeriesRows,
+                selected: marketSeriesRows.map((row) => row.brand)
+              }))),
         OCard('各市场品牌明细', markets.length + ' 个市场', marketCards),
         OCard('市场总量（协会口径）', '只有总量、暂无分品牌',
           totals.map((row) => ORow(row.iso + row.month,

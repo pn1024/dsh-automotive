@@ -76,7 +76,8 @@ export function loadLibrary(dataDirInput) {
     fingerprint(path.join(dataDir, 'overseas.json')),
     fingerprint(path.join(dataDir, 'overseas-factories.json')),
     fingerprint(path.join(dataDir, 'overseas-sales.json')),
-    fingerprint(path.join(dataDir, 'world-map.json'))
+    fingerprint(path.join(dataDir, 'world-map.json')),
+    fingerprint(path.join(dataDir, 'global-brands.json'))
   ].join('|')
   const cached = cache.get(dataDir)
   if (cached && cached.stamp === stamp) return cached.library
@@ -119,6 +120,15 @@ export function loadLibrary(dataDirInput) {
     if (fs.existsSync(salesFile)) overseasSales = JSON.parse(fs.readFileSync(salesFile, 'utf8'))
   } catch {
     overseasSales = null
+  }
+
+  // 全球车企份额与销量：集团口径，人工维护
+  let globalBrands = null
+  try {
+    const globalFile = path.join(dataDir, 'global-brands.json')
+    if (fs.existsSync(globalFile)) globalBrands = JSON.parse(fs.readFileSync(globalFile, 'utf8'))
+  } catch {
+    globalBrands = null
   }
 
   // 生产口径：只有带官方 URL 的政策才算数。示例条目保留在文件中供开发对照，
@@ -203,6 +213,7 @@ export function loadLibrary(dataDirInput) {
     overseas,
     overseasFactories,
     overseasSales,
+    globalBrands,
     financials
   }
   cache.set(dataDir, { stamp, library })
