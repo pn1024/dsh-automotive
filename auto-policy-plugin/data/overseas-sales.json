@@ -14,15 +14,64 @@
       "sourceUrl": "https://www-lf.dongchedi.com/article/7626337075923092030",
       "verifiedAt": "2026-11-30",
       "brands": [
-        { "brand": "比亚迪", "sales": 16412, "share": 6.4, "yoy": 103.5, "rank": 5 },
-        { "brand": "奇瑞", "sales": 8770, "share": 3.4, "yoy": 126.5, "rank": 11 },
-        { "brand": "长城", "sales": 6600, "share": 2.6, "yoy": 233.2, "rank": null },
-        { "brand": "Omoda（奇瑞子品牌）", "sales": 1792, "share": 0.7, "yoy": null, "rank": 17 },
-        { "brand": "吉利", "sales": 1375, "share": 0.5, "yoy": null, "rank": null },
-        { "brand": "广汽", "sales": 694, "share": 0.3, "yoy": null, "rank": null },
-        { "brand": "Jaecoo（奇瑞子品牌）", "sales": 659, "share": null, "yoy": null, "rank": null },
-        { "brand": "捷途", "sales": 540, "share": null, "yoy": null, "rank": null }
-      ]
+        {
+          "brand": "比亚迪",
+          "sales": 16412,
+          "share": 6.4,
+          "yoy": 103.5,
+          "rank": 5
+        },
+        {
+          "brand": "奇瑞",
+          "sales": 8770,
+          "share": 3.4,
+          "yoy": 126.5,
+          "rank": 11
+        },
+        {
+          "brand": "长城",
+          "sales": 6600,
+          "share": 2.6,
+          "yoy": 233.2,
+          "rank": null
+        },
+        {
+          "brand": "Omoda（奇瑞子品牌）",
+          "sales": 1792,
+          "share": 0.7,
+          "yoy": null,
+          "rank": 17
+        },
+        {
+          "brand": "吉利",
+          "sales": 1375,
+          "share": 0.5,
+          "yoy": null,
+          "rank": null
+        },
+        {
+          "brand": "广汽",
+          "sales": 694,
+          "share": 0.3,
+          "yoy": null,
+          "rank": null
+        },
+        {
+          "brand": "Jaecoo（奇瑞子品牌）",
+          "sales": 659,
+          "share": null,
+          "yoy": null,
+          "rank": null
+        },
+        {
+          "brand": "捷途",
+          "sales": 540,
+          "share": null,
+          "yoy": null,
+          "rank": null
+        }
+      ],
+      "iso": "BR"
     }
   ],
   "companyOverseas": [

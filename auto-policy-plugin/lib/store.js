@@ -75,7 +75,8 @@ export function loadLibrary(dataDirInput) {
     fingerprint(path.join(dataDir, 'chery-official.json')),
     fingerprint(path.join(dataDir, 'overseas.json')),
     fingerprint(path.join(dataDir, 'overseas-factories.json')),
-    fingerprint(path.join(dataDir, 'overseas-sales.json'))
+    fingerprint(path.join(dataDir, 'overseas-sales.json')),
+    fingerprint(path.join(dataDir, 'world-map.json'))
   ].join('|')
   const cached = cache.get(dataDir)
   if (cached && cached.stamp === stamp) return cached.library

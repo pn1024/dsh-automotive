@@ -39,7 +39,37 @@
       "note": "2026 年 2 月起可按车型申请价格承诺＋配额豁免（首个获批为 Cupra Tavascan），中国车企可循同一路径申请。",
       "sourceName": "Reuters Factbox：EU tariffs on imports of China-made EVs",
       "sourceUrl": "https://za.investing.com/news/stock-market-news/factboxeu-tariffs-on-imports-of-chinamade-evs-4108709",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "isoList": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE"
+      ],
+      "iso": "EU"
     },
     {
       "market": "美国",
@@ -53,7 +83,11 @@
       "note": "中国自主品牌对美出口敞口很小（2024 年约 11 万辆、占总出口约 1.7%，且多为非中资品牌），美国不是主销方向。",
       "sourceName": "中信证券：美国挑起关税纠纷，汽车板块机大于危",
       "sourceUrl": "https://stock.jrj.com.cn/2025/04/21091349697969.shtml",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "US",
+      "isoList": [
+        "US"
+      ]
     },
     {
       "market": "巴西",
@@ -67,7 +101,11 @@
       "note": "零关税配额向本地组装倾斜，实际影响取决于是否本地化生产。",
       "sourceName": "AutoPapo：Tax on imported electric cars jumps to 35%",
       "sourceUrl": "https://autopapo.com/en/curta/tax-on-imported-electric-cars-jumps-to-35-but-there-is-a-loophole-for-chinese-cars/",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "BR",
+      "isoList": [
+        "BR"
+      ]
     },
     {
       "market": "土耳其",
@@ -81,7 +119,11 @@
       "note": "2024 年 7 月起提出本地建厂可豁免额外关税，比亚迪已在当地签约建厂。",
       "sourceName": "CNBC-e：土耳其对中国进口车加税",
       "sourceUrl": "https://www.cnbce.com/otomotiv/cinden-ithal-edilen-araclara-zam-yolda-h8196",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "TR",
+      "isoList": [
+        "TR"
+      ]
     },
     {
       "market": "印度",
@@ -95,7 +137,11 @@
       "note": "税率结构长期稳定，具体分档以印度海关税则为准，需按车型复核。",
       "sourceName": "印度中央间接税与海关委员会（CBIC）关税税则",
       "sourceUrl": "https://www.cbic.gov.in/entities/customs-tariff",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "IN",
+      "isoList": [
+        "IN"
+      ]
     }
   ],
   "exports": {

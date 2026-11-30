@@ -760,6 +760,11 @@ function createOverviewResource(config) {
         return jsonResponse(await buildReportPayload(config, url.searchParams))
       }
       // Word 版研究报告：直接返回 data/reports 下已生成的 docx
+      if (pathname.endsWith('/map')) {
+        const mapFile = path.join(resolveDataDir(config?.dataDir), 'world-map.json')
+        if (!fs.existsSync(mapFile)) return jsonResponse({ ok: false, error: 'map-not-built' }, 404)
+        return jsonResponse(JSON.parse(fs.readFileSync(mapFile, 'utf8')))
+      }
       if (pathname.endsWith('/report.docx')) {
         return serveReportDocx(config, url.searchParams.get('month'))
       }

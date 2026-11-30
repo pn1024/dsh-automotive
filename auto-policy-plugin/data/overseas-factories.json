@@ -16,7 +16,8 @@
       "note": "当前唯一已投产的海外全工艺工厂",
       "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
       "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "TH"
     },
     {
       "company": "比亚迪",
@@ -29,7 +30,8 @@
       "note": "规划长期扩至 50 万辆",
       "sourceName": "Motor Fan：中国 OEM 海外工厂一览",
       "sourceUrl": "https://motor-fan.jp/article/1630683/",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "UZ"
     },
     {
       "company": "比亚迪",
@@ -42,7 +44,8 @@
       "note": "与 Subang Smartpolitan 合作",
       "sourceName": "Motor Fan：中国 OEM 海外工厂一览",
       "sourceUrl": "https://motor-fan.jp/article/1630683/",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "ID"
     },
     {
       "company": "比亚迪",
@@ -55,7 +58,8 @@
       "note": "欧洲首个整车工厂，投产后欧洲出口成本结构改变",
       "sourceName": "爱集微：比亚迪回应海外布局",
       "sourceUrl": "https://www.laoyaoba.com/n/1115889",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "HU"
     },
     {
       "company": "比亚迪",
@@ -68,7 +72,8 @@
       "note": "接手原福特工厂",
       "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
       "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "BR"
     },
     {
       "company": "奇瑞",
@@ -81,7 +86,8 @@
       "note": "生产 S400／S700；欧洲运营中心与研究院同在巴塞罗那",
       "sourceName": "Gasgoo：Chery Globalization 3.0",
       "sourceUrl": "https://autonews.gasgoo.com/articles/news/chery-globalization-30-as-overseas-revenue-nears-70-chery-restructures-management-architecture-2109466815167426561",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "ES"
     },
     {
       "company": "奇瑞",
@@ -94,7 +100,8 @@
       "note": "利用日产一号产线，非股权投资",
       "sourceName": "36氪：中国车企全球抢工厂",
       "sourceUrl": "https://m.36kr.com/p/3867120921515272",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "GB"
     },
     {
       "company": "上汽",
@@ -107,7 +114,8 @@
       "note": "初始投资约 2 亿欧元，欧盟首个工厂",
       "sourceName": "36氪：中国车企全球抢工厂",
       "sourceUrl": "https://m.36kr.com/p/3867120921515272",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "ES"
     },
     {
       "company": "零跑",
@@ -120,7 +128,8 @@
       "note": "先组装后整车，本地化配套的一步",
       "sourceName": "红星新闻：中国车企扫货海外工厂",
       "sourceUrl": "https://www.163.com/dy/article/L09OTKV9051492T3.html",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "ES"
     },
     {
       "company": "小鹏",
@@ -133,7 +142,8 @@
       "note": "全球第三个本地化生产基地，首批 G6 下线",
       "sourceName": "36氪：中国车企全球抢工厂",
       "sourceUrl": "https://m.36kr.com/p/3867120921515272",
-      "verifiedAt": "2026-11-30"
+      "verifiedAt": "2026-11-30",
+      "iso": "MY"
     }
   ]
 }
