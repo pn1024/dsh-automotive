@@ -1449,11 +1449,30 @@ function BrandStrip(props) {
 
     /** 海外独立页面：地图、关税、产能、销量、全球口径全部放这里 */
     function OverseasPage(props) {
-      const { data, onBack, tab, setTab, onPickCountry } = props
+      const { data, onBack, tab, setTab, onPickCountry, brand } = props
       const overseas = data.overseas || {}
       const factories = (data.overseasFactories && data.overseasFactories.factories) || []
       const salesDoc = data.overseasSales || {}
-      const markets = [...(salesDoc.markets || [])].sort((a, b) => (a.month < b.month ? 1 : -1))
+      const marketsAll = [...(salesDoc.markets || [])].sort((a, b) => (a.month < b.month ? 1 : -1))
+      // 品牌家族匹配：顶部选中「奇瑞」时，海外也只显示奇瑞系（含子品牌与技术授权品牌）
+      const BRAND_FAMILY = {
+        奇瑞: /奇瑞|chery|omoda|jaecoo|exeed|星途|捷途|jetour|jeland|tenet/i,
+        比亚迪: /比亚迪|byd|denza|腾势|方程豹|仰望/i,
+        吉利: /吉利|geely|领克|lynk|极氪|zeekr|极星|polestar|smart|belgee|沃尔沃|volvo/i,
+        长城: /长城|gwm|哈弗|haval|欧拉|ora|魏牌|wey|坦克|tank/i,
+        长安: /长安|changan|深蓝|启源|阿维塔|avatr/i,
+        上汽: /上汽|名爵|mg|荣威|roewe|大通|maxus|五菱|wuling/i,
+        小鹏: /小鹏|xpeng/i,
+        零跑: /零跑|leapmotor/i
+      }
+      const familyPattern = BRAND_FAMILY[brand] || null
+      const matchBrand = (name) => (familyPattern ? familyPattern.test(String(name || '')) : true)
+      // 只保留该品牌家族相关的行；某市场若没有相关记录则整条去掉，避免留下空壳
+      const markets = marketsAll
+        .map((market) => ({ ...market, brands: (market.brands || []).filter((row) => matchBrand(row.brand)) }))
+        .filter((market) => !familyPattern || market.brands.length > 0)
+      const filteredCount = marketsAll.reduce((sum, market) => sum + (market.brands || []).length, 0) -
+        markets.reduce((sum, market) => sum + market.brands.length, 0)
       const totals = salesDoc.totals || []
       const companies = salesDoc.companyOverseas || []
       const gaps = salesDoc.gaps || []
@@ -1565,8 +1584,8 @@ function BrandStrip(props) {
         OCard('企业海外口径', companies.length + ' 条', companyCards))
 
       const globalRows = []
-      for (const market of markets) {
-        const list = market.topAll || []
+      for (const market of marketsAll) {
+        const list = (market.topAll || []).filter((row) => matchBrand(row.brand))
         for (const row of list) globalRows.push({ market: market.market, month: market.month, ...row })
       }
 
@@ -1600,6 +1619,7 @@ function BrandStrip(props) {
           h('button', { type: 'button', className: 'ap-ctl', onClick: onBack }, '← 返回国内'),
           h('span', { className: 'ap-card-title', style: { marginLeft: 8 } }, '海外市场研究'),
           h('span', { className: 'ap-card-sub', style: { marginLeft: 'auto' } },
+            (familyPattern ? '品牌筛选：' + brand + '（含子品牌/关联品牌，已过滤 ' + filteredCount + ' 条其他品牌）｜' : '') +
             markets.length + ' 个市场 · ' + tariffs.length + ' 个关税口径 · ' + factories.length + ' 处工厂')),
         tabBar,
         content)
@@ -2170,12 +2190,13 @@ function BrandStrip(props) {
             view.kind === 'overseasPage'
               ? h(OverseasPage, {
                 data,
+                brand,
                 tab: overseasTab,
                 setTab: setOverseasTab,
                 onBack: () => setView({ kind: 'overview' }),
                 onPickCountry: (iso, name) => setView({ kind: 'overseas', iso, name })
               })
-              :             view.kind === 'metric'
+              : view.kind === 'metric'
               ? h(MetricView, {
                 data,
                 view,
@@ -2324,13 +2345,30 @@ function BrandStrip(props) {
                       ? h(ShareLines, { series: data.salesSeries || [] })
                       : h('div', { className: 'ap-empty' }, '所选月份没有销量数据，无法绘制渗透率。请切换到有销量的月份（2026-01 起）。')
                   ),
+                  h('div', { className: 'ap-card' },
+                    h('div', { className: 'ap-card-head' },
+                      h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('brands') }, '品牌份额 TOP8 ↗'),
+                      h('span', { className: 'ap-card-sub' }, '红色=同比下滑'), h(SourceLink, { source: src.brands })
+                    ),
+                    h(HBars, { rows: brandRows })
+                  )
+                ),
+
+
+                  h('div', { className: 'ap-card' },
+                    h('div', { className: 'ap-card-head' },
+                      h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('policies') }, '政策工具结构 ↗'),
+                      h('span', { className: 'ap-card-sub' }, '近 3 个月 · 每政策只计一个主工具'), h(SourceLink, { source: src.policies })
+                    ),
+                    h(HBars, { rows: toolRows })
+                  ),
                   (() => {
                     const series = data.brandSeries
                     if (!series || !series.rows || series.rows.length === 0) return null
                     const rows = series.rows
                     // 默认选前 3 个品牌，用户可增减
                     const picks = brandPicks.length > 0 ? brandPicks : rows.slice(0, 3).map((row) => row.brand)
-                    return h('div', { className: 'ap-card' },
+                    return h('div', { className: 'ap-card', style: { gridColumn: '1 / -1' } },
                       h('div', { className: 'ap-card-head' },
                         h('span', { className: 'ap-card-title' }, '多品牌零售对比'),
                         h('span', { className: 'ap-card-sub' }, '近 ' + series.months.length + ' 个月 · 同一张图对比不同品牌')),
@@ -2351,21 +2389,6 @@ function BrandStrip(props) {
                         '按品牌月度零售量绘制；点上方品牌标签可增删，最多同时对比 8 个品牌。数据源：懂车帝零售榜。'))
                   })(),
 
-                  h('div', { className: 'ap-card' },
-                    h('div', { className: 'ap-card-head' },
-                      h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('policies') }, '政策工具结构 ↗'),
-                      h('span', { className: 'ap-card-sub' }, '近 3 个月 · 每政策只计一个主工具'), h(SourceLink, { source: src.policies })
-                    ),
-                    h(HBars, { rows: toolRows })
-                  ),
-                  h('div', { className: 'ap-card' },
-                    h('div', { className: 'ap-card-head' },
-                      h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('brands') }, '品牌份额 TOP8 ↗'),
-                      h('span', { className: 'ap-card-sub' }, '红色=同比下滑'), h(SourceLink, { source: src.brands })
-                    ),
-                    h(HBars, { rows: brandRows })
-                  )
-                ),
 
                 h(MarketCard, { market: data.market, source: src.market }),
 
