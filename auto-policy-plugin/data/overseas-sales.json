@@ -2,9 +2,108 @@
   "dataset": {
     "name": "海外市场销量",
     "updatedAt": "2026-11-30",
-    "note": "按市场维护的中国品牌月度销量。每条带市场月份、品牌明细、市场份额与来源链接；只收录可核到来源的数字，缺失就留空，不做插值。月度任务会提示补充当月数据。"
+    "note": "英国 SMMT、挪威 OFV 为自动采集（月度任务跑）；巴西为人工核对录入；其余市场缺口如实列出。只收录可核到来源的数字。"
   },
   "markets": [
+    {
+      "market": "挪威",
+      "iso": "NO",
+      "month": "2026-11",
+      "marketTotal": null,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "小鹏",
+          "sales": 72,
+          "share": 60,
+          "yoy": null
+        },
+        {
+          "brand": "比亚迪",
+          "sales": 47,
+          "share": 39,
+          "yoy": null
+        }
+      ],
+      "sourceName": "OFV：registreringsstatistikk（品牌注册量 Top 榜）",
+      "sourceUrl": "https://ofv.no/registreringsstatistikk",
+      "note": "仅覆盖 OFV 公布的品牌 Top 榜，未上榜的中国品牌不在统计内。",
+      "auto": true,
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "market": "英国",
+      "iso": "GB",
+      "month": "2026-10",
+      "marketTotal": null,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "比亚迪",
+          "sales": 6065,
+          "share": 4,
+          "yoy": 73.3
+        },
+        {
+          "brand": "奇瑞",
+          "sales": 3707,
+          "share": 2.4,
+          "yoy": 193.5
+        },
+        {
+          "brand": "吉利",
+          "sales": 2269,
+          "share": 1.5,
+          "yoy": 0
+        },
+        {
+          "brand": "长城",
+          "sales": 2,
+          "share": 0,
+          "yoy": -90
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 6089,
+          "share": 4,
+          "yoy": 113.6
+        },
+        {
+          "brand": "零跑",
+          "sales": 1773,
+          "share": 1.2,
+          "yoy": 107.1
+        },
+        {
+          "brand": "名爵（上汽）",
+          "sales": 7837,
+          "share": 5.1,
+          "yoy": 85.1
+        },
+        {
+          "brand": "Omoda（奇瑞）",
+          "sales": 3137,
+          "share": 2.1,
+          "yoy": 49.2
+        },
+        {
+          "brand": "极星（吉利）",
+          "sales": 864,
+          "share": 0.6,
+          "yoy": -30.8
+        },
+        {
+          "brand": "小鹏",
+          "sales": 330,
+          "share": 0.2,
+          "yoy": 120
+        }
+      ],
+      "sourceName": "SMMT：UK car registrations（月度品牌注册量）",
+      "sourceUrl": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
+      "auto": true,
+      "verifiedAt": "2026-11-30"
+    },
     {
       "market": "巴西",
       "month": "2026-03",
@@ -108,8 +207,8 @@
     }
   ],
   "gaps": [
-    "欧洲分国家注册量（德国 KBA、英国 SMMT、法国 PFA、挪威 OFV）未接入：各国披露格式与口径不同，需要逐国适配。",
-    "东南亚分国别销量（泰国、印尼、马来西亚）未接入：当地协会数据需付费或仅提供 PDF。",
+    "德国、法国、西班牙、意大利等欧洲分国注册量未接入：各国协会格式不同，KBA 需解析 xlsx，仍在评估。",
+    "泰国、印尼、马来西亚分国销量未接入：当地协会（GAIKINN/TAIA/MAA）数据需付费或仅提供 PDF。",
     "中东、澳洲未接入：市场规模较小，优先级低于欧洲与拉美。"
   ]
 }

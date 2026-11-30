@@ -2155,6 +2155,7 @@ function BrandStrip(props) {
                   const markets = (salesDoc && salesDoc.markets) || []
                   const companyRows = (salesDoc && salesDoc.companyOverseas) || []
                   const market = markets[0] || null
+  const marketList = [...markets].sort((a, b) => (a.month < b.month ? 1 : -1))
                   const codes = ['USD', 'EUR', 'JPY', 'GBP', 'BRL', 'THB', 'MXN', 'TRY', 'AUD', 'RUB']
                   const fxChips = fx && fx.rates ? codes.filter((code) => fx.rates[code]).map((code) => ({ code, value: fx.rates[code] })) : []
                   const stamp = fx && fx.asOf ? String(fx.asOf).slice(0, 10) : ''
@@ -2219,18 +2220,19 @@ function BrandStrip(props) {
                       }, row.company + ' ' + row.period + ' ' + num(row.value) + ' 辆')))
                     : null
 
-                  const marketRow = market
-                    ? h('div', null,
-                      h('div', { style: { fontSize: 10, color: '#7c9bc4', marginBottom: 4 } },
-                        market.market + ' ' + market.month + '：市场合计 ' + num(market.marketTotal) + ' 辆（同比 +' + market.marketYoY + '%）'),
-                      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
-                        market.brands.map((brand) => h('span', {
-                          key: brand.brand, className: 'ap-tag',
-                          'data-tone': brand.brand === '比亚迪' ? 'up' : undefined
-                        }, brand.brand + ' ' + num(brand.sales) + (brand.share ? '（' + brand.share + '%）' : '')))))
-                    : null
-
-                  const gapNote = salesDoc && salesDoc.gaps && salesDoc.gaps.length > 0
+                  const marketRow = marketList.length > 0
+    ? h('div', null,
+      marketList.map((item) => h('div', { key: item.market + item.month, style: { marginBottom: 6 } },
+        h('div', { style: { fontSize: 10, color: '#7c9bc4', marginBottom: 3 } },
+          item.market + ' ' + item.month + (item.marketTotal ? '：市场合计 ' + num(item.marketTotal) + ' 辆' : '') +
+          (item.marketYoY ? '（同比 +' + item.marketYoY + '%）' : '') + (item.auto ? ' · 自动采集' : '')),
+        h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
+          item.brands.map((brand) => h('span', {
+            key: brand.brand, className: 'ap-tag',
+            'data-tone': /比亚迪|奇瑞/.test(brand.brand) ? 'up' : undefined
+          }, brand.brand + ' ' + num(brand.sales) + (brand.share ? '（' + brand.share + '%）' : '')))))))
+    : null
+  const gapNote = salesDoc && salesDoc.gaps && salesDoc.gaps.length > 0
                     ? h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.65 } },
                       '未接入：' + salesDoc.gaps.map((item) => String(item).split('：')[0]).join('、') + '（口径与格式各不相同，需要逐国适配）')
                     : null
