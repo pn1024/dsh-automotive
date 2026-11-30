@@ -674,6 +674,9 @@ a.ap-quote-link:hover { color: #22d3ee; border-bottom-color: #22d3ee; }
           const response = await fetch(path + '?' + query, { credentials: 'same-origin', signal })
           if (!response.ok) {
             lastError = new Error('面板数据请求失败（HTTP ' + response.status + '）')
+            if (response.status === 404 || response.status === 401) {
+              lastError.hint = '宿主没找到插件的数据接口。通常是 DSH 重启后插件没有加载：在插件管理器把「汽车产业研究台」关闭再打开，然后刷新页面。'
+            }
             continue
           }
           const payload = await response.json()
@@ -1339,6 +1342,7 @@ function BrandStrip(props) {
       const [tick, setTick] = useState(0)
       const [data, setData] = useState(null)
       const [error, setError] = useState('')
+      const [errorHint, setErrorHint] = useState('')
       const [loading, setLoading] = useState(false)
       const [drag, setDrag] = useState({ x: 0, y: 0 })
       const [dragging, setDragging] = useState(false)
@@ -1396,6 +1400,7 @@ function BrandStrip(props) {
         inflight.current = controller
         setLoading(true)
         setError('')
+        setErrorHint('')
         loadOverview(month, region, brand, controller.signal)
           .then((payload) => {
             setData(payload)
@@ -1405,6 +1410,7 @@ function BrandStrip(props) {
           .catch((cause) => {
             if (cause && cause.name === 'AbortError') return
             setError(String((cause && cause.message) || cause))
+            setErrorHint(cause && cause.hint ? String(cause.hint) : '')
             setLoading(false)
           })
         return () => controller.abort()
@@ -1685,7 +1691,13 @@ function BrandStrip(props) {
 
           // 主体
           h('div', { className: 'ap-body' },
-            error ? h('div', { className: 'ap-card ap-error' }, h('div', { className: 'ap-empty ap-error' }, error)) : null,
+            error
+              ? h('div', { className: 'ap-card ap-error' },
+                h('div', { className: 'ap-empty ap-error', style: { lineHeight: 1.75 } }, String(error)),
+                errorHint ? h('div', { style: { fontSize: 10.5, color: '#8aa0c0', marginTop: 6, lineHeight: 1.7 } }, errorHint) : null,
+                h('div', { style: { display: 'flex', gap: 8, marginTop: 8 } },
+                  h('button', { type: 'button', className: 'ap-ctl', onClick: () => setTick((value) => value + 1) }, '重新加载')))
+              : null,
 
             loading && !data
               ? h('div', { className: 'ap-skeleton' }, h('div', { className: 'ap-sk', style: { height: 132 } }), h('div', { className: 'ap-sk' }))
