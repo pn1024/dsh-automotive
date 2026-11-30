@@ -259,7 +259,7 @@ export function renderReport(analysis, extras = {}) {
       lines.push('')
       for (const market of markets) {
         const totalText = market.marketTotal
-          ? `市场合计 ${thousands(market.marketTotal)} 辆${market.marketYoY === null || market.marketYoY === undefined ? '' : `（同比 +${market.marketYoY}%）`}`
+          ? `市场合计 ${thousands(market.marketTotal)} 辆${market.marketYoY === null || market.marketYoY === undefined ? '' : `（同比 ${market.marketYoY > 0 ? '+' : ''}${market.marketYoY}%）`}`
           : '市场合计未披露（该协会只公布品牌口径）'
         lines.push(`${market.market} ${market.month}：${totalText}。`)
         lines.push('')
@@ -267,8 +267,12 @@ export function renderReport(analysis, extras = {}) {
           brand.brand,
           thousands(brand.sales),
           brand.share === null || brand.share === undefined ? '—' : brand.share + '%',
-          brand.yoy === null || brand.yoy === undefined ? '—' : '+' + brand.yoy + '%'
+          brand.yoy === null || brand.yoy === undefined ? '—' : (brand.yoy > 0 ? '+' : '') + brand.yoy + '%'
         ]))
+        if (market.brands.some((brand) => brand.related)) {
+          lines.push('注：标注为「技术授权／参股」的关联品牌单列，不计入中国品牌合计；俄罗斯市场的 TENET（奇瑞技术授权）与 Belgee（吉利参股）属此类。')
+          lines.push('')
+        }
         lines.push('数据来源：' + market.sourceName + '（' + market.sourceUrl + '）。〔D-OSALES〕')
         lines.push('')
       }

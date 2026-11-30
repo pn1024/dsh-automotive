@@ -217,6 +217,66 @@
       "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
     },
     {
+      "market": "俄罗斯",
+      "iso": "RU",
+      "month": "2026-10",
+      "marketTotal": 132894,
+      "marketYoY": -19.8,
+      "sourceName": "Autostat／爱普搜：俄罗斯 2026 年 10 月乘用车品牌销量",
+      "sourceUrl": "https://apsoto.com/news/209777",
+      "crossCheckUrl": "https://www.gazeta.ru/auto/news/2026/11/05/29676385.shtml",
+      "auto": false,
+      "manual": true,
+      "verifiedAt": "2026-11-30",
+      "note": "TENET 为奇瑞技术授权的俄本土品牌、Belgee 为吉利参股的白俄品牌，均单列但不计入中国品牌合计。累计口径：前十合计 10 个月 110.07 万辆（同比 +3.7%）。",
+      "brands": [
+        {
+          "brand": "哈弗（长城）",
+          "sales": 16868,
+          "share": 12.7,
+          "yoy": -35.4
+        },
+        {
+          "brand": "吉利",
+          "sales": 7890,
+          "share": 5.9,
+          "yoy": -44.6
+        },
+        {
+          "brand": "长安",
+          "sales": 7706,
+          "share": 5.8,
+          "yoy": 21
+        },
+        {
+          "brand": "捷途（奇瑞）",
+          "sales": 3770,
+          "share": 2.8,
+          "yoy": 20.3
+        },
+        {
+          "brand": "JELAND（奇瑞系，俄合资）",
+          "sales": 3031,
+          "share": 2.3,
+          "yoy": null
+        },
+        {
+          "brand": "TENET（奇瑞技术授权，俄本土品牌）",
+          "sales": 15285,
+          "share": 11.5,
+          "yoy": 77.1,
+          "related": true
+        },
+        {
+          "brand": "Belgee（吉利参股，白俄品牌）",
+          "sales": 6341,
+          "share": 4.8,
+          "yoy": -41.2,
+          "related": true
+        }
+      ]
+    },
+    {
       "market": "巴西",
       "month": "2026-03",
       "marketTotal": 258357,
@@ -324,6 +384,7 @@
     "印尼 GAIKINDO、马来西亚 MAA、泰国 thaiauto：只公开年度或产销总量，品牌级数据需订阅，未接入。",
     "澳洲 FCAI VFACTS：完整报告需订阅，官网仅提供样例 PDF，未接入。",
     "中东（阿联酋、沙特）：统计门户不可达，未接入。",
+    "俄罗斯：AEB 已不再公布分品牌明细，品牌级需 Autostat Info / PPK 订阅；当前品牌数据按 Autostat 公开口径人工核录，每月需复核。",
     "以上市场如需品牌级数据，用 scripts/add-overseas-sales.mjs 按核实来源人工补录（必须带 source-url）。"
   ],
   "totals": [
@@ -338,6 +399,22 @@
       "auto": true,
       "verifiedAt": "2026-11-30",
       "note": "只有市场合计（Turismos），分品牌数据需订阅 ANFAC 报告。"
+    },
+    {
+      "market": "俄罗斯",
+      "iso": "RU",
+      "month": "2026-10",
+      "total": 136806,
+      "yoy": -19.9,
+      "aebTotal": 133824,
+      "ppkTotal": 136806,
+      "ytd": 1104797,
+      "ytdYoy": 1.1,
+      "sourceName": "AEB 月度新闻稿（PPK 口径）",
+      "sourceUrl": "https://aebrus.ru/upload/iblock/e64/EN-Car-Sales-in-October-2026.pdf",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "只有市场总量；AEB 自 2022 年后不再公布分品牌明细，品牌级数据需 Autostat Info / PPK 订阅。"
     }
   ]
 }

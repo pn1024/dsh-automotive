@@ -10,6 +10,7 @@
  *
  * 产出写入 data/overseas-sales.json 的 totals 数组：{market, iso, month, total, yoy, sourceName, sourceUrl, verifiedAt}
  */
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -96,7 +97,69 @@ async function driverES() {
   }
 }
 
-const DRIVERS = { ES: driverES }
+/**
+ * 俄罗斯 AEB：月度新闻稿 PDF 里只有市场总量（AEB 口径 / PPK 口径 / 同比 / 累计）。
+ * AEB 自 2022 年后不再公布分品牌明细，因此这里只取总量，品牌级缺口在 gaps 里说明。
+ */
+async function driverRU() {
+  const listUrl = 'https://aebrus.ru/en/media/press-releases/'
+  const response = await fetch(listUrl, { headers: { 'user-agent': UA, 'accept-language': 'en' }, signal: AbortSignal.timeout(40000) })
+  if (!response.ok) throw new Error('新闻稿列表 HTTP ' + response.status)
+  const html = await response.text()
+
+  // 取最新的英文版 Car-Sales PDF
+  const candidates = [...html.matchAll(/href="([^"]*EN-Car-Sales[^"]*\.pdf)"/gi)].map((match) => match[1])
+  if (candidates.length === 0) throw new Error('未找到英文销量 PDF')
+
+  const python = process.env.DSH_PYTHON || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe'
+  const cacheDir = path.join(DATA_DIR, 'raw', 'aeb')
+  fs.mkdirSync(cacheDir, { recursive: true })
+
+  let lastError = null
+  for (const href of candidates.slice(0, 3)) {
+    try {
+      const pdfUrl = href.startsWith('http') ? href : 'https://aebrus.ru' + href
+      const pdfResponse = await fetch(pdfUrl, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(60000) })
+      if (!pdfResponse.ok) throw new Error('PDF HTTP ' + pdfResponse.status)
+      const buffer = Buffer.from(await pdfResponse.arrayBuffer())
+      if (buffer.byteLength < 20000) throw new Error('PDF 过小')
+
+      const fileName = href.split('/').pop()
+      const pdfPath = path.join(cacheDir, fileName)
+      fs.writeFileSync(pdfPath, buffer)
+
+      const output = execFileSync(python, [path.join(HERE, 'aeb_totals.py'), '--pdf', pdfPath], {
+        encoding: 'utf8',
+        timeout: 120000,
+        env: { ...process.env, PYTHONIOENCODING: 'utf-8' }
+      })
+      const parsed = JSON.parse(output)
+      if (!parsed.month || !parsed.ppk) throw new Error('解析结果缺月份或总量')
+
+      return {
+        market: '俄罗斯',
+        iso: 'RU',
+        month: parsed.month,
+        total: parsed.ppk,
+        yoy: parsed.yoy,
+        aebTotal: parsed.aeb,
+        ppkTotal: parsed.ppk,
+        ytd: parsed.ytd,
+        ytdYoy: parsed.ytdYoy,
+        sourceName: 'AEB 月度新闻稿（PPK 口径）',
+        sourceUrl: pdfUrl,
+        auto: true,
+        verifiedAt: new Date().toISOString().slice(0, 10),
+        note: '只有市场总量；AEB 自 2022 年后不再公布分品牌明细，品牌级数据需 Autostat Info / PPK 订阅。'
+      }
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw lastError ?? new Error('所有候选 PDF 均失败')
+}
+
+const DRIVERS = { ES: driverES, RU: driverRU }
 
 const doc = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { dataset: {}, markets: [], totals: [], companyOverseas: [], gaps: [] }
 const totals = new Map((doc.totals ?? []).map((item) => [item.iso + '|' + item.month, item]))
@@ -107,7 +170,7 @@ for (const [iso, driver] of Object.entries(DRIVERS)) {
     const result = await driver()
     totals.set(result.iso + '|' + result.month, result)
     updated += 1
-    console.log(`✅ ${result.market} ${result.month}：乘用车注册 ${result.total} 辆${result.yoy === null ? '' : `（同比 ${result.yoy > 0 ? '+' : ''}${result.yoy}%）`}`)
+    console.log(`✅ ${result.market} ${result.month}：市场总量 ${result.total} 辆${result.yoy === null ? '' : `（同比 ${result.yoy > 0 ? '+' : ''}${result.yoy}%）`}${result.ytd ? `，累计 ${result.ytd} 辆` : ''}`)
   } catch (error) {
     console.log(`⚠️ ${iso} 抓取失败：${error.message}`)
   }

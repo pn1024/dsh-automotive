@@ -2229,7 +2229,7 @@ function BrandStrip(props) {
         h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
           item.brands.map((brand) => h('span', {
             key: brand.brand, className: 'ap-tag',
-            'data-tone': /比亚迪|奇瑞/.test(brand.brand) ? 'up' : undefined
+            'data-tone': brand.related ? undefined : /比亚迪|奇瑞/.test(brand.brand) ? 'up' : undefined
           }, brand.brand + ' ' + num(brand.sales) + (brand.share ? '（' + brand.share + '%）' : '') + (brand.ytd !== null && brand.ytd !== undefined ? ' · 累计 ' + num(brand.ytd) : '')))))))
     : null
   const totals = (salesDoc && salesDoc.totals) || []
