@@ -222,6 +222,40 @@ export function renderReport(analysis, extras = {}) {
         lines.push('')
       }
     }
+    const factories = (extras.overseasFactories && extras.overseasFactories.factories) || []
+    if (factories.length > 0) {
+      lines.push('### 海外产能布局')
+      lines.push('')
+      table(lines, ['企业', '国家', '城市', '名义年产能', '方式', '状态', '来源'], factories.map((row) => [
+        row.company,
+        row.country,
+        row.city && row.city !== '—' ? row.city : '—',
+        row.capacity ? thousands(row.capacity) + ' 辆' : '未披露',
+        row.mode,
+        row.status,
+        '[来源](' + row.sourceUrl + ')'
+      ]))
+      lines.push('说明：名义年产能为企业公开披露的目标产能，不等于实际产量；本地化方式决定关税与运费的实际影响。〔D-FACTORY〕')
+      lines.push('')
+    }
+    const overseasSales = extras.overseasSales
+    const markets = (overseasSales && overseasSales.markets) || []
+    if (markets.length > 0) {
+      lines.push('### 海外市场中国品牌销量')
+      lines.push('')
+      for (const market of markets) {
+        lines.push(market.market + ' ' + market.month + '：市场合计 ' + thousands(market.marketTotal) + ' 辆（同比 +' + market.marketYoY + '%）。')
+        lines.push('')
+        table(lines, ['品牌', '销量（辆）', '份额', '同比'], market.brands.map((brand) => [
+          brand.brand,
+          thousands(brand.sales),
+          brand.share === null || brand.share === undefined ? '—' : brand.share + '%',
+          brand.yoy === null || brand.yoy === undefined ? '—' : '+' + brand.yoy + '%'
+        ]))
+        lines.push('数据来源：' + market.sourceName + '（' + market.sourceUrl + '）。〔D-OSALES〕')
+        lines.push('')
+      }
+    }
     if (overseas.exports && overseas.exports.status === 'unavailable') {
       lines.push(`海外销量缺口：行业月度出口总量暂未接入（${overseas.exports.reason}）。企业层面可看奇瑞官方出口口径，已在品牌专项中单列，不做行业外推。〔D-EXPORT-GAP〕`)
       lines.push('')

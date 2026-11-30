@@ -1,0 +1,139 @@
+{
+  "dataset": {
+    "name": "海外产能布局",
+    "updatedAt": "2026-11-30",
+    "note": "人工维护的企业公开信息清单：每条带企业、国家、城市、年产能、状态、投产年份与来源链接。产能为公开披露的名义年产能，实际产量以企业月报为准。超过 120 天未复核会提示。"
+  },
+  "factories": [
+    {
+      "company": "比亚迪",
+      "country": "泰国",
+      "city": "罗勇",
+      "capacity": 150000,
+      "mode": "全工艺（DKD 起步）",
+      "status": "已投产",
+      "startYear": 2024,
+      "note": "当前唯一已投产的海外全工艺工厂",
+      "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
+      "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "比亚迪",
+      "country": "乌兹别克斯坦",
+      "city": "—",
+      "capacity": 50000,
+      "mode": "CKD（UzAuto 合资）",
+      "status": "已投产",
+      "startYear": 2024,
+      "note": "规划长期扩至 50 万辆",
+      "sourceName": "Motor Fan：中国 OEM 海外工厂一览",
+      "sourceUrl": "https://motor-fan.jp/article/1630683/",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "比亚迪",
+      "country": "印尼",
+      "city": "Subang",
+      "capacity": 150000,
+      "mode": "全工艺",
+      "status": "2026 量产",
+      "startYear": 2026,
+      "note": "与 Subang Smartpolitan 合作",
+      "sourceName": "Motor Fan：中国 OEM 海外工厂一览",
+      "sourceUrl": "https://motor-fan.jp/article/1630683/",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "比亚迪",
+      "country": "匈牙利",
+      "city": "塞格德",
+      "capacity": 200000,
+      "mode": "全工艺（BEV）",
+      "status": "2026 年四季度投产",
+      "startYear": 2026,
+      "note": "欧洲首个整车工厂，投产后欧洲出口成本结构改变",
+      "sourceName": "爱集微：比亚迪回应海外布局",
+      "sourceUrl": "https://www.laoyaoba.com/n/1115889",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "比亚迪",
+      "country": "巴西",
+      "city": "卡马萨里",
+      "capacity": 150000,
+      "mode": "SKD 起步、逐步本地化",
+      "status": "2026 投产",
+      "startYear": 2026,
+      "note": "接手原福特工厂",
+      "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
+      "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "奇瑞",
+      "country": "西班牙",
+      "city": "巴塞罗那",
+      "capacity": null,
+      "mode": "与 EV Motors 合资（原日产厂）",
+      "status": "2026-06 新产线启用",
+      "startYear": 2026,
+      "note": "生产 S400／S700；欧洲运营中心与研究院同在巴塞罗那",
+      "sourceName": "Gasgoo：Chery Globalization 3.0",
+      "sourceUrl": "https://autonews.gasgoo.com/articles/news/chery-globalization-30-as-overseas-revenue-nears-70-chery-restructures-management-architecture-2109466815167426561",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "奇瑞",
+      "country": "英国",
+      "city": "桑德兰",
+      "capacity": null,
+      "mode": "日产工厂代工（谅解备忘录）",
+      "status": "2027 财年起",
+      "startYear": 2027,
+      "note": "利用日产一号产线，非股权投资",
+      "sourceName": "36氪：中国车企全球抢工厂",
+      "sourceUrl": "https://m.36kr.com/p/3867120921515272",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "上汽",
+      "country": "西班牙",
+      "city": "费罗尔港",
+      "capacity": 120000,
+      "mode": "自建整车厂",
+      "status": "2028 投入运营",
+      "startYear": 2028,
+      "note": "初始投资约 2 亿欧元，欧盟首个工厂",
+      "sourceName": "36氪：中国车企全球抢工厂",
+      "sourceUrl": "https://m.36kr.com/p/3867120921515272",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "零跑",
+      "country": "西班牙",
+      "city": "马伦",
+      "capacity": null,
+      "mode": "与 Stellantis 合资电池组装",
+      "status": "2026-06 落成",
+      "startYear": 2026,
+      "note": "先组装后整车，本地化配套的一步",
+      "sourceName": "红星新闻：中国车企扫货海外工厂",
+      "sourceUrl": "https://www.163.com/dy/article/L09OTKV9051492T3.html",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "小鹏",
+      "country": "马来西亚",
+      "city": "马六甲",
+      "capacity": null,
+      "mode": "EPMB 工厂本地组装",
+      "status": "2026-06 投产",
+      "startYear": 2026,
+      "note": "全球第三个本地化生产基地，首批 G6 下线",
+      "sourceName": "36氪：中国车企全球抢工厂",
+      "sourceUrl": "https://m.36kr.com/p/3867120921515272",
+      "verifiedAt": "2026-11-30"
+    }
+  ]
+}

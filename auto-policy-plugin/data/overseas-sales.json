@@ -1,0 +1,66 @@
+{
+  "dataset": {
+    "name": "海外市场销量",
+    "updatedAt": "2026-11-30",
+    "note": "按市场维护的中国品牌月度销量。每条带市场月份、品牌明细、市场份额与来源链接；只收录可核到来源的数字，缺失就留空，不做插值。月度任务会提示补充当月数据。"
+  },
+  "markets": [
+    {
+      "market": "巴西",
+      "month": "2026-03",
+      "marketTotal": 258357,
+      "marketYoY": 40.8,
+      "sourceName": "懂车帝：巴西 2026 年 3 月销量报告",
+      "sourceUrl": "https://www-lf.dongchedi.com/article/7626337075923092030",
+      "verifiedAt": "2026-11-30",
+      "brands": [
+        { "brand": "比亚迪", "sales": 16412, "share": 6.4, "yoy": 103.5, "rank": 5 },
+        { "brand": "奇瑞", "sales": 8770, "share": 3.4, "yoy": 126.5, "rank": 11 },
+        { "brand": "长城", "sales": 6600, "share": 2.6, "yoy": 233.2, "rank": null },
+        { "brand": "Omoda（奇瑞子品牌）", "sales": 1792, "share": 0.7, "yoy": null, "rank": 17 },
+        { "brand": "吉利", "sales": 1375, "share": 0.5, "yoy": null, "rank": null },
+        { "brand": "广汽", "sales": 694, "share": 0.3, "yoy": null, "rank": null },
+        { "brand": "Jaecoo（奇瑞子品牌）", "sales": 659, "share": null, "yoy": null, "rank": null },
+        { "brand": "捷途", "sales": 540, "share": null, "yoy": null, "rank": null }
+      ]
+    }
+  ],
+  "companyOverseas": [
+    {
+      "company": "比亚迪",
+      "period": "2026-06",
+      "metric": "海外月销量",
+      "value": 160000,
+      "note": "首次突破 16 万辆；主要增量来自东南亚（泰国、印尼）、南美（巴西、墨西哥）、中东与澳洲",
+      "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
+      "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "比亚迪",
+      "period": "2026-H1",
+      "metric": "海外累计销量",
+      "value": 789000,
+      "yoy": 68,
+      "note": "全年海外目标上调至 150 万辆",
+      "sourceName": "爱集微：比亚迪回应海外布局",
+      "sourceUrl": "https://www.laoyaoba.com/n/1115889",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "company": "奇瑞",
+      "period": "2026-01~05",
+      "metric": "累计出口",
+      "value": 752800,
+      "note": "占集团总销量 68.38%，创中国车企同期出口纪录",
+      "sourceName": "AsiaEcon：Chery 全球制造网络",
+      "sourceUrl": "https://asiaeconnews.com/en/cherys-multi-point-playbook-weaving-a-global-manufacturing-network-through-system-export/",
+      "verifiedAt": "2026-11-30"
+    }
+  ],
+  "gaps": [
+    "欧洲分国家注册量（德国 KBA、英国 SMMT、法国 PFA、挪威 OFV）未接入：各国披露格式与口径不同，需要逐国适配。",
+    "东南亚分国别销量（泰国、印尼、马来西亚）未接入：当地协会数据需付费或仅提供 PDF。",
+    "中东、澳洲未接入：市场规模较小，优先级低于欧洲与拉美。"
+  ]
+}

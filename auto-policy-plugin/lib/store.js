@@ -73,7 +73,9 @@ export function loadLibrary(dataDirInput) {
     fingerprint(salesFile),
     fingerprint(path.join(dataDir, 'financials.json')),
     fingerprint(path.join(dataDir, 'chery-official.json')),
-    fingerprint(path.join(dataDir, 'overseas.json'))
+    fingerprint(path.join(dataDir, 'overseas.json')),
+    fingerprint(path.join(dataDir, 'overseas-factories.json')),
+    fingerprint(path.join(dataDir, 'overseas-sales.json'))
   ].join('|')
   const cached = cache.get(dataDir)
   if (cached && cached.stamp === stamp) return cached.library
@@ -100,6 +102,22 @@ export function loadLibrary(dataDirInput) {
     if (fs.existsSync(overseasFile)) overseas = JSON.parse(fs.readFileSync(overseasFile, 'utf8'))
   } catch {
     overseas = null
+  }
+
+  // 海外产能与海外销量：企业公开信息，人工维护，缺失时不影响主流程
+  let overseasFactories = null
+  let overseasSales = null
+  try {
+    const factoryFile = path.join(dataDir, 'overseas-factories.json')
+    if (fs.existsSync(factoryFile)) overseasFactories = JSON.parse(fs.readFileSync(factoryFile, 'utf8'))
+  } catch {
+    overseasFactories = null
+  }
+  try {
+    const salesFile = path.join(dataDir, 'overseas-sales.json')
+    if (fs.existsSync(salesFile)) overseasSales = JSON.parse(fs.readFileSync(salesFile, 'utf8'))
+  } catch {
+    overseasSales = null
   }
 
   // 生产口径：只有带官方 URL 的政策才算数。示例条目保留在文件中供开发对照，
@@ -182,6 +200,8 @@ export function loadLibrary(dataDirInput) {
     modelMonthly: salesLive ? salesDoc.modelMonthly ?? {} : {},
     cheryOfficial,
     overseas,
+    overseasFactories,
+    overseasSales,
     financials
   }
   cache.set(dataDir, { stamp, library })

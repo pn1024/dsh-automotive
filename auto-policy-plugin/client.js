@@ -1952,51 +1952,107 @@ function BrandStrip(props) {
                   )
                 })(),
 
-                (() => {
+                                (() => {
                   const overseas = data.overseas
                   if (!overseas) return null
                   const fx = overseas.fx
                   const tariffRows = overseas.tariffs || []
-                  const currencies = ['USD', 'EUR', 'JPY', 'GBP', 'BRL', 'THB', 'MXN', 'TRY', 'AUD', 'RUB']
-                  const fxChips = fx && fx.rates
-                    ? currencies.filter((code) => fx.rates[code]).map((code) => ({ code, value: fx.rates[code] }))
-                    : []
-                  const stamp = fx && fx.asOf ? new Date(fx.asOf).toISOString().slice(0, 10) : ''
+                  const factories = (data.overseasFactories && data.overseasFactories.factories) || []
+                  const salesDoc = data.overseasSales || null
+                  const markets = (salesDoc && salesDoc.markets) || []
+                  const companyRows = (salesDoc && salesDoc.companyOverseas) || []
+                  const market = markets[0] || null
+                  const codes = ['USD', 'EUR', 'JPY', 'GBP', 'BRL', 'THB', 'MXN', 'TRY', 'AUD', 'RUB']
+                  const fxChips = fx && fx.rates ? codes.filter((code) => fx.rates[code]).map((code) => ({ code, value: fx.rates[code] })) : []
+                  const stamp = fx && fx.asOf ? String(fx.asOf).slice(0, 10) : ''
+
+                  const head = h('div', { className: 'ap-card-head' },
+                    h('span', { className: 'ap-card-title' }, '海外市场 · 关税、产能与销量'),
+                    h('span', { className: 'ap-card-sub' }, '汇率每日 · 关税与产能按官方口径维护'))
+
+                  const fxRow = fxChips.length > 0
+                    ? h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 } },
+                      h('span', { style: { fontSize: 10, color: '#7c9bc4', alignSelf: 'center' } }, '1 CNY ='),
+                      fxChips.map((item) => h('span', {
+                        key: item.code, className: 'ap-tag ap-mono', title: '数据时间 ' + stamp
+                      }, item.code + ' ' + (item.value >= 100 ? Math.round(item.value) : item.value.toFixed(3)))))
+                    : h('div', { className: 'ap-empty' }, '汇率暂未取到（接口不可用时留空，不拿旧汇率冒充实时）。')
+
+                  const tariffTable = tariffRows.length > 0
+                    ? h('table', { className: 'ap-tbl' },
+                      h('thead', null, h('tr', null,
+                        h('th', null, '市场'), h('th', null, '措施'), h('th', null, '税率'),
+                        h('th', null, '生效'), h('th', null, '核验'), h('th', null, '来源'))),
+                      h('tbody', null, tariffRows.map((row) => h('tr', { key: row.market },
+                        h('td', null, row.market),
+                        h('td', null, row.measure),
+                        h('td', { className: 'ap-mono', style: { color: '#fda4af' } }, row.rate),
+                        h('td', { className: 'ap-mono' }, row.effectiveFrom || '—'),
+                        h('td', { className: 'ap-mono' }, row.verifiedAt || row.asOf || '—'),
+                        h('td', null, h('a', {
+                          className: 'ap-quote-link', href: row.sourceUrl, target: '_blank',
+                          rel: 'noopener noreferrer', title: row.sourceName
+                        }, '原文 ↗'))))))
+                    : h('div', { className: 'ap-empty' }, '暂无关税条目。')
+
+                  const factoryGrid = factories.length > 0
+                    ? h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6, marginBottom: 8 } },
+                      factories.slice(0, 8).map((row) => h('div', {
+                        key: row.company + row.country + row.city,
+                        style: {
+                          fontSize: 10, color: '#9db4d6', background: 'rgba(96,165,250,.05)',
+                          border: '1px solid rgba(120,180,255,.12)', borderRadius: 6, padding: '5px 7px', lineHeight: 1.55
+                        },
+                        title: (row.note || '') + '｜来源：' + row.sourceName
+                      },
+                      h('span', { style: { color: '#67e8f9', fontWeight: 600 } }, row.company),
+                      ' · ' + row.country + (row.city && row.city !== '—' ? ' ' + row.city : ''),
+                      h('div', { style: { color: '#8aa0c0' } },
+                        (row.capacity ? (row.capacity / 10000) + ' 万辆/年' : '产能未披露') + ' · ' + row.status))))
+                    : null
+
+                  const companyRow = companyRows.length > 0
+                    ? h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: market ? 8 : 0 } },
+                      companyRows.map((row) => h('span', {
+                        key: row.company + row.period, className: 'ap-tag ap-mono',
+                        title: (row.note || '') + '｜来源：' + row.sourceName
+                      }, row.company + ' ' + row.period + ' ' + num(row.value) + ' 辆')))
+                    : null
+
+                  const marketRow = market
+                    ? h('div', null,
+                      h('div', { style: { fontSize: 10, color: '#7c9bc4', marginBottom: 4 } },
+                        market.market + ' ' + market.month + '：市场合计 ' + num(market.marketTotal) + ' 辆（同比 +' + market.marketYoY + '%）'),
+                      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
+                        market.brands.map((brand) => h('span', {
+                          key: brand.brand, className: 'ap-tag',
+                          'data-tone': brand.brand === '比亚迪' ? 'up' : undefined
+                        }, brand.brand + ' ' + num(brand.sales) + (brand.share ? '（' + brand.share + '%）' : '')))))
+                    : null
+
+                  const gapNote = salesDoc && salesDoc.gaps && salesDoc.gaps.length > 0
+                    ? h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.65 } },
+                      '未接入：' + salesDoc.gaps.map((item) => String(item).split('：')[0]).join('、') + '（口径与格式各不相同，需要逐国适配）')
+                    : null
+
+                  const exportGap = overseas.exports && overseas.exports.status === 'unavailable'
+                    ? h('div', { style: { fontSize: 9.5, color: '#8aa0c0', marginTop: 8, lineHeight: 1.7 } },
+                      '数据缺口：行业月度出口总量暂未接入——' + overseas.exports.reason + ' 企业层面用奇瑞官方出口口径替代，不做行业外推。')
+                    : null
+
+                  const layoutHead = h('div', { style: { marginTop: 10, paddingTop: 8, borderTop: '1px dashed rgba(90,150,220,.18)' } },
+                    h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 5 } },
+                      h('span', { style: { fontSize: 11.5, fontWeight: 700, color: '#eaf6ff' } }, '海外布局与销量'),
+                      h('span', { style: { fontSize: 9.5, color: '#6f88ab' } },
+                        '工厂 ' + factories.length + ' 处 · 企业口径 ' + companyRows.length + ' 条')))
+
+                  const footer = h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
+                    '关税、产能、海外销量均为人工维护的公开信息清单，每条带来源与核验日期，超过 120 天未复核会提示；汇率来自公开接口，仅作换算参考。')
+
                   return h('div', { className: 'ap-card' },
-                    h('div', { className: 'ap-card-head' },
-                      h('span', { className: 'ap-card-title' }, '海外市场 · 关税与汇率'),
-                      h('span', { className: 'ap-card-sub' }, '汇率每日更新 · 关税按官方口径维护')),
-                    fxChips.length > 0
-                      ? h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 } },
-                        h('span', { style: { fontSize: 10, color: '#7c9bc4', alignSelf: 'center' } }, '1 CNY ='),
-                        fxChips.map((item) =>
-                          h('span', { key: item.code, className: 'ap-tag ap-mono', title: '数据时间 ' + stamp },
-                            item.code + ' ' + (item.value >= 100 ? Math.round(item.value) : item.value.toFixed(3)))))
-                      : h('div', { className: 'ap-empty' }, '汇率暂未取到（接口不可用时保留空值，不显示旧汇率冒充实时）。'),
-                    tariffRows.length > 0
-                      ? h('table', { className: 'ap-tbl' },
-                        h('thead', null, h('tr', null,
-                          h('th', null, '市场'), h('th', null, '措施'), h('th', null, '税率'),
-                          h('th', null, '生效'), h('th', null, '口径时间'), h('th', null, '来源'))),
-                        h('tbody', null, tariffRows.map((row) =>
-                          h('tr', { key: row.market },
-                            h('td', null, row.market),
-                            h('td', null, row.measure),
-                            h('td', { className: 'ap-mono', style: { color: '#fda4af' } }, row.rate),
-                            h('td', { className: 'ap-mono' }, row.effectiveFrom || '—'),
-                            h('td', { className: 'ap-mono' }, row.verifiedAt || row.asOf || '—'),
-                            h('td', null, h('a', {
-                              className: 'ap-quote-link', href: row.sourceUrl,
-                              target: '_blank', rel: 'noopener noreferrer', title: row.sourceName
-                            }, '原文 ↗'))))))
-                      : h('div', { className: 'ap-empty' }, '暂无关税条目。'),
-                    overseas.exports && overseas.exports.status === 'unavailable'
-                      ? h('div', { style: { fontSize: 9.5, color: '#8aa0c0', marginTop: 8, lineHeight: 1.7 } },
-                        '数据缺口：行业月度出口总量暂未接入——' + overseas.exports.reason +
-                        ' 奇瑞官方出口口径已单列在品牌专项里，可作企业层面的海外观察口径。')
-                      : null,
-                    h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
-                      '关税为人工维护清单，每条带来源与核验日期；超过 120 天未复核会提示。汇率来自公开接口，仅作换算参考。'))
+                    head, fxRow, tariffTable, exportGap,
+                    h('div', null, layoutHead, factoryGrid, companyRow, marketRow, gapNote),
+                    footer)
                 })(),
 
                 (() => {

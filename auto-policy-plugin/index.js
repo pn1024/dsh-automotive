@@ -383,6 +383,8 @@ function buildTools(ctx, config) {
         linkage: overview.linkage,
         recentPolicies: overview.recentPolicies,
         overseas: overview.overseas,
+        overseasFactories: overview.overseasFactories,
+        overseasSales: overview.overseasSales,
         salesMonths: lib.monthly.length,
         sourceHealth: readSourceHealth()
       })

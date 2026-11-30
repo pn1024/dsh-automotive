@@ -222,6 +222,8 @@ export function buildOverview(library, { month, region, brand } = {}) {
         .sort((a, b) => (a.publishDate < b.publishDate ? 1 : -1))
     })(),
     overseas: library.overseas,
+    overseasFactories: library.overseasFactories,
+    overseasSales: library.overseasSales,
     modelMonthly: library.modelMonthly,
     // 近三个月工具结构：单月可能只有一两条政策，用一个窗口才看得出结构
     recentToolMix: toolMix(
