@@ -274,6 +274,78 @@
           "yoy": -41.2,
           "related": true
         }
+      ],
+      "topAll": [
+        {
+          "brand": "拉达 LADA",
+          "sales": 29696,
+          "share": 22.3,
+          "yoy": -10.7,
+          "origin": "俄罗斯"
+        },
+        {
+          "brand": "哈弗 Haval",
+          "sales": 16868,
+          "share": 12.7,
+          "yoy": -35.4,
+          "origin": "中国（长城）"
+        },
+        {
+          "brand": "TENET",
+          "sales": 15285,
+          "share": 11.5,
+          "yoy": 77.1,
+          "origin": "俄本土（奇瑞技术授权）"
+        },
+        {
+          "brand": "吉利 Geely",
+          "sales": 7890,
+          "share": 5.9,
+          "yoy": -44.6,
+          "origin": "中国"
+        },
+        {
+          "brand": "长安 Changan",
+          "sales": 7706,
+          "share": 5.8,
+          "yoy": 21,
+          "origin": "中国"
+        },
+        {
+          "brand": "Belgee",
+          "sales": 6341,
+          "share": 4.8,
+          "yoy": -41.2,
+          "origin": "白俄（吉利参股）"
+        },
+        {
+          "brand": "丰田 Toyota",
+          "sales": 3958,
+          "share": 3,
+          "yoy": -5,
+          "origin": "日本"
+        },
+        {
+          "brand": "捷途 Jetour",
+          "sales": 3770,
+          "share": 2.8,
+          "yoy": 20.3,
+          "origin": "中国（奇瑞）"
+        },
+        {
+          "brand": "JELAND",
+          "sales": 3031,
+          "share": 2.3,
+          "yoy": null,
+          "origin": "俄中合资（奇瑞系）"
+        },
+        {
+          "brand": "马自达 Mazda",
+          "sales": 2714,
+          "share": 2,
+          "yoy": 152.2,
+          "origin": "日本"
+        }
       ]
     },
     {

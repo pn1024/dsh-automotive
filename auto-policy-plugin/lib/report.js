@@ -65,7 +65,7 @@ export function renderReport(analysis, extras = {}) {
 
   lines.push(`# 汽车政策与产业月度研究报告｜${month}`)
   lines.push('')
-  lines.push(`**研究范围**：${meta.regionName}｜**品牌专项**：${brandName}｜**数据引擎**：${meta.engine}`)
+  lines.push(`**研究范围**：${meta.regionName === '全国' ? '国内' : meta.regionName}｜**品牌专项**：${brandName}｜**数据引擎**：${meta.engine}`)
   lines.push(`**证据原则**：仅使用带官方原文的政策、公开销量榜与行情接口；未获取的数据不展示、不估算、不补写。`)
   lines.push(`**生成时间**：${meta.generatedAt}`)
   lines.push('')
@@ -80,7 +80,7 @@ export function renderReport(analysis, extras = {}) {
     summary.push(`**政策端**：本期窗口内没有核验到带官方原文的新政策，因此不作“政策加码/退坡”的判断。〔D-POLICY-${month}〕`)
   }
   if (national) {
-    summary.push(`**市场端**：全国乘用车零售 ${thousands(national.total)} 辆，新能源 ${thousands(national.nev)} 辆，渗透率 ${national.share}%；这是销量结构的直接观测，不用于反推单一政策的贡献。〔D-SALES-CN-${month}〕`)
+    summary.push(`**市场端**：国内乘用车零售 ${thousands(national.total)} 辆，新能源 ${thousands(national.nev)} 辆，渗透率 ${national.share}%；这是销量结构的直接观测，不用于反推单一政策的贡献。〔D-SALES-CN-${month}〕`)
   }
   if (brands?.rows?.length > 0) {
     const leader = brands.rows[0]
@@ -99,14 +99,14 @@ export function renderReport(analysis, extras = {}) {
   indicators.push(['有官方原文的政策', `${counts.total} 份`, '政策库筛选：sourceUrl 非空', `D-POLICY-${month}`])
   if (counts.total > 0) indicators.push(['政策强度 PSI', `${psi.current}`, '工具权重 × 层级系数 × 90 天新鲜度，0—100', `D-PSI-${month}`])
   if (national) {
-    indicators.push(['全国乘用车零售', `${thousands(national.total)} 辆`, '公开销量榜车型汇总', `D-SALES-CN-${month}`])
-    indicators.push(['全国新能源零售', `${thousands(national.nev)} 辆`, '纯电 + 插混 + 增程', `D-SALES-CN-${month}`])
-    indicators.push(['全国 NEV 渗透率', `${national.share}%`, '新能源零售 ÷ 乘用车零售', `D-SALES-CN-${month}`])
+    indicators.push(['国内乘用车零售', `${thousands(national.total)} 辆`, '公开销量榜车型汇总', `D-SALES-CN-${month}`])
+    indicators.push(['国内新能源零售', `${thousands(national.nev)} 辆`, '纯电 + 插混 + 增程', `D-SALES-CN-${month}`])
+    indicators.push(['国内 NEV 渗透率', `${national.share}%`, '新能源零售 ÷ 乘用车零售', `D-SALES-CN-${month}`])
   }
   if (brands?.rows?.length > 0) indicators.push(['品牌集中度 CR5', `${brands.cr5}%`, '前五品牌份额之和', `D-BRAND-${month}`])
-  if (brand?.latest) indicators.push([`${brandName}品牌份额`, `${brand.latest.share}%`, `${thousands(brand.latest.retail)} 辆 ÷ 全国乘用车零售`, `D-BRAND-${month}`])
+  if (brand?.latest) indicators.push([`${brandName}品牌份额`, `${brand.latest.share}%`, `${thousands(brand.latest.retail)} 辆 ÷ 国内乘用车零售`, `D-BRAND-${month}`])
   table(lines, ['指标', '本期值', '口径', '证据'], indicators)
-  if (hasNumber(sales?.momNational)) lines.push(`全国乘用车零售环比 ${percent(sales.momNational)}，按相邻两个同源月份计算。〔D-SALES-CN-${month}〕`)
+  if (hasNumber(sales?.momNational)) lines.push(`国内乘用车零售环比 ${percent(sales.momNational)}，按相邻两个同源月份计算。〔D-SALES-CN-${month}〕`)
   lines.push('')
 
   // 三、宏观：总量与政策环境
@@ -188,7 +188,7 @@ export function renderReport(analysis, extras = {}) {
     ])
   }
   if (hunan) {
-    table(lines, ['指标', '全国', '湖南'], [
+    table(lines, ['指标', '国内', '湖南'], [
       ['乘用车零售', `${thousands(national.total)} 辆`, `${thousands(hunan.total)} 辆`],
       ['新能源零售', `${thousands(national.nev)} 辆`, `${thousands(hunan.nev)} 辆`],
       ['NEV 渗透率', `${national.share}%`, `${hunan.share}%`]
@@ -291,7 +291,7 @@ export function renderReport(analysis, extras = {}) {
   findings(lines, layers.micro.findings)
   if (brands?.rows?.length > 0) {
     const withYoy = brands.rows.some((row) => hasNumber(row.yoy))
-    table(lines, ['品牌', '零售（辆）', '全国份额', ...(withYoy ? ['同比'] : []), '证据'], brands.rows.map((row) => [
+    table(lines, ['品牌', '零售（辆）', '国内份额', ...(withYoy ? ['同比'] : []), '证据'], brands.rows.map((row) => [
       row.brand,
       thousands(row.retail),
       `${row.share.toFixed(1)}%`,
@@ -459,7 +459,7 @@ export function renderReport(analysis, extras = {}) {
   if (boundaries.length === 0) boundaries.push('本期无新增边界事项。')
   for (const item of [...new Set(boundaries)]) lines.push(`- ${item}`)
   lines.push('')
-  lines.push(`**下期跟踪**：① 新政策是否出现正式生效条款；② 全国 NEV 渗透率是否延续同向变化；③ 品牌份额变化是否由少数车型贡献；④ 是否获得可复核的分省与出口数据。〔D-SALES-CN-${month}〕`)
+  lines.push(`**下期跟踪**：① 新政策是否出现正式生效条款；② 国内 NEV 渗透率是否延续同向变化；③ 品牌份额变化是否由少数车型贡献；④ 是否获得可复核的分省与出口数据。〔D-SALES-CN-${month}〕`)
   lines.push('')
 
   // 数据质量快照：让读者知道这份报告建立在多少条可核验记录上。
@@ -525,7 +525,7 @@ export function renderReport(analysis, extras = {}) {
   lines.push('')
   lines.push('- **PSI**：`100 × (1 − e^(−Σ(工具权重 × 层级系数 × 新鲜度) / 18))`；仅用于同一口径下的政策强度比较。')
   lines.push('- **NEV 渗透率**：纯电 + 插混 + 增程零售之和 ÷ 全量乘用车零售。')
-  lines.push('- **品牌份额 / CR5**：品牌零售 ÷ 全国零售；CR5 为前五品牌份额之和。')
+  lines.push('- **品牌份额 / CR5**：品牌零售 ÷ 国内零售；CR5 为前五品牌份额之和。')
   lines.push('- **条款定位**：对官方正文按段落抽取，保留原文段落号与链接；不根据标题生成条款。')
   lines.push('')
   lines.push('### D. 来源与免责声明')
@@ -564,11 +564,11 @@ function brandSection(brand, month) {
   const previous = months.length > 1 ? months[months.length - 2] : null
   const out = []
 
-  out.push(`**${latest.month} ${brand.brand}零售 ${thousands(latest.retail)} 辆，占全国乘用车零售 ${latest.share}%**〔D-BRAND-${month}〕`)
+  out.push(`**${latest.month} ${brand.brand}零售 ${thousands(latest.retail)} 辆，占国内乘用车零售 ${latest.share}%**〔D-BRAND-${month}〕`)
   out.push('')
   const rows = [
     ['当月零售', `${thousands(latest.retail)} 辆`, '公开销量榜按子品牌聚合'],
-    ['全国份额', `${latest.share}%`, '品牌零售 ÷ 全国乘用车零售'],
+    ['国内份额', `${latest.share}%`, '品牌零售 ÷ 国内乘用车零售'],
     ['序列覆盖', `${months.length} 个月`, '仅展示已抓取的真实月份']
   ]
   if (previous) rows.push(['环比变化', `${latest.retail - previous.retail >= 0 ? '+' : ''}${thousands(latest.retail - previous.retail)} 辆`, `相对 ${previous.month}`])

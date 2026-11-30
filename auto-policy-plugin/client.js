@@ -1431,6 +1431,61 @@ function BrandStrip(props) {
       )
     }
 
+/** 多品牌月度零售折线：把不同品牌放在同一张图上对比 */
+    function MultiBrandChart(props) {
+      const { months, rows, selected } = props
+      if (!months || months.length === 0) return h('div', { className: 'ap-empty' }, '没有可用的月度销量数据。')
+      const picked = (rows || []).filter((row) => selected.includes(row.brand))
+      if (picked.length === 0) return h('div', { className: 'ap-empty' }, '请至少选择一个品牌。')
+
+      const width = 720
+      const height = 240
+      const padL = 46
+      const padR = 12
+      const padTop = 14
+      const padBottom = 30
+      const innerW = width - padL - padR
+      const innerH = height - padTop - padBottom
+
+      const allValues = picked.flatMap((row) => row.values.filter((value) => value !== null))
+      const maxValue = Math.max(1, ...allValues) * 1.12
+      const stepX = months.length > 1 ? innerW / (months.length - 1) : innerW
+      const xAt = (index) => padL + stepX * index
+      const yAt = (value) => padTop + innerH * (1 - value / maxValue)
+
+      const palette = ['#67e8f9', '#a3e635', '#f59e0b', '#f472b6', '#818cf8', '#fb7185', '#34d399', '#e879f9']
+
+      const gridTicks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+        const value = maxValue * ratio
+        return { y: yAt(value), label: Math.round(value / 10000) + ' 万' }
+      })
+
+      return h('svg', {
+        viewBox: '0 0 ' + width + ' ' + height,
+        width: '100%',
+        role: 'img',
+        'aria-label': '多品牌月度零售对比'
+      },
+      gridTicks.map((tick) => h('g', { key: 'grid' + tick.y },
+        h('line', { x1: padL, x2: width - padR, y1: tick.y, y2: tick.y, stroke: 'rgba(120,180,255,.12)', strokeWidth: 1 }),
+        h('text', { x: padL - 6, y: tick.y + 3, textAnchor: 'end', fontSize: 9, fill: '#6f88ab' }, tick.label))),
+      months.map((month, index) => h('text', {
+        key: 'x' + month, x: xAt(index), y: height - 10, textAnchor: 'middle', fontSize: 9, fill: '#6f88ab'
+      }, month.slice(5))),
+      picked.map((row, rowIndex) => {
+        const color = palette[rowIndex % palette.length]
+        const points = row.values
+          .map((value, index) => (value === null ? null : { x: xAt(index), y: yAt(value), value }))
+          .filter(Boolean)
+        const path = points.map((point, index) => (index === 0 ? 'M' : 'L') + point.x + ',' + point.y).join(' ')
+        return h('g', { key: row.brand },
+          h('path', { d: path, fill: 'none', stroke: color, strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' }),
+          points.map((point) => h('circle', {
+            key: row.brand + point.x, cx: point.x, cy: point.y, r: 2.4, fill: color
+          }, h('title', null, row.brand + ' ' + months[row.values.indexOf(point.value)] + '：' + point.value + ' 辆'))))
+      }))
+    }
+
     function MetricView(props) {
       const { data, view, month, onBack, onOpenPolicy, onDrill } = props
       const analysis = data.analysis || {}
@@ -1556,6 +1611,8 @@ function BrandStrip(props) {
       const [tick, setTick] = useState(0)
       const [data, setData] = useState(null)
       const [error, setError] = useState('')
+      const [overseasTab, setOverseasTab] = useState('market')
+      const [brandPicks, setBrandPicks] = useState([])
       const [errorHint, setErrorHint] = useState('')
       const [loading, setLoading] = useState(false)
       const [drag, setDrag] = useState({ x: 0, y: 0 })
@@ -1820,7 +1877,7 @@ function BrandStrip(props) {
 
       // 区域视图：所有 KPI 都用该地区口径，避免湖南与全国看起来一样
       const rs = data && data.regionStats ? data.regionStats : null
-      const scopeName = rs ? rs.label : '全国'
+      const scopeName = rs ? rs.label : '国内'
       const scopePsi = region ? (rs ? rs.psi : null) : (psi ? psi.current : null)
       const scopeCount = region ? (rs ? rs.count : 0) : (counts ? counts.total : 0)
       const scopeLive = region ? (rs ? rs.live : 0) : (counts ? counts.live : 0)
@@ -1987,13 +2044,13 @@ function BrandStrip(props) {
                   ),
                   h('div', { className: 'ap-kpi', style: { '--ap-accent': LIME, cursor: 'pointer' }, onClick: () => openMetric('nev'), title: '查看渗透率月度构成' },
                     h('div', { className: 'ap-kpi-label' },
-                      'NEV 渗透率 · ' + (region && hunan ? scopeName : '全国') +
+                      'NEV 渗透率 · ' + (region && hunan ? scopeName : '国内') +
                       (region && !hunan ? '（无湖南分省数据）' : '')),
                     h('div', { className: 'ap-kpi-value ap-mono' }, scopeShare === null ? '—' : fixed(scopeShare), h('small', null, '%')),
                     h('div', { className: 'ap-kpi-foot' },
                       h('span', null, region && !hunan
                         ? '湖南无有效分省销量，此处为全国口径'
-                        : '全国 ' + (national ? fixed(national.share) + '%' : '—') + (data.dataset.salesMode === 'live' ? '（懂车帝）' : '')),
+                        : '国内 ' + (national ? fixed(national.share) + '%' : '—') + (data.dataset.salesMode === 'live' ? '（懂车帝）' : '')),
                       h(SourceLink, { source: src.nev }))
                   ),
                   h('div', { className: 'ap-kpi', style: { '--ap-accent': AMBER, cursor: 'pointer' }, onClick: () => openMetric('brands'), title: '查看品牌份额与 CR5 构成' },
@@ -2059,13 +2116,40 @@ function BrandStrip(props) {
                       h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('nev') }, '新能源渗透率 ↗'),
                       h('span', { className: 'ap-card-sub' },
                         h('span', { className: 'ap-legend' },
-                          h('span', null, h('i', { className: 'ap-dot', style: { background: BLUE } }), '全国')),
+                          h('span', null, h('i', { className: 'ap-dot', style: { background: BLUE } }), '国内')),
                         h(SourceLink, { source: src.nev }))
                     ),
                     (data.salesSeries || []).some((point) => point.national)
                       ? h(ShareLines, { series: data.salesSeries || [] })
                       : h('div', { className: 'ap-empty' }, '所选月份没有销量数据，无法绘制渗透率。请切换到有销量的月份（2026-01 起）。')
                   ),
+                  (() => {
+                    const series = data.brandSeries
+                    if (!series || !series.rows || series.rows.length === 0) return null
+                    const rows = series.rows
+                    // 默认选前 3 个品牌，用户可增减
+                    const picks = brandPicks.length > 0 ? brandPicks : rows.slice(0, 3).map((row) => row.brand)
+                    return h('div', { className: 'ap-card' },
+                      h('div', { className: 'ap-card-head' },
+                        h('span', { className: 'ap-card-title' }, '多品牌零售对比'),
+                        h('span', { className: 'ap-card-sub' }, '近 ' + series.months.length + ' 个月 · 同一张图对比不同品牌')),
+                      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 8 } },
+                        rows.map((row) => {
+                          const active = picks.includes(row.brand)
+                          return h('button', {
+                            key: row.brand,
+                            type: 'button',
+                            className: 'ap-tag',
+                            'data-tone': active ? 'up' : undefined,
+                            style: { cursor: 'pointer', border: active ? undefined : '1px solid rgba(120,180,255,.2)' },
+                            onClick: () => setBrandPicks(active ? picks.filter((item) => item !== row.brand) : [...picks, row.brand])
+                          }, row.brand)
+                        })),
+                      h(MultiBrandChart, { months: series.months, rows, selected: picks }),
+                      h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
+                        '按品牌月度零售量绘制；点上方品牌标签可增删，最多同时对比 8 个品牌。数据源：懂车帝零售榜。'))
+                  })(),
+
                   h('div', { className: 'ap-card' },
                     h('div', { className: 'ap-card-head' },
                       h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('policies') }, '政策工具结构 ↗'),
@@ -2262,10 +2346,65 @@ function BrandStrip(props) {
                   const footer = h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
                     '关税、产能、海外销量均为人工维护的公开信息清单，每条带来源与核验日期，超过 120 天未复核会提示；汇率来自公开接口，仅作换算参考。')
 
-                  return h('div', { className: 'ap-card' },
-                    head, mapBlock, fxRow, tariffTable, exportGap,
-                    h('div', null, layoutHead, factoryGrid, companyRow, marketRow, totalsBlock, gapNote),
-                    footer)
+                  // 三个页签：市场与销量 / 关税与产能 / 全球市场
+                  const tabBar = h('div', { style: { display: 'flex', gap: 6, marginBottom: 8, flexWrap: 'wrap' } },
+                    [
+                      { key: 'market', label: '市场与销量' },
+                      { key: 'policy', label: '关税与产能' },
+                      { key: 'global', label: '全球市场' }
+                    ].map((tab) => h('button', {
+                      key: tab.key,
+                      type: 'button',
+                      className: 'ap-ctl',
+                      'data-active': overseasTab === tab.key ? 'true' : 'false',
+                      style: {
+                        padding: '3px 10px',
+                        fontSize: 10.5,
+                        background: overseasTab === tab.key ? 'rgba(34,211,238,.16)' : 'transparent',
+                        borderColor: overseasTab === tab.key ? 'rgba(34,211,238,.55)' : 'rgba(120,180,255,.22)',
+                        color: overseasTab === tab.key ? '#67e8f9' : '#9db4d6'
+                      },
+                      onClick: () => setOverseasTab(tab.key)
+                    }, tab.label)))
+
+                  // 全球市场页签：不只看中国品牌，按来源给出市场全品牌榜
+                  const globalRows = []
+                  for (const market of markets) {
+                    for (const row of market.topAll || []) {
+                      globalRows.push({ market: market.market, month: market.month, ...row })
+                    }
+                  }
+                  const globalBlock = globalRows.length > 0
+                    ? h('div', null,
+                      h('div', { style: { fontSize: 10, color: '#7c9bc4', marginBottom: 4 } },
+                        '全球汽车口径：按市场列出全部品牌（含非中国品牌），有 topAll 的市场才展示'),
+                      h('div', { style: { maxHeight: 260, overflowY: 'auto' } },
+                        h('table', { className: 'ap-tbl' },
+                          h('thead', null, h('tr', null,
+                            h('th', null, '市场'), h('th', null, '月份'), h('th', null, '品牌'),
+                            h('th', null, '来源国/背景'), h('th', null, '销量'), h('th', null, '份额'), h('th', null, '同比'))),
+                          h('tbody', null, globalRows.map((row) => h('tr', { key: row.market + row.brand },
+                            h('td', null, row.market),
+                            h('td', { className: 'ap-mono' }, row.month),
+                            h('td', null, row.brand),
+                            h('td', { style: { color: '#8aa0c0' } }, row.origin || '—'),
+                            h('td', { className: 'ap-mono' }, num(row.sales)),
+                            h('td', { className: 'ap-mono' }, row.share === null || row.share === undefined ? '—' : row.share + '%'),
+                            h('td', { className: 'ap-mono', style: { color: (row.yoy || 0) < 0 ? '#fda4af' : '#86efac' } },
+                              row.yoy === null || row.yoy === undefined ? '—' : (row.yoy > 0 ? '+' : '') + row.yoy + '%')))))))
+                    : h('div', { className: 'ap-empty' }, '暂无市场全品牌榜数据（目前仅俄罗斯提供）。')
+
+                  const content = overseasTab === 'policy'
+                    ? h('div', null, fxRow, tariffTable, exportGap,
+                      h('div', { style: { marginTop: 8, paddingTop: 8, borderTop: '1px dashed rgba(90,150,220,.18)' } },
+                        layoutHead, factoryGrid, companyRow))
+                    : overseasTab === 'global'
+                      ? h('div', null, globalBlock, totalsBlock,
+                        h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
+                          '全球汽车口径下，中国品牌只占其中一部分；俄罗斯市场 10 月中国系品牌份额约 38.3%，前十里中俄相关品牌占七席。'))
+                      : h('div', null, mapBlock, marketRow, totalsBlock, gapNote)
+
+                  return h('div', { className: 'ap-card' }, head, tabBar, content, footer)
                 })(),
 
                 (() => {

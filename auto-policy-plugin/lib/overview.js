@@ -221,6 +221,27 @@ export function buildOverview(library, { month, region, brand } = {}) {
         }))
         .sort((a, b) => (a.publishDate < b.publishDate ? 1 : -1))
     })(),
+    // 多品牌月度零售序列：面板的多品牌折线图用，最多取最新月前 10 名品牌 × 近 10 个月
+    brandSeries: (() => {
+      const months = [...new Set((library.monthly ?? []).map((row) => row.month))].sort().slice(-10)
+      if (months.length === 0) return { months: [], rows: [] }
+      const latestMonth = months[months.length - 1]
+      const latest = library.brands && library.brands[latestMonth] ? library.brands[latestMonth] : []
+      const topBrands = [...latest]
+        .filter((row) => row && row.brand)
+        .sort((a, b) => (Number(b.retail) || 0) - (Number(a.retail) || 0))
+        .slice(0, 10)
+        .map((row) => row.brand)
+      const rows = topBrands.map((brand) => ({
+        brand,
+        values: months.map((month) => {
+          const list = library.brands && library.brands[month] ? library.brands[month] : []
+          const hit = list.find((row) => row && row.brand === brand)
+          return hit ? Number(hit.retail) || 0 : null
+        })
+      }))
+      return { months, rows }
+    })(),
     overseas: library.overseas,
     overseasFactories: library.overseasFactories,
     overseasSales: library.overseasSales,

@@ -103,7 +103,7 @@ export function buildAnalysis(library, options = {}) {
   if (national) {
     meso.push({
       id: 'S1',
-      text: `行业景气：全国乘用车零售 ${thousands(national.total)} 辆，其中新能源 ${thousands(national.nev)} 辆，渗透率 ${national.share}%。销量与渗透率属于中观（行业口径）；宏观看的是政策、货币与财政环境。`,
+      text: `行业景气：国内乘用车零售 ${thousands(national.total)} 辆，其中新能源 ${thousands(national.nev)} 辆，渗透率 ${national.share}%。销量与渗透率属于中观（行业口径）；宏观看的是政策、货币与财政环境。`,
       evidence: [`D-SALES-CN-${month}`],
       confidence: 'high'
     })
@@ -111,7 +111,7 @@ export function buildAnalysis(library, options = {}) {
     if (mom !== null) {
       meso.push({
         id: 'S2',
-        text: `环比动能：全国乘用车零售环比 ${percent(mom)}（相邻两个月的同源数据）。`,
+        text: `环比动能：国内乘用车零售环比 ${percent(mom)}（相邻两个月的同源数据）。`,
         evidence: [`D-SALES-CN-${month}`],
         confidence: 'high'
       })
@@ -317,7 +317,7 @@ export function buildAnalysis(library, options = {}) {
       meso: {
         object: '产业与市场结构',
         question: '行业景气与竞争结构怎么变？',
-        metrics: '全国销量、新能源渗透率、环比、品牌集中度 CR5/HHI、车型集中度、区域政策密度',
+        metrics: '国内销量、新能源渗透率、环比、品牌集中度 CR5/HHI、车型集中度、区域政策密度',
         scope: scoped.map((policy) => policy.id),
         findings: meso
       },
