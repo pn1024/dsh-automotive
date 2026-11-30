@@ -1482,6 +1482,32 @@ function BrandStrip(props) {
       const fxChips = fx && fx.rates ? codes.filter((code) => fx.rates[code]).map((code) => ({ code, value: fx.rates[code] })) : []
       const fxStamp = fx && fx.asOf ? String(fx.asOf).slice(0, 10) : ''
 
+      // 图表数据：市场销量、关税水平、工厂产能
+      const marketBarRows = (() => {
+        const rows = []
+        for (const market of markets) {
+          for (const item of market.brands) {
+            rows.push({ name: market.market + ' · ' + item.brand, value: Number(item.sales) || 0, display: num(item.sales) + ' 辆' })
+          }
+        }
+        return rows.sort((a, b) => b.value - a.value).slice(0, 12)
+      })()
+
+      const tariffBarRows = tariffs.map((row) => {
+        const numbers = (String(row.rate).match(/\d+(?:\.\d+)?/g) || []).map(Number)
+        const peak = numbers.length > 0 ? Math.max(...numbers) : 0
+        return { name: row.market, value: peak, display: String(row.rate).slice(0, 24) }
+      }).sort((a, b) => b.value - a.value)
+
+      const factoryBarRows = factories
+        .filter((row) => Number(row.capacity) > 0)
+        .map((row) => ({
+          name: row.company + ' · ' + row.country,
+          value: Math.round(Number(row.capacity) / 10000),
+          display: Math.round(Number(row.capacity) / 10000) + ' 万辆/年'
+        }))
+        .sort((a, b) => b.value - a.value)
+
       const tabs = [
         { key: 'market', label: '市场与销量' },
         { key: 'policy', label: '关税与产能' },
@@ -1527,7 +1553,11 @@ function BrandStrip(props) {
       const marketBlock = h('div', null,
         OCard('全球覆盖地图', '点高亮国家查看真实数据与来源',
           h(OverseasMap, { tariffs, factories, markets, onPick: onPickCountry })),
-        OCard('各市场中国品牌销量', markets.length + ' 个市场', marketCards),
+        OCard('各市场中国品牌销量 TOP 12', '条形图 · 按销量排序',
+          marketBarRows.length === 0
+            ? h('div', { className: 'ap-empty' }, '暂无品牌销量数据。')
+            : h(HBars, { rows: marketBarRows })),
+        OCard('各市场品牌明细', markets.length + ' 个市场', marketCards),
         OCard('市场总量（协会口径）', '只有总量、暂无分品牌',
           totals.map((row) => ORow(row.iso + row.month,
             h('span', null,
@@ -1577,10 +1607,22 @@ function BrandStrip(props) {
         row.sourceUrl, row.sourceName))
 
       const policyBlock = h('div', null,
+        OCard('汇率水平', '1 CNY 可兑换的当地货币',
+        fxChips.length === 0
+        ? h('div', { className: 'ap-empty' }, '汇率暂未取到。')
+        : h(HBars, { rows: fxChips.map((item) => ({ name: item.code, value: item.value, display: item.value >= 100 ? Math.round(item.value) : item.value.toFixed(3) })) })),
         OCard('汇率', '1 CNY =（数据时间 ' + fxStamp + '）', fxRow),
+        OCard('关税水平对比', '取该市场税率上限（含基础关税）',
+          tariffBarRows.length === 0
+            ? h('div', { className: 'ap-empty' }, '暂无关税数据。')
+            : h(HBars, { rows: tariffBarRows })),
         OCard('关税与贸易措施', tariffs.length + ' 个市场', tariffTable),
         OCard('海外产能布局', factories.length + ' 处工厂',
           h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 } }, factoryCards)),
+        OCard('海外工厂产能', '名义年产能 · 按企业归集',
+          factoryBarRows.length === 0
+            ? h('div', { className: 'ap-empty' }, '暂无已披露产能。')
+            : h(HBars, { rows: factoryBarRows })),
         OCard('企业海外口径', companies.length + ' 条', companyCards))
 
       const globalRows = []
@@ -1603,12 +1645,19 @@ function BrandStrip(props) {
           h('td', { className: 'ap-mono', style: { color: (row.yoy || 0) < 0 ? '#fda4af' : '#86efac' } },
             row.yoy === null || row.yoy === undefined ? '—' : (row.yoy > 0 ? '+' : '') + row.yoy + '%')))))
 
+      const globalBarRows = globalRows
+        .map((row) => ({ name: row.brand + ' · ' + row.market, value: Number(row.sales) || 0, display: num(row.sales) + ' 辆' }))
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 12)
+
       const globalBlock = globalRows.length === 0
         ? OCard('全球汽车口径', '', h('div', { className: 'ap-empty' }, '暂无市场全品牌榜数据（目前仅俄罗斯提供）。'))
         : OCard('全球汽车口径 · 全品牌榜', '含非中国品牌，按市场列出',
           h('div', null, globalTable,
             h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
-              '全球口径下中国品牌只占一部分：俄罗斯 2026 年 10 月中国系品牌份额约 38.3%，前十里中俄相关品牌占七席。')))
+              globalBarRows.length > 0 ? h(HBars, { rows: globalBarRows }) : null,
+            h('div', { style: { fontSize: 9.5, color: '#6f88ab', margin: '6px 0', lineHeight: 1.7 } }, '条形图取销量前 12 名品牌，含非中国品牌。'),
+            '全球口径下中国品牌只占一部分：俄罗斯 2026 年 10 月中国系品牌份额约 38.3%，前十里中俄相关品牌占七席。')))
 
       let content = marketBlock
       if (tab === 'policy') content = policyBlock
@@ -2317,7 +2366,7 @@ function BrandStrip(props) {
                   : null,
 
                 h('div', { className: 'ap-grid' },
-                  h('div', { className: 'ap-card' },
+                  h('div', { className: 'ap-card', style: { gridColumn: '1 / -1' } },
                     h('div', { className: 'ap-card-head' },
                       h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('psi') }, '政策强度走势 ↗'),
                       h('span', { className: 'ap-card-sub' }, '近 6 个月 PSI'), h(SourceLink, { source: src.psi })
