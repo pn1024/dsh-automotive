@@ -1508,6 +1508,35 @@ function BrandStrip(props) {
         }))
         .sort((a, b) => b.value - a.value)
 
+      // 海外零售对比：各市场逐月中国品牌合计
+      const marketMonths = [...new Set(markets.map((row) => row.month))].sort()
+      const marketNames = [...new Set(markets.map((row) => row.market))]
+      const marketSeriesRows = marketNames.map((name) => ({
+        brand: name,
+        values: marketMonths.map((month) => {
+          const hit = markets.find((row) => row.market === name && row.month === month)
+          if (!hit) return null
+          return hit.brands.reduce((sum, item) => sum + (Number(item.sales) || 0), 0)
+        })
+      })).filter((row) => row.values.some((value) => value !== null))
+
+      // 海外品牌份额：中国品牌合计 ÷ 该市场当月总量
+      const shareRows = markets
+        .filter((row) => Number(row.marketTotal) > 0)
+        .map((row) => {
+          const china = row.brands.reduce((sum, item) => sum + (Number(item.sales) || 0), 0)
+          const percent = Math.round((china / Number(row.marketTotal)) * 1000) / 10
+          return {
+            name: row.market + ' ' + row.month.slice(2),
+            value: percent,
+            display: percent + '%（' + num(china) + ' / ' + num(row.marketTotal) + '）'
+          }
+        })
+        .sort((a, b) => b.value - a.value)
+
+      const globalChina = markets.reduce((sum, row) => sum + row.brands.reduce((inner, item) => inner + (Number(item.sales) || 0), 0), 0)
+      const globalTotal = markets.reduce((sum, row) => sum + (Number(row.marketTotal) || 0), 0)
+
       const tabs = [
         { key: 'market', label: '市场与销量' },
         { key: 'policy', label: '关税与产能' },
@@ -1557,6 +1586,23 @@ function BrandStrip(props) {
           marketBarRows.length === 0
             ? h('div', { className: 'ap-empty' }, '暂无品牌销量数据。')
             : h(HBars, { rows: marketBarRows })),
+        OCard('海外品牌份额（全球口径）', '中国品牌合计 ÷ 该市场当月总注册量',
+          shareRows.length === 0
+            ? h('div', { className: 'ap-empty' }, '缺少市场总量，暂无法计算份额。')
+            : h('div', null,
+              h(HBars, { rows: shareRows }),
+              h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
+                '合计口径：已纳入统计的市场中国品牌共 ' + num(globalChina) + ' 辆，对应市场总量 ' + num(globalTotal) + ' 辆，' +
+                '整体份额 ' + (globalTotal > 0 ? Math.round((globalChina / globalTotal) * 1000) / 10 : '—') + '%。' +
+                '份额按各市场当月总量计算，不同市场月份可能不同。'))),
+        OCard('海外零售对比', '各市场中国品牌月度合计（有数据的月份才连线）',
+          marketSeriesRows.length === 0
+            ? h('div', { className: 'ap-empty' }, '暂无跨月数据。')
+            : h(MultiBrandChart, {
+              months: marketMonths,
+              rows: marketSeriesRows,
+              selected: marketSeriesRows.map((row) => row.brand)
+            })),
         OCard('各市场品牌明细', markets.length + ' 个市场', marketCards),
         OCard('市场总量（协会口径）', '只有总量、暂无分品牌',
           totals.map((row) => ORow(row.iso + row.month,

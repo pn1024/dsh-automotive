@@ -143,7 +143,7 @@ for (const monthLabel of monthCandidates(MONTHS_BACK)) {
       market: '德国',
       iso: 'DE',
       month: result.month,
-      marketTotal: null,
+      marketTotal: result.total ?? null,
       marketYoY: null,
       brands,
       sourceName: 'KBA：FZ 10 乘用车按品牌新注册量（月度）',

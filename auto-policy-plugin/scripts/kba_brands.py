@@ -93,7 +93,18 @@ def parse(xlsx_path):
             continue
         brands.append({"brand": brand, "month": month_value, "ytd": ytd_value})
 
-    return {"month": month, "brands": brands, "sheet": sheet_name}
+    total = None
+    for row in sheet.iter_rows(min_row=9, values_only=True):
+        cells = list(row)
+        for index, cell in enumerate(cells[:3]):
+            if cell is None:
+                continue
+            if re.search(r"NEUZULASSUNGEN\s+INSGESAMT|INSGESAMT", str(cell), re.IGNORECASE):
+                total = to_number(cells[3]) if index + 3 < len(cells) else None
+                break
+        if total is not None:
+            break
+    return {"month": month, "brands": brands, "sheet": sheet_name, "total": total}
 
 
 def main():

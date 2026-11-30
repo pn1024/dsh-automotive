@@ -2,7 +2,7 @@
   "dataset": {
     "name": "海外市场销量",
     "updatedAt": "2026-11-30",
-    "note": "英国 SMMT、挪威 OFV 为自动采集（月度任务跑）；巴西为人工核对录入；其余市场缺口如实列出。只收录可核到来源的数字。"
+    "note": "英国 SMMT、挪威 OFV、德国 KBA 为自动采集；巴西为人工核对录入；其余市场缺口如实列出。只收录可核到来源的数字。"
   },
   "markets": [
     {
@@ -35,7 +35,7 @@
       "market": "英国",
       "iso": "GB",
       "month": "2026-10",
-      "marketTotal": null,
+      "marketTotal": 152730,
       "marketYoY": null,
       "brands": [
         {
@@ -108,7 +108,7 @@
       "market": "德国",
       "iso": "DE",
       "month": "2026-10",
-      "marketTotal": null,
+      "marketTotal": 254492,
       "marketYoY": null,
       "brands": [
         {
@@ -347,6 +347,496 @@
           "origin": "日本"
         }
       ]
+    },
+    {
+      "market": "德国",
+      "iso": "DE",
+      "month": "2026-09",
+      "marketTotal": 256774,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "比亚迪",
+          "sales": 6040,
+          "ytd": 42788,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "名爵（上汽）",
+          "sales": 4206,
+          "ytd": 27363,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "零跑",
+          "sales": 2652,
+          "ytd": 16044,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "小鹏",
+          "sales": 1250,
+          "ytd": 7023,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "smart（吉利）",
+          "sales": 1071,
+          "ytd": 6631,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "吉利",
+          "sales": 1011,
+          "ytd": 2267,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极星（吉利）",
+          "sales": 459,
+          "ytd": 3805,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "长城",
+          "sales": 227,
+          "ytd": 1189,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "领克（吉利）",
+          "sales": 113,
+          "ytd": 927,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 111,
+          "ytd": 468,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Omoda（奇瑞）",
+          "sales": 63,
+          "ytd": 181,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极氪（吉利）",
+          "sales": 58,
+          "ytd": 475,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "东风",
+          "sales": 13,
+          "ytd": 51,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "上汽大通",
+          "sales": 3,
+          "ytd": 16,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "蔚来",
+          "sales": 1,
+          "ytd": 20,
+          "share": null,
+          "yoy": null
+        }
+      ],
+      "sourceName": "KBA：FZ 10 乘用车按品牌新注册量（月度）",
+      "sourceUrl": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_09.xlsx?__blob=publicationFile&v=2",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
+    },
+    {
+      "market": "德国",
+      "iso": "DE",
+      "month": "2026-08",
+      "marketTotal": 212563,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "比亚迪",
+          "sales": 5256,
+          "ytd": 36748,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "名爵（上汽）",
+          "sales": 3307,
+          "ytd": 23157,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "零跑",
+          "sales": 2254,
+          "ytd": 13392,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "小鹏",
+          "sales": 1163,
+          "ytd": 5773,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "smart（吉利）",
+          "sales": 491,
+          "ytd": 5560,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "吉利",
+          "sales": 451,
+          "ytd": 1256,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极星（吉利）",
+          "sales": 276,
+          "ytd": 3346,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "长城",
+          "sales": 154,
+          "ytd": 962,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "领克（吉利）",
+          "sales": 117,
+          "ytd": 814,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极氪（吉利）",
+          "sales": 94,
+          "ytd": 417,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 69,
+          "ytd": 357,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Omoda（奇瑞）",
+          "sales": 33,
+          "ytd": 118,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "东风",
+          "sales": 14,
+          "ytd": 38,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "奇瑞",
+          "sales": 2,
+          "ytd": 3,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "上汽大通",
+          "sales": 1,
+          "ytd": 13,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "蔚来",
+          "sales": 1,
+          "ytd": 19,
+          "share": null,
+          "yoy": null
+        }
+      ],
+      "sourceName": "KBA：FZ 10 乘用车按品牌新注册量（月度）",
+      "sourceUrl": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_08.xlsx?__blob=publicationFile&v=2",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
+    },
+    {
+      "market": "德国",
+      "iso": "DE",
+      "month": "2026-07",
+      "marketTotal": 268068,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "比亚迪",
+          "sales": 5240,
+          "ytd": 31492,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "名爵（上汽）",
+          "sales": 3698,
+          "ytd": 19850,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "零跑",
+          "sales": 2736,
+          "ytd": 11138,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "小鹏",
+          "sales": 1253,
+          "ytd": 4610,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "smart（吉利）",
+          "sales": 851,
+          "ytd": 5069,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极星（吉利）",
+          "sales": 641,
+          "ytd": 3070,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "吉利",
+          "sales": 479,
+          "ytd": 805,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极氪（吉利）",
+          "sales": 133,
+          "ytd": 323,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "长城",
+          "sales": 110,
+          "ytd": 808,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "领克（吉利）",
+          "sales": 110,
+          "ytd": 697,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 46,
+          "ytd": 288,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Omoda（奇瑞）",
+          "sales": 37,
+          "ytd": 85,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "东风",
+          "sales": 6,
+          "ytd": 24,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "蔚来",
+          "sales": 3,
+          "ytd": 18,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "奇瑞",
+          "sales": 1,
+          "ytd": 1,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "上汽大通",
+          "sales": 1,
+          "ytd": 12,
+          "share": null,
+          "yoy": null
+        }
+      ],
+      "sourceName": "KBA：FZ 10 乘用车按品牌新注册量（月度）",
+      "sourceUrl": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_07.xlsx?__blob=publicationFile&v=2",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
+    },
+    {
+      "market": "德国",
+      "iso": "DE",
+      "month": "2026-06",
+      "marketTotal": 296378,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "比亚迪",
+          "sales": 6259,
+          "ytd": 26252,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "名爵（上汽）",
+          "sales": 3974,
+          "ytd": 16152,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "零跑",
+          "sales": 2662,
+          "ytd": 8402,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "smart（吉利）",
+          "sales": 934,
+          "ytd": 4218,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "小鹏",
+          "sales": 922,
+          "ytd": 3357,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极星（吉利）",
+          "sales": 603,
+          "ytd": 2429,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "吉利",
+          "sales": 189,
+          "ytd": 326,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "领克（吉利）",
+          "sales": 110,
+          "ytd": 587,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极氪（吉利）",
+          "sales": 104,
+          "ytd": 190,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "长城",
+          "sales": 98,
+          "ytd": 698,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 19,
+          "ytd": 242,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Omoda（奇瑞）",
+          "sales": 15,
+          "ytd": 48,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "东风",
+          "sales": 7,
+          "ytd": 18,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "上汽大通",
+          "sales": 3,
+          "ytd": 11,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "蔚来",
+          "sales": 3,
+          "ytd": 15,
+          "share": null,
+          "yoy": null
+        }
+      ],
+      "sourceName": "KBA：FZ 10 乘用车按品牌新注册量（月度）",
+      "sourceUrl": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_06.xlsx?__blob=publicationFile&v=2",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
     },
     {
       "market": "巴西",

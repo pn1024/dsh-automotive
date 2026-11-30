@@ -178,7 +178,7 @@ async function driverGB() {
   if (brands.length === 0) throw new Error('当月品牌表未匹配到中国品牌')
   brands.sort((a, b) => b.sales - a.sales)
 
-  const totalMatch = pageText.match(/total\s*registrations?[^0-9]{0,40}([0-9,]{4,})/i)
+  const totalMatch = pageText.match(/TOTAL\s+([0-9,]{4,})/i)
   return {
     market: '英国',
     iso: 'GB',
