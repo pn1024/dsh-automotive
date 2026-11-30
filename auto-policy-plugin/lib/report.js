@@ -1,4 +1,4 @@
-import { percent, thousands } from './indicators.js?v=20261124g'
+import { percent, thousands } from './indicators.js?v=20261130a'
 
 const REQUIRED_SECTIONS = [
   '## 一、执行摘要',

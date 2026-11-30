@@ -4,7 +4,7 @@
  * 把国内政策按季度聚合（条数 + 季度末 PSI），再与 A 股样本公司的季度财务指标对齐，
  * 用于观察「政策密集期」与「盈利变化」是否同向。这只是相关性观察，不做因果归因。
  */
-import { policyStrengthIndex } from './indicators.js?v=20261124g'
+import { policyStrengthIndex } from './indicators.js?v=20261130a'
 
 const QUARTER_OF = (dateText) => {
   const month = Number(String(dateText ?? '').slice(5, 7))

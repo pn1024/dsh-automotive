@@ -4,12 +4,12 @@ import path from 'node:path'
 // 版本后缀：插件热重载时 index.js 会重新导入，但被它引用的 lib/*.js 会命中
 // Node 的 ESM 缓存。带 ?v= 的说明符让每次重载都拿到新的模块实例，
 // 否则改了 lib 里的代码要重启整个应用才生效。
-import { buildAnalysis } from './lib/analyze.js?v=20261124g'
-import { clausesOf } from './lib/clauses.js?v=20261124g'
-import { policyStrengthIndex } from './lib/indicators.js?v=20261124g'
-import { COMPANIES, getMarket } from './lib/market.js?v=20261124g'
-import { buildLibraryOverview, buildOverview } from './lib/overview.js?v=20261124g'
-import { lintReport, renderReport } from './lib/report.js?v=20261124g'
+import { buildAnalysis } from './lib/analyze.js?v=20261130a'
+import { clausesOf } from './lib/clauses.js?v=20261130a'
+import { policyStrengthIndex } from './lib/indicators.js?v=20261130a'
+import { COMPANIES, getMarket } from './lib/market.js?v=20261130a'
+import { buildLibraryOverview, buildOverview } from './lib/overview.js?v=20261130a'
+import { lintReport, renderReport } from './lib/report.js?v=20261130a'
 import {
   LEVEL_NAMES,
   loadLibrary,
@@ -18,7 +18,7 @@ import {
   policiesInWindow,
   resolveDataDir,
   searchPolicies
-} from './lib/store.js?v=20261124g'
+} from './lib/store.js?v=20261130a'
 
 export const name = 'auto-policy'
 export const inject = ['tools']

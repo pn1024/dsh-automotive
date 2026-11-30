@@ -5,7 +5,7 @@ import {
   monthBounds,
   previousMonth,
   salesEntry
-} from './store.js?v=20261124g'
+} from './store.js?v=20261130a'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 

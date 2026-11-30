@@ -10,10 +10,10 @@ import {
   regionMix,
   thousands,
   toolMix
-} from './indicators.js?v=20261124g'
-import { BRANDS, buildBrand } from './brand.js?v=20261124g'
-import { clausesOf } from './clauses.js?v=20261124g'
-import { LEVEL_NAMES, matchesRegion, previousMonth, policiesInWindow } from './store.js?v=20261124g'
+} from './indicators.js?v=20261130a'
+import { BRANDS, buildBrand } from './brand.js?v=20261130a'
+import { clausesOf } from './clauses.js?v=20261130a'
+import { LEVEL_NAMES, matchesRegion, previousMonth, policiesInWindow } from './store.js?v=20261130a'
 
 const DIRECTION_LABEL = { positive: '利好', negative: '利空', neutral: '中性' }
 const round = (value, digits = 1) => (value === null || value === undefined ? null : Math.round(value * 10 ** digits) / 10 ** digits)
