@@ -244,7 +244,10 @@ export function renderReport(analysis, extras = {}) {
       lines.push('### 海外市场中国品牌销量')
       lines.push('')
       for (const market of markets) {
-        lines.push(market.market + ' ' + market.month + '：市场合计 ' + thousands(market.marketTotal) + ' 辆（同比 +' + market.marketYoY + '%）。')
+        const totalText = market.marketTotal
+          ? `市场合计 ${thousands(market.marketTotal)} 辆${market.marketYoY === null || market.marketYoY === undefined ? '' : `（同比 +${market.marketYoY}%）`}`
+          : '市场合计未披露（该协会只公布品牌口径）'
+        lines.push(`${market.market} ${market.month}：${totalText}。`)
         lines.push('')
         table(lines, ['品牌', '销量（辆）', '份额', '同比'], market.brands.map((brand) => [
           brand.brand,

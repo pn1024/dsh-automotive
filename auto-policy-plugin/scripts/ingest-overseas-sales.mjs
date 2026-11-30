@@ -90,9 +90,23 @@ async function fetchText(url) {
   return response.text()
 }
 
-const toNumber = (value) => {
-  const cleaned = String(value ?? '').replace(/[^0-9.-]/g, '')
-  const parsed = Number(cleaned)
+/**
+ * 数字解析要区分两类：
+ *   销量 / 台数：逗号或点都是千分位（6,065 / 6.065），直接去掉分隔符
+ *   份额 / 同比：欧洲站点用小数逗号（6,0 %），要把逗号当小数点
+ */
+const toCount = (value) => {
+  const raw = String(value ?? '').replace(/[^0-9.-]/g, '')
+  if (!raw) return null
+  const parsed = Number(raw)
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+const toDecimal = (value) => {
+  const raw = String(value ?? '').replace(/%/g, '').replace(/\s/g, '').trim()
+  if (!raw) return null
+  const normalized = /^-?\d+,\d{1,2}$/.test(raw) ? raw.replace(',', '.') : raw.replace(/,/g, '').replace(/[^0-9.-]/g, '')
+  const parsed = Number(normalized)
   return Number.isFinite(parsed) ? parsed : null
 }
 
@@ -152,23 +166,24 @@ async function driverGB() {
   const brands = []
   for (const row of best.table) {
     const label = chineseBrandOf(row[0])
-    const sales = toNumber(row[1])
+    const sales = toCount(row[1])
     if (!label || sales === null || sales <= 0) continue
     brands.push({
       brand: label,
       sales,
-      share: toNumber(row[2]),
-      yoy: toNumber(row[row.length - 1])
+      share: toDecimal(row[2]),
+      yoy: toDecimal(row[row.length - 1])
     })
   }
   if (brands.length === 0) throw new Error('当月品牌表未匹配到中国品牌')
+  brands.sort((a, b) => b.sales - a.sales)
 
   const totalMatch = pageText.match(/total\s*registrations?[^0-9]{0,40}([0-9,]{4,})/i)
   return {
     market: '英国',
     iso: 'GB',
     month,
-    marketTotal: totalMatch ? toNumber(totalMatch[1]) : null,
+    marketTotal: totalMatch ? toCount(totalMatch[1]) : null,
     marketYoY: null,
     brands,
     sourceName: 'SMMT：UK car registrations（月度品牌注册量）',
@@ -188,10 +203,10 @@ async function driverNO() {
     for (const row of table) {
       const label = chineseBrandOf(row[0])
       if (!label) continue
-      const sales = toNumber(row[1])
+      const sales = toCount(row[1])
       if (sales === null || sales <= 0) continue
       if (brands.some((item) => item.brand === label)) continue
-      brands.push({ brand: label, sales, share: toNumber(row[2]), yoy: null })
+      brands.push({ brand: label, sales, share: toDecimal(row[2]), yoy: null })
     }
   }
   if (brands.length === 0) throw new Error('Top 榜未出现中国品牌')

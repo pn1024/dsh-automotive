@@ -15,13 +15,13 @@
         {
           "brand": "小鹏",
           "sales": 72,
-          "share": 60,
+          "share": 6,
           "yoy": null
         },
         {
           "brand": "比亚迪",
           "sales": 47,
-          "share": 39,
+          "share": 3.9,
           "yoy": null
         }
       ],
@@ -39,6 +39,18 @@
       "marketYoY": null,
       "brands": [
         {
+          "brand": "名爵（上汽）",
+          "sales": 7837,
+          "share": 5.1,
+          "yoy": 85.1
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 6089,
+          "share": 4,
+          "yoy": 113.6
+        },
+        {
           "brand": "比亚迪",
           "sales": 6065,
           "share": 4,
@@ -51,40 +63,22 @@
           "yoy": 193.5
         },
         {
+          "brand": "Omoda（奇瑞）",
+          "sales": 3137,
+          "share": 2.1,
+          "yoy": 49.2
+        },
+        {
           "brand": "吉利",
           "sales": 2269,
           "share": 1.5,
           "yoy": 0
         },
         {
-          "brand": "长城",
-          "sales": 2,
-          "share": 0,
-          "yoy": -90
-        },
-        {
-          "brand": "Jaecoo（奇瑞）",
-          "sales": 6089,
-          "share": 4,
-          "yoy": 113.6
-        },
-        {
           "brand": "零跑",
           "sales": 1773,
           "share": 1.2,
           "yoy": 107.1
-        },
-        {
-          "brand": "名爵（上汽）",
-          "sales": 7837,
-          "share": 5.1,
-          "yoy": 85.1
-        },
-        {
-          "brand": "Omoda（奇瑞）",
-          "sales": 3137,
-          "share": 2.1,
-          "yoy": 49.2
         },
         {
           "brand": "极星（吉利）",
@@ -97,12 +91,130 @@
           "sales": 330,
           "share": 0.2,
           "yoy": 120
+        },
+        {
+          "brand": "长城",
+          "sales": 2,
+          "share": 0,
+          "yoy": -90
         }
       ],
       "sourceName": "SMMT：UK car registrations（月度品牌注册量）",
       "sourceUrl": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
       "auto": true,
       "verifiedAt": "2026-11-30"
+    },
+    {
+      "market": "德国",
+      "iso": "DE",
+      "month": "2026-10",
+      "marketTotal": null,
+      "marketYoY": null,
+      "brands": [
+        {
+          "brand": "比亚迪",
+          "sales": 5173,
+          "ytd": 47961,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "名爵（上汽）",
+          "sales": 4140,
+          "ytd": 31503,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "零跑",
+          "sales": 3661,
+          "ytd": 19705,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "小鹏",
+          "sales": 1380,
+          "ytd": 8403,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "吉利",
+          "sales": 981,
+          "ytd": 3248,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "smart（吉利）",
+          "sales": 772,
+          "ytd": 7403,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极星（吉利）",
+          "sales": 292,
+          "ytd": 4097,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "长城",
+          "sales": 200,
+          "ytd": 1389,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "领克（吉利）",
+          "sales": 174,
+          "ytd": 1101,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Jaecoo（奇瑞）",
+          "sales": 131,
+          "ytd": 599,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "极氪（吉利）",
+          "sales": 80,
+          "ytd": 555,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "Omoda（奇瑞）",
+          "sales": 34,
+          "ytd": 215,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "东风",
+          "sales": 18,
+          "ytd": 69,
+          "share": null,
+          "yoy": null
+        },
+        {
+          "brand": "腾势",
+          "sales": 6,
+          "ytd": 6,
+          "share": null,
+          "yoy": null
+        }
+      ],
+      "sourceName": "KBA：FZ 10 乘用车按品牌新注册量（月度）",
+      "sourceUrl": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_10.xlsx?__blob=publicationFile&v=2",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
     },
     {
       "market": "巴西",
@@ -207,8 +319,8 @@
     }
   ],
   "gaps": [
-    "德国、法国、西班牙、意大利等欧洲分国注册量未接入：各国协会格式不同，KBA 需解析 xlsx，仍在评估。",
-    "泰国、印尼、马来西亚分国销量未接入：当地协会（GAIKINN/TAIA/MAA）数据需付费或仅提供 PDF。",
+    "法国、西班牙、意大利等欧洲分国注册量未接入：各国协会格式不同，可复用 KBA 的 xlsx 解析思路逐个适配。",
+    "泰国、印尼、马来西亚分国销量未接入：当地协会数据需付费或仅提供 PDF。",
     "中东、澳洲未接入：市场规模较小，优先级低于欧洲与拉美。"
   ]
 }
