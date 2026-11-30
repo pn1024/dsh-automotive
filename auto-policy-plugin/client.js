@@ -2232,6 +2232,17 @@ function BrandStrip(props) {
             'data-tone': /比亚迪|奇瑞/.test(brand.brand) ? 'up' : undefined
           }, brand.brand + ' ' + num(brand.sales) + (brand.share ? '（' + brand.share + '%）' : '') + (brand.ytd !== null && brand.ytd !== undefined ? ' · 累计 ' + num(brand.ytd) : '')))))))
     : null
+  const totals = (salesDoc && salesDoc.totals) || []
+  const totalsBlock = totals.length > 0
+    ? h('div', { style: { marginTop: 6 } },
+      h('div', { style: { fontSize: 10, color: '#7c9bc4', marginBottom: 3 } }, '市场总量（协会口径，暂无分品牌）'),
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
+        totals.map((item) => h('span', {
+          key: item.iso + item.month, className: 'ap-tag ap-mono',
+          title: item.sourceName + '｜' + (item.note || '')
+        }, item.market + ' ' + item.month + ' ' + num(item.total) + ' 辆' +
+          (item.yoy === null || item.yoy === undefined ? '' : '（同比 ' + (item.yoy > 0 ? '+' : '') + item.yoy + '%）')))))
+    : null
   const gapNote = salesDoc && salesDoc.gaps && salesDoc.gaps.length > 0
                     ? h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.65 } },
                       '未接入：' + salesDoc.gaps.map((item) => String(item).split('：')[0]).join('、') + '（口径与格式各不相同，需要逐国适配）')
@@ -2253,7 +2264,7 @@ function BrandStrip(props) {
 
                   return h('div', { className: 'ap-card' },
                     head, mapBlock, fxRow, tariffTable, exportGap,
-                    h('div', null, layoutHead, factoryGrid, companyRow, marketRow, gapNote),
+                    h('div', null, layoutHead, factoryGrid, companyRow, marketRow, totalsBlock, gapNote),
                     footer)
                 })(),
 

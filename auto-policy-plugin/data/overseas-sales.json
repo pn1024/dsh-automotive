@@ -319,8 +319,25 @@
     }
   ],
   "gaps": [
-    "法国、西班牙、意大利等欧洲分国注册量未接入：各国协会格式不同，可复用 KBA 的 xlsx 解析思路逐个适配。",
-    "泰国、印尼、马来西亚分国销量未接入：当地协会数据需付费或仅提供 PDF。",
-    "中东、澳洲未接入：市场规模较小，优先级低于欧洲与拉美。"
+    "法国 PFA / plateforme-automobile：站点响应超时且页面无结构化表格，未接入。",
+    "意大利 UNRAE：官网仅有旧新闻稿 PDF，无月度品牌表，未接入。",
+    "印尼 GAIKINDO、马来西亚 MAA、泰国 thaiauto：只公开年度或产销总量，品牌级数据需订阅，未接入。",
+    "澳洲 FCAI VFACTS：完整报告需订阅，官网仅提供样例 PDF，未接入。",
+    "中东（阿联酋、沙特）：统计门户不可达，未接入。",
+    "以上市场如需品牌级数据，用 scripts/add-overseas-sales.mjs 按核实来源人工补录（必须带 source-url）。"
+  ],
+  "totals": [
+    {
+      "market": "西班牙",
+      "iso": "ES",
+      "month": "2026-10",
+      "total": 98487,
+      "yoy": 1.8,
+      "sourceName": "ANFAC：Cifras clave 乘用车月度注册量",
+      "sourceUrl": "https://www.anfac.com/",
+      "auto": true,
+      "verifiedAt": "2026-11-30",
+      "note": "只有市场合计（Turismos），分品牌数据需订阅 ANFAC 报告。"
+    }
   ]
 }

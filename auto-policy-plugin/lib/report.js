@@ -238,6 +238,20 @@ export function renderReport(analysis, extras = {}) {
       lines.push('说明：名义年产能为企业公开披露的目标产能，不等于实际产量；本地化方式决定关税与运费的实际影响。〔D-FACTORY〕')
       lines.push('')
     }
+    const totals = (extras.overseasSales && extras.overseasSales.totals) || []
+    if (totals.length > 0) {
+      lines.push('### 海外市场总量（协会口径）')
+      lines.push('')
+      table(lines, ['市场', '月份', '乘用车注册', '同比', '来源'], totals.map((row) => [
+        row.market,
+        row.month,
+        thousands(row.total) + ' 辆',
+        row.yoy === null || row.yoy === undefined ? '—' : (row.yoy > 0 ? '+' : '') + row.yoy + '%',
+        '[来源](' + row.sourceUrl + ')'
+      ]))
+      lines.push('说明：这些市场只公开总量，分品牌数据需订阅协会报告，因此未列品牌明细。〔D-OSTOTAL〕')
+      lines.push('')
+    }
     const overseasSales = extras.overseasSales
     const markets = (overseasSales && overseasSales.markets) || []
     if (markets.length > 0) {
