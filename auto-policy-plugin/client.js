@@ -2366,7 +2366,7 @@ function BrandStrip(props) {
                   : null,
 
                 h('div', { className: 'ap-grid' },
-                  h('div', { className: 'ap-card' },
+                  h('div', { className: 'ap-card', style: { gridColumn: '1 / -1' } },
                     h('div', { className: 'ap-card-head' },
                       h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('psi') }, '政策强度走势 ↗'),
                       h('span', { className: 'ap-card-sub' }, '近 6 个月 PSI'), h(SourceLink, { source: src.psi })
@@ -2403,7 +2403,7 @@ function BrandStrip(props) {
                     ),
                     h(HBars, { rows: toolRows })
                   ),
-                  h('div', { className: 'ap-card', style: { gridColumn: '1 / -1' } },
+                  h('div', { className: 'ap-card' },
                     h('div', { className: 'ap-card-head' },
                       h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('brands') }, '品牌份额 TOP8 ↗'),
                       h('span', { className: 'ap-card-sub' }, '红色=同比下滑'), h(SourceLink, { source: src.brands })
