@@ -104,7 +104,8 @@ node scripts/ingest-plans.mjs --pages=4              # 「十五五」专项规�
 # 市场数据
 node scripts/sales-dongchedi.mjs --months=10         # 懂车帝销量
 node scripts/ingest-chery.mjs                        # 奇瑞官方公告
-node scripts/ingest-financials.mjs                   # 财报 + 预告 + 评级 + 一致预期 + PDF
+node scripts/ingest-financials.mjs
+node scripts/ingest-overseas.mjs                # 海外汇率（每日可跑）与关税清单核验                   # 财报 + 预告 + 评级 + 一致预期 + PDF
 
 # 运维
 node scripts/sources.mjs check                       # 数据源健康检查

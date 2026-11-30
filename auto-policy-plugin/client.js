@@ -1281,12 +1281,19 @@ function BrandStrip(props) {
 
       let body = null
       if (metric === 'tool') {
-        const rows = evidence.filter((policy) => (policy.tools || []).includes(key))
+        // 与卡片同一口径：近三个月窗口 + 每个政策只归一个主工具
+        const windowRows = (Array.isArray(data.recentPolicies) ? data.recentPolicies : []).filter(
+          (policy) => (policy.primaryTool || policy.tools?.[0] || '') === key
+        )
+        const fallbackRows = evidence.filter((policy) => (policy.tools || []).includes(key))
+        const rows = windowRows.length > 0 ? windowRows : fallbackRows
         body = rows.length
           ? h(React.Fragment, null,
-            h('div', { className: 'ap-readout' }, '该分类由以下 ' + rows.length + ' 份真实政策构成；条数按政策条目计数，一策多工具会分别计入。'),
+            h('div', { className: 'ap-readout' },
+              '近三个月（' + ((data.recentPolicies || []).length > 0 ? '含本期）' : '') +
+              '该工具分类共 ' + rows.length + ' 份政策。统计口径：每个政策只归一个主工具，同一份文件不会在多类里重复出现。'),
             policyTable(rows))
-          : h('div', { className: 'ap-empty' }, '本期该工具分类没有可核验政策。')
+          : h('div', { className: 'ap-empty' }, '近三个月该工具分类没有可核验政策。')
       } else if (metric === 'brand') {
         const models = ((data.modelMonthly || {})[month] || []).filter((row) => row.brand === key)
         const brandRows = (analysis.brands.rows || []).filter((row) => row.brand === key)
@@ -1943,6 +1950,53 @@ function BrandStrip(props) {
                     h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
                       '宏观=总量与政策环境，中观=产业与市场结构，微观=企业与条款；行政层级不作为分层依据。点证据编号可穿透到原文或数据来源；结论由规则引擎生成，不含模型推断。')
                   )
+                })(),
+
+                (() => {
+                  const overseas = data.overseas
+                  if (!overseas) return null
+                  const fx = overseas.fx
+                  const tariffRows = overseas.tariffs || []
+                  const currencies = ['USD', 'EUR', 'JPY', 'GBP', 'BRL', 'THB', 'MXN', 'TRY', 'AUD', 'RUB']
+                  const fxChips = fx && fx.rates
+                    ? currencies.filter((code) => fx.rates[code]).map((code) => ({ code, value: fx.rates[code] }))
+                    : []
+                  const stamp = fx && fx.asOf ? new Date(fx.asOf).toISOString().slice(0, 10) : ''
+                  return h('div', { className: 'ap-card' },
+                    h('div', { className: 'ap-card-head' },
+                      h('span', { className: 'ap-card-title' }, '海外市场 · 关税与汇率'),
+                      h('span', { className: 'ap-card-sub' }, '汇率每日更新 · 关税按官方口径维护')),
+                    fxChips.length > 0
+                      ? h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 } },
+                        h('span', { style: { fontSize: 10, color: '#7c9bc4', alignSelf: 'center' } }, '1 CNY ='),
+                        fxChips.map((item) =>
+                          h('span', { key: item.code, className: 'ap-tag ap-mono', title: '数据时间 ' + stamp },
+                            item.code + ' ' + (item.value >= 100 ? Math.round(item.value) : item.value.toFixed(3)))))
+                      : h('div', { className: 'ap-empty' }, '汇率暂未取到（接口不可用时保留空值，不显示旧汇率冒充实时）。'),
+                    tariffRows.length > 0
+                      ? h('table', { className: 'ap-tbl' },
+                        h('thead', null, h('tr', null,
+                          h('th', null, '市场'), h('th', null, '措施'), h('th', null, '税率'),
+                          h('th', null, '生效'), h('th', null, '口径时间'), h('th', null, '来源'))),
+                        h('tbody', null, tariffRows.map((row) =>
+                          h('tr', { key: row.market },
+                            h('td', null, row.market),
+                            h('td', null, row.measure),
+                            h('td', { className: 'ap-mono', style: { color: '#fda4af' } }, row.rate),
+                            h('td', { className: 'ap-mono' }, row.effectiveFrom || '—'),
+                            h('td', { className: 'ap-mono' }, row.verifiedAt || row.asOf || '—'),
+                            h('td', null, h('a', {
+                              className: 'ap-quote-link', href: row.sourceUrl,
+                              target: '_blank', rel: 'noopener noreferrer', title: row.sourceName
+                            }, '原文 ↗'))))))
+                      : h('div', { className: 'ap-empty' }, '暂无关税条目。'),
+                    overseas.exports && overseas.exports.status === 'unavailable'
+                      ? h('div', { style: { fontSize: 9.5, color: '#8aa0c0', marginTop: 8, lineHeight: 1.7 } },
+                        '数据缺口：行业月度出口总量暂未接入——' + overseas.exports.reason +
+                        ' 奇瑞官方出口口径已单列在品牌专项里，可作企业层面的海外观察口径。')
+                      : null,
+                    h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.6 } },
+                      '关税为人工维护清单，每条带来源与核验日期；超过 120 天未复核会提示。汇率来自公开接口，仅作换算参考。'))
                 })(),
 
                 (() => {

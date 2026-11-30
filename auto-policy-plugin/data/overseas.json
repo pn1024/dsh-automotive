@@ -1,0 +1,157 @@
+{
+  "dataset": {
+    "name": "海外市场",
+    "updatedAt": "2026-11-30",
+    "note": "汇率每日自动更新；关税为人工维护的官方口径清单，超过 120 天未复核会提示；出口月度数据源目前被 WAF 拦截，标记为缺口。"
+  },
+  "fx": {
+    "base": "CNY",
+    "asOf": "2026-11-30T02:51:30.669Z",
+    "providerAsOf": "Mon, 30 Nov 2026 00:02:32 +0000",
+    "rates": {
+      "USD": 0.150062,
+      "EUR": 0.137218,
+      "JPY": 23.946998,
+      "GBP": 0.114593,
+      "BRL": 0.849762,
+      "THB": 5.090565,
+      "MXN": 2.943774,
+      "RUB": 12.315271,
+      "AUD": 0.225948,
+      "IDR": 2754.820937,
+      "TRY": 7.593014,
+      "AED": 0.551103,
+      "SAR": 0.562732
+    },
+    "sourceName": "ER-API（exchangerate-api.com）",
+    "sourceUrl": "https://open.er-api.com/v6/latest/CNY"
+  },
+  "tariffs": [
+    {
+      "market": "欧盟",
+      "region": "EU",
+      "measure": "反补贴税 + 基础进口关税",
+      "rate": "附加 7.8%–35.3%，叠加 10% 基础关税",
+      "detail": "比亚迪 17%、吉利 18.8%、上汽 35.3%（不配合企业同档）；特斯拉上海工厂适用较低档",
+      "scope": "中国产纯电动乘用车",
+      "effectiveFrom": "2024-10-30",
+      "asOf": "2026-02-11",
+      "note": "2026 年 2 月起可按车型申请价格承诺＋配额豁免（首个获批为 Cupra Tavascan），中国车企可循同一路径申请。",
+      "sourceName": "Reuters Factbox：EU tariffs on imports of China-made EVs",
+      "sourceUrl": "https://za.investing.com/news/stock-market-news/factboxeu-tariffs-on-imports-of-chinamade-evs-4108709",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "market": "美国",
+      "region": "US",
+      "measure": "301 关税 + 232 关税 + 附加关税",
+      "rate": "整车 ≥100%，新能源乘用车 >200%（多轮叠加）",
+      "detail": "2024 年 9 月起新能源车 100%；2025 年 2—3 月两次加征共 20%；232 条款对零部件再加 25%；另有基础与对等关税",
+      "scope": "中国产整车与汽车零部件",
+      "effectiveFrom": "2024-09-27",
+      "asOf": "2025-04-21",
+      "note": "中国自主品牌对美出口敞口很小（2024 年约 11 万辆、占总出口约 1.7%，且多为非中资品牌），美国不是主销方向。",
+      "sourceName": "中信证券：美国挑起关税纠纷，汽车板块机大于危",
+      "sourceUrl": "https://stock.jrj.com.cn/2025/04/21091349697969.shtml",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "market": "巴西",
+      "region": "BR",
+      "measure": "进口关税（电动车恢复至上限）",
+      "rate": "整车 CBU 35%",
+      "detail": "2023 年 11 月公布的关税恢复时间表，2026 年 7 月 1 日到达 35% 上限；散件组装（SKD/CKD）仍保留零关税配额通道",
+      "scope": "进口纯电动整车",
+      "effectiveFrom": "2026-07-01",
+      "asOf": "2026-07-02",
+      "note": "零关税配额向本地组装倾斜，实际影响取决于是否本地化生产。",
+      "sourceName": "AutoPapo：Tax on imported electric cars jumps to 35%",
+      "sourceUrl": "https://autopapo.com/en/curta/tax-on-imported-electric-cars-jumps-to-35-but-there-is-a-loophole-for-chinese-cars/",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "market": "土耳其",
+      "region": "TR",
+      "measure": "额外保障关税",
+      "rate": "整车额外 40%（合计约 50%）",
+      "detail": "2023 年 3 月对中国新能源车加征 40%；2024 年 6 月扩展到全部中国车辆及零部件并设 7000 美元最低进口价；2025 年 1 月燃油与部分混动车型额外税从 40% 提到 50%",
+      "scope": "中国产整车与零部件",
+      "effectiveFrom": "2023-03-01",
+      "asOf": "2025-01-02",
+      "note": "2024 年 7 月起提出本地建厂可豁免额外关税，比亚迪已在当地签约建厂。",
+      "sourceName": "CNBC-e：土耳其对中国进口车加税",
+      "sourceUrl": "https://www.cnbce.com/otomotiv/cinden-ithal-edilen-araclara-zam-yolda-h8196",
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "market": "印度",
+      "region": "IN",
+      "measure": "进口关税",
+      "rate": "整车 70%–100%",
+      "detail": "按 CIF 价格分档征收，电动车未获单独豁免；另有本地化与认证要求",
+      "scope": "进口整车",
+      "effectiveFrom": "长期有效",
+      "asOf": "2024-01-01",
+      "note": "税率结构长期稳定，具体分档以印度海关税则为准，需按车型复核。",
+      "sourceName": "印度中央间接税与海关委员会（CBIC）关税税则",
+      "sourceUrl": "https://www.cbic.gov.in/entities/customs-tariff",
+      "verifiedAt": "2026-11-30"
+    }
+  ],
+  "exports": {
+    "status": "unavailable",
+    "reason": "中汽协进出口频道、海关总署统计查询、乘联会官网均被 WAF 拦截（403/412），能源局与统计局数据接口同样拒绝直连。",
+    "triedSources": [
+      "http://www.caam.org.cn/chn/4/cate_34/list_1.html（文章列表非结构化，正文需另行解析）",
+      "http://stats.customs.gov.cn/（HTTP 412）",
+      "https://data.stats.gov.cn/easyquery.htm（HTTP 403 UrlACL）",
+      "https://www.cpcaauto.com/（HTTP 403）"
+    ],
+    "note": "奇瑞官方出口数据已单独入库（chery-official.json，21 个月，其中 10 个月含出口口径），可作为企业层面海外观察口径；行业总量出口暂不展示。",
+    "nextStep": "如需行业出口总量，可改用「中汽协月度新闻稿正文解析」或采购海关数据接口，需先确认可稳定抓取。"
+  },
+  "markets": [
+    {
+      "market": "欧洲",
+      "note": "关税壁垒最高，但价格带可承受；本地建厂与价格承诺是当前主要突破方式",
+      "watchUrl": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp"
+    },
+    {
+      "market": "东南亚（泰国、印尼、马来西亚）",
+      "note": "以本地化生产＋补贴资格为准入前提，关税本身不是主要壁垒",
+      "watchUrl": "https://www.asean.org/"
+    },
+    {
+      "market": "拉美（巴西、墨西哥）",
+      "note": "关税恢复到上限，零关税配额与本地组装绑定",
+      "watchUrl": "https://www.gov.br/mdic/pt-br"
+    },
+    {
+      "market": "中东（阿联酋、沙特）",
+      "note": "关税低、无本地化强制要求，是中国品牌增长最快的市场之一",
+      "watchUrl": "https://www.mofcom.gov.cn/"
+    }
+  ],
+  "stale": [
+    {
+      "market": "欧盟",
+      "issue": "数据已 292 天未复核（阈值 120）"
+    },
+    {
+      "market": "美国",
+      "issue": "数据已 588 天未复核（阈值 120）"
+    },
+    {
+      "market": "巴西",
+      "issue": "数据已 151 天未复核（阈值 120）"
+    },
+    {
+      "market": "土耳其",
+      "issue": "数据已 697 天未复核（阈值 120）"
+    },
+    {
+      "market": "印度",
+      "issue": "数据已 1064 天未复核（阈值 120）"
+    }
+  ]
+}

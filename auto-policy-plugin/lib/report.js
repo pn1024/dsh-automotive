@@ -195,6 +195,39 @@ export function renderReport(analysis, extras = {}) {
     ])
   }
 
+  // 海外维度：关税与汇率按来源标注，出口总量缺口如实写明
+  const overseas = extras.overseas
+  if (overseas) {
+    lines.push('### 海外市场：关税与汇率')
+    lines.push('')
+    const tariffs = overseas.tariffs ?? []
+    if (tariffs.length > 0) {
+      table(lines, ['市场', '措施', '税率', '生效', '核验', '来源'], tariffs.map((row) => [
+        row.market,
+        row.measure,
+        row.rate,
+        row.effectiveFrom ?? '—',
+        row.verifiedAt ?? row.asOf ?? '—',
+        `[来源](${row.sourceUrl})`
+      ]))
+      lines.push('说明：关税为人工维护的官方口径清单，每条带来源与核验日期；超过 120 天未复核会在巡检中提示。税率以整车口径为主，具体车型需按税则复核。〔D-TARIFF〕')
+      lines.push('')
+    }
+    const fx = overseas.fx
+    if (fx && fx.rates) {
+      const codes = ['USD', 'EUR', 'JPY', 'GBP', 'BRL', 'THB', 'MXN', 'TRY']
+      const cells = codes.filter((code) => fx.rates[code]).map((code) => `${code} ${fx.rates[code]}`)
+      if (cells.length > 0) {
+        lines.push(`汇率（1 CNY =，数据时间 ${String(fx.asOf).slice(0, 10)}）：${cells.join('、')}。汇率只作换算参考，不构成价格竞争力判断。〔D-FX〕`)
+        lines.push('')
+      }
+    }
+    if (overseas.exports && overseas.exports.status === 'unavailable') {
+      lines.push(`海外销量缺口：行业月度出口总量暂未接入（${overseas.exports.reason}）。企业层面可看奇瑞官方出口口径，已在品牌专项中单列，不做行业外推。〔D-EXPORT-GAP〕`)
+      lines.push('')
+    }
+  }
+
   // 五、微观：企业与条款
   lines.push('## 五、微观：企业与条款')
   lines.push('')

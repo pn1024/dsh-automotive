@@ -57,6 +57,7 @@ const markdown = renderReport(overview.analysis, {
   financials: library.financials,
   linkage: overview.linkage,
   recentPolicies: overview.recentPolicies,
+  overseas: overview.overseas,
   salesMonths: library.monthly.length,
   sourceHealth: []
 })

@@ -72,7 +72,8 @@ export function loadLibrary(dataDirInput) {
     fingerprint(policyFile),
     fingerprint(salesFile),
     fingerprint(path.join(dataDir, 'financials.json')),
-    fingerprint(path.join(dataDir, 'chery-official.json'))
+    fingerprint(path.join(dataDir, 'chery-official.json')),
+    fingerprint(path.join(dataDir, 'overseas.json'))
   ].join('|')
   const cached = cache.get(dataDir)
   if (cached && cached.stamp === stamp) return cached.library
@@ -90,6 +91,15 @@ export function loadLibrary(dataDirInput) {
     }
   } catch {
     cheryOfficial = {}
+  }
+
+  // 海外市场：汇率自动更新，关税为人工维护清单，缺失时不影响主流程
+  let overseas = null
+  try {
+    const overseasFile = path.join(dataDir, 'overseas.json')
+    if (fs.existsSync(overseasFile)) overseas = JSON.parse(fs.readFileSync(overseasFile, 'utf8'))
+  } catch {
+    overseas = null
   }
 
   // 生产口径：只有带官方 URL 的政策才算数。示例条目保留在文件中供开发对照，
@@ -171,6 +181,7 @@ export function loadLibrary(dataDirInput) {
     brands,
     modelMonthly: salesLive ? salesDoc.modelMonthly ?? {} : {},
     cheryOfficial,
+    overseas,
     financials
   }
   cache.set(dataDir, { stamp, library })

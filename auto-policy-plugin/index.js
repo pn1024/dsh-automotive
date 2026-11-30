@@ -382,6 +382,7 @@ function buildTools(ctx, config) {
         financials: lib.financials,
         linkage: overview.linkage,
         recentPolicies: overview.recentPolicies,
+        overseas: overview.overseas,
         salesMonths: lib.monthly.length,
         sourceHealth: readSourceHealth()
       })
