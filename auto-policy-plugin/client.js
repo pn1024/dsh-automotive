@@ -2366,7 +2366,7 @@ function BrandStrip(props) {
                   : null,
 
                 h('div', { className: 'ap-grid' },
-                  h('div', { className: 'ap-card', style: { gridColumn: '1 / -1' } },
+                  h('div', { className: 'ap-card' },
                     h('div', { className: 'ap-card-head' },
                       h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('psi') }, '政策强度走势 ↗'),
                       h('span', { className: 'ap-card-sub' }, '近 6 个月 PSI'), h(SourceLink, { source: src.psi })
@@ -2394,14 +2394,6 @@ function BrandStrip(props) {
                       ? h(ShareLines, { series: data.salesSeries || [] })
                       : h('div', { className: 'ap-empty' }, '所选月份没有销量数据，无法绘制渗透率。请切换到有销量的月份（2026-01 起）。')
                   ),
-                  h('div', { className: 'ap-card' },
-                    h('div', { className: 'ap-card-head' },
-                      h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('brands') }, '品牌份额 TOP8 ↗'),
-                      h('span', { className: 'ap-card-sub' }, '红色=同比下滑'), h(SourceLink, { source: src.brands })
-                    ),
-                    h(HBars, { rows: brandRows })
-                  )
-                ),
 
 
                   h('div', { className: 'ap-card' },
@@ -2411,6 +2403,14 @@ function BrandStrip(props) {
                     ),
                     h(HBars, { rows: toolRows })
                   ),
+                  h('div', { className: 'ap-card', style: { gridColumn: '1 / -1' } },
+                    h('div', { className: 'ap-card-head' },
+                      h('button', { type: 'button', className: 'ap-card-title ap-link', onClick: () => openMetric('brands') }, '品牌份额 TOP8 ↗'),
+                      h('span', { className: 'ap-card-sub' }, '红色=同比下滑'), h(SourceLink, { source: src.brands })
+                    ),
+                    h(HBars, { rows: brandRows })
+                  )
+                ),
                   (() => {
                     const series = data.brandSeries
                     if (!series || !series.rows || series.rows.length === 0) return null
@@ -2501,6 +2501,7 @@ function BrandStrip(props) {
                       '宏观=总量与政策环境，中观=产业与市场结构，微观=企业与条款；行政层级不作为分层依据。点证据编号可穿透到原文或数据来源；结论由规则引擎生成，不含模型推断。')
                   )
                 })(),
+
 
                                 h('div', { className: 'ap-card ap-overseas-entry' },
                   h('div', { className: 'ap-card-head' },
