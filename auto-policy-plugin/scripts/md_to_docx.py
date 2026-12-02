@@ -107,14 +107,41 @@ def h2(document, text):
     set_font(run, H2_FONT, BODY_SIZE)
 
 
+def display_width(text):
+    """估算显示宽度：中文字符按 2，ASCII 按 1。"""
+    total = 0
+    for ch in str(text):
+        total += 2 if ord(ch) > 127 else 1
+    return total
+
+
+def column_widths(header, rest, total_width):
+    """按各列最长内容分配列宽，避免等宽分栏把短列撑得过宽。"""
+    weights = []
+    for index in range(len(header)):
+        longest = display_width(header[index])
+        for row in rest:
+            if index < len(row):
+                longest = max(longest, min(display_width(row[index]), 44))
+        weights.append(max(longest, 8))
+    scale = total_width / sum(weights)
+    return [max(int(w * scale), 1) for w in weights]
+
+
 def table_block(document, rows):
     if not rows:
         return
     header, *rest = rows
     table = document.add_table(rows=1, cols=len(header))
     table.style = "Table Grid"
+    table.autofit = False
+    text_width = int(Mm(156))  # A4 版心宽（210 - 28 - 26）
+    widths = column_widths(header, rest, text_width)
+    for index, width in enumerate(widths):
+        table.columns[index].width = width
     for index, cell_text in enumerate(header):
         cell = table.rows[0].cells[index]
+        cell.width = widths[index]
         cell.text = ""
         paragraph = cell.paragraphs[0]
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -124,6 +151,7 @@ def table_block(document, rows):
         cells = table.add_row().cells
         for index in range(len(header)):
             value = row[index] if index < len(row) else ""
+            cells[index].width = widths[index]
             cells[index].text = ""
             paragraph = cells[index].paragraphs[0]
             run = paragraph.add_run(value)

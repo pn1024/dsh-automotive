@@ -115,12 +115,15 @@ node scripts/sources.mjs check                       # 数据源健康检查
 node scripts/backup.mjs snapshot                     # 数据快照
 node scripts/smoke.mjs 2026-09 100000 奇瑞            # 回归测试
 node scripts/build-research-docx.mjs                 # 生成 Word 研究报告
+python scripts/md_to_docx.py --md reports/x.md --out reports/x.docx   # 任意 Markdown 转公文版式
+python scripts/polish_report_docx.py --docx reports/x.docx            # 补页码、表题居中、表注小字
 ```
 
 ### 报告
 
 - Markdown：`policy_report` 工具或面板「生成报告」，落盘到 `reports/`
 - Word：`node scripts/build-research-docx.mjs`，输出到 `data/reports/`，公文格式（A4，页边距 37/35/28/26mm，标题二号小标宋、正文三号仿宋、一级标题三号黑体、二级标题三号楷体）
+- 专项调研报告（非月度）：先写 Markdown，再用 `scripts/md_to_docx.py` 渲染、`scripts/polish_report_docx.py` 收尾（页码单页居右双页居左、表题居中、表注小四、落款右对齐），版式与月度报告一致
 
 ## 目录结构
 

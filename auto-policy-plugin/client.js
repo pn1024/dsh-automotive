@@ -1276,23 +1276,30 @@ function BrandStrip(props) {
 
     /** 全球地图：按国家显示工厂／关税／销量覆盖情况，点国家进明细。 */
     function OverseasMap(props) {
-      const { onPick, tariffs, factories, markets } = props
+      const { onPick, tariffs, factories, markets, brandLabel } = props
       const map = useWorldMap()
 
+      // 每个国家的中国品牌销量合计（用于深浅着色）与工厂/关税计数
       const statusOf = useMemo(() => {
         const byIso = new Map()
         const touch = (iso, kind) => {
           if (!iso) return
-          if (!byIso.has(iso)) byIso.set(iso, { factory: 0, tariff: 0, sales: 0 })
+          if (!byIso.has(iso)) byIso.set(iso, { factory: 0, tariff: 0, sales: 0, volume: 0 })
           byIso.get(iso)[kind] += 1
         }
         for (const item of tariffs || []) {
           for (const iso of item.isoList || (item.iso ? [item.iso] : [])) touch(iso, 'tariff')
         }
         for (const item of factories || []) touch(item.iso, 'factory')
-        for (const item of markets || []) touch(item.iso, 'sales')
+        for (const market of markets || []) {
+          touch(market.iso, 'sales')
+          const volume = (market.brands || []).reduce((sum, row) => sum + (Number(row.sales) || 0), 0)
+          if (byIso.has(market.iso)) byIso.get(market.iso).volume = Math.max(byIso.get(market.iso).volume, volume)
+        }
         return byIso
       }, [tariffs, factories, markets])
+
+      const maxVolume = Math.max(1, ...[...statusOf.values()].map((item) => item.volume || 0))
 
       if (map.loading) return h('div', { className: 'ap-empty' }, '地图加载中…')
       if (map.error) return h('div', { className: 'ap-empty' }, '地图暂不可用：' + map.error)
@@ -1300,10 +1307,14 @@ function BrandStrip(props) {
 
       const colorOf = (status) => {
         if (!status) return 'rgba(120,180,255,.07)'
-        if (status.factory > 0 && status.sales > 0) return 'rgba(103,232,249,.55)'
-        if (status.factory > 0) return 'rgba(103,232,249,.32)'
-        if (status.sales > 0) return 'rgba(163,230,53,.40)'
-        return 'rgba(253,164,175,.35)'
+        if (status.volume > 0) {
+          // 销量越多颜色越深：0 → .18，最大 → .92
+          const ratio = Math.min(1, status.volume / maxVolume)
+          const alpha = Math.round((0.18 + ratio * 0.74) * 100) / 100
+          return 'rgba(34,211,238,' + alpha + ')'
+        }
+        if (status.factory > 0) return 'rgba(103,232,249,.30)'
+        return 'rgba(253,164,175,.32)'
       }
 
       // 标记点：有工厂的国家画一个小圆，便于一眼看到产能落点
@@ -1351,7 +1362,9 @@ function BrandStrip(props) {
           strokeWidth: 1
         }, h('title', null, marker.company + ' · ' + marker.country)))),
         h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6, fontSize: 9.5, color: '#8aa0c0' } },
-          h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(103,232,249,.55)', marginRight: 4 } }), '工厂+销量'),
+          brandLabel ? h('span', { style: { color: '#67e8f9' } }, '当前品牌：' + brandLabel) : null,
+          h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(34,211,238,.90)', marginRight: 4 } }), '销量高'),
+          h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(34,211,238,.28)', marginRight: 4 } }), '销量低'),
           h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(103,232,249,.32)', marginRight: 4 } }), '有工厂'),
           h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(163,230,53,.40)', marginRight: 4 } }), '有销量'),
           h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(253,164,175,.35)', marginRight: 4 } }), '有关税'),
@@ -1451,6 +1464,7 @@ function BrandStrip(props) {
     function OverseasPage(props) {
       const { data, onBack, tab, setTab, onPickCountry, brand } = props
       const [globalPeriod, setGlobalPeriod] = useState('2026-H1')
+      const [factoryBrand, setFactoryBrand] = useState('全部')
       const overseas = data.overseas || {}
       const factories = (data.overseasFactories && data.overseasFactories.factories) || []
       const salesDoc = data.overseasSales || {}
@@ -1489,7 +1503,11 @@ function BrandStrip(props) {
         const rows = []
         for (const market of markets) {
           for (const item of market.brands) {
-            rows.push({ name: market.market + ' · ' + item.brand, value: Number(item.sales) || 0, display: num(item.sales) + ' 辆' })
+            rows.push({
+              name: item.brand + '｜' + market.market,
+              value: Number(item.sales) || 0,
+              display: num(item.sales) + ' 辆'
+            })
           }
         }
         return rows.sort((a, b) => b.value - a.value).slice(0, 12)
@@ -1498,10 +1516,13 @@ function BrandStrip(props) {
       const tariffBarRows = tariffs.map((row) => {
         const numbers = (String(row.rate).match(/\d+(?:\.\d+)?/g) || []).map(Number)
         const peak = numbers.length > 0 ? Math.max(...numbers) : 0
-        return { name: row.market, value: peak, display: String(row.rate).slice(0, 24) }
+        return { name: row.market, value: peak, display: peak + '%' }
       }).sort((a, b) => b.value - a.value)
 
-      const factoryBarRows = factories
+      // 产能：按品牌筛选后同步卡片与柱图
+      const factoryCompanies = ['全部', ...new Set(factories.map((row) => row.company))]
+      const visibleFactories = factoryBrand === '全部' ? factories : factories.filter((row) => row.company === factoryBrand)
+      const factoryBarRows = visibleFactories
         .filter((row) => Number(row.capacity) > 0)
         .map((row) => ({
           name: row.company + ' · ' + row.country,
@@ -1537,6 +1558,19 @@ function BrandStrip(props) {
         .sort((a, b) => b.value - a.value)
 
       const globalChina = markets.reduce((sum, row) => sum + row.brands.reduce((inner, item) => inner + (Number(item.sales) || 0), 0), 0)
+
+      // 各市场最近一个月中国品牌合计（零售对比条形图用）
+      const marketLatestBarRows = marketNames
+        .map((name) => {
+          const items = markets.filter((row) => row.market === name)
+          if (items.length === 0) return null
+          const latest = items.sort((a, b) => (a.month < b.month ? 1 : -1))[0]
+          const total = latest.brands.reduce((sum, item) => sum + (Number(item.sales) || 0), 0)
+          return { name: name + ' ' + latest.month.slice(2), value: total, display: num(total) + ' 辆' }
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.value - a.value)
+
       const globalTotal = markets.reduce((sum, row) => sum + (Number(row.marketTotal) || 0), 0)
 
       const tabs = [
@@ -1560,30 +1594,35 @@ function BrandStrip(props) {
           onClick: () => setTab(item.key)
         }, item.label)))
 
-      const marketCards = markets.map((market) => h('div', {
-        key: market.market + market.month,
-        style: { padding: '7px 0', borderBottom: '1px dashed rgba(90,150,220,.14)' }
-      },
-      h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 4, flexWrap: 'wrap' } },
-        h('span', { style: { fontSize: 11.5, fontWeight: 700, color: '#eaf6ff' } }, market.market),
-        h('span', { className: 'ap-tag ap-mono' }, market.month),
-        market.marketTotal ? h('span', { style: { fontSize: 10, color: '#8aa0c0' } }, '市场合计 ' + num(market.marketTotal) + ' 辆') : null,
-        market.marketYoY !== null && market.marketYoY !== undefined
-          ? h('span', { style: { fontSize: 10, color: market.marketYoY < 0 ? '#fda4af' : '#86efac' } }, '同比 ' + (market.marketYoY > 0 ? '+' : '') + market.marketYoY + '%')
-          : null,
-        h('span', { className: 'ap-tag', 'data-tone': market.auto ? 'up' : undefined }, market.auto ? '自动采集' : '人工核录'),
-        h('a', { className: 'ap-quote-link', href: market.sourceUrl, target: '_blank', rel: 'noopener noreferrer', title: market.sourceName, style: { marginLeft: 'auto' } }, '来源 ↗')),
-      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5 } },
-        market.brands.slice(0, 12).map((brand) => h('span', {
-          key: brand.brand,
-          className: 'ap-tag',
-          'data-tone': brand.related ? undefined : (/比亚迪|奇瑞/.test(brand.brand) ? 'up' : undefined),
-          title: brand.related ? '关联品牌：技术授权或参股，不计入中国品牌合计' : ''
-        }, brand.brand + ' ' + num(brand.sales))))))
+      const marketDetailRows = []
+      for (const market of markets) {
+        for (const brand of market.brands) {
+          marketDetailRows.push(h('tr', { key: market.market + market.month + brand.brand },
+            h('td', null, market.market),
+            h('td', { className: 'ap-mono' }, market.month),
+            h('td', null,
+              brand.brand,
+              brand.related ? h('span', { className: 'ap-tag', style: { marginLeft: 4, fontSize: 9 } }, '关联') : null),
+            h('td', { className: 'ap-mono' }, num(brand.sales)),
+            h('td', { className: 'ap-mono' }, brand.share === null || brand.share === undefined ? '—' : brand.share + '%'),
+            h('td', { className: 'ap-mono', style: { color: (brand.yoy || 0) < 0 ? '#fda4af' : '#86efac' } },
+              brand.yoy === null || brand.yoy === undefined ? '—' : (brand.yoy > 0 ? '+' : '') + brand.yoy + '%'),
+            h('td', null, h('a', {
+              className: 'ap-quote-link', href: market.sourceUrl, target: '_blank',
+              rel: 'noopener noreferrer', title: market.sourceName
+            }, '来源 ↗'))))
+        }
+      }
+      const marketCards = h('div', { style: { maxHeight: 320, overflowY: 'auto' } },
+        h('table', { className: 'ap-tbl' },
+          h('thead', null, h('tr', null,
+            h('th', null, '市场'), h('th', null, '月份'), h('th', null, '品牌'),
+            h('th', null, '销量'), h('th', null, '份额'), h('th', null, '同比'), h('th', null, '来源'))),
+          h('tbody', null, marketDetailRows)))
 
       const marketBlock = h('div', null,
         OCard('全球覆盖地图', '点高亮国家查看真实数据与来源',
-          h(OverseasMap, { tariffs, factories, markets, onPick: onPickCountry })),
+          h(OverseasMap, { tariffs, factories, markets, brandLabel: familyPattern ? brand : '', onPick: onPickCountry })),
         OCard('各市场中国品牌销量 TOP 12', '条形图 · 按销量排序',
           marketBarRows.length === 0
             ? h('div', { className: 'ap-empty' }, '暂无品牌销量数据。')
@@ -1617,15 +1656,23 @@ function BrandStrip(props) {
                   '中国车企在榜：比亚迪、吉利、奇瑞（2026H1 合计 13.5%）；中国汽车占世界份额约 31%。' +
                   ' 份额与销量为两个口径，切换期间不可直接相减。'))
               : h('div', { className: 'ap-empty' }, '暂无全球车企份额数据。')),
-          OCard('海外零售对比', '各市场中国品牌月度合计',
+          OCard('海外零售对比', '各市场中国品牌月度合计 · 有月度数据的市场才连线',
             marketSeriesRows.length === 0
               ? h('div', { className: 'ap-empty' }, '暂无跨月数据。')
-              : h(MultiBrandChart, {
-                months: marketMonths,
-                rows: marketSeriesRows,
-                selected: marketSeriesRows.map((row) => row.brand)
-              }))),
-        OCard('各市场品牌明细', markets.length + ' 个市场', marketCards),
+              : h('div', null,
+                h(HBars, { rows: marketLatestBarRows }),
+                marketSeriesRows.filter((row) => row.values.filter((value) => value !== null).length > 1).length > 0
+                  ? h('div', { style: { marginTop: 8 } },
+                    h('div', { style: { fontSize: 9.5, color: '#7c9bc4', marginBottom: 2 } }, '多月趋势（仅连续月份连成线）'),
+                    h(MultiBrandChart, {
+                      months: marketMonths,
+                      rows: marketSeriesRows,
+                      selected: marketSeriesRows.map((row) => row.brand)
+                    }))
+                  : null,
+                h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
+                  '条形图为各市场最近一个月中国品牌销量合计；折线仅市场有连续月份数据时出现（目前德国有 5 个月）。')))),
+        OCard('各市场品牌明细', markets.length + ' 个市场 · 可滚动', marketCards),
         OCard('市场总量（协会口径）', '只有总量、暂无分品牌',
           totals.map((row) => ORow(row.iso + row.month,
             h('span', null,
@@ -1655,7 +1702,7 @@ function BrandStrip(props) {
           h('td', { className: 'ap-mono' }, row.verifiedAt || row.asOf || '—'),
           h('td', null, h('a', { className: 'ap-quote-link', href: row.sourceUrl, target: '_blank', rel: 'noopener noreferrer', title: row.sourceName }, '原文 ↗'))))))
 
-      const factoryCards = factories.map((row) => h('div', {
+      const factoryCards = visibleFactories.map((row) => h('div', {
         key: row.company + row.country + row.city,
         style: { background: 'rgba(96,165,250,.05)', border: '1px solid rgba(120,180,255,.12)', borderRadius: 8, padding: '7px 9px', fontSize: 10.5, color: '#9db4d6', lineHeight: 1.6 }
       },
@@ -1680,13 +1727,34 @@ function BrandStrip(props) {
         ? h('div', { className: 'ap-empty' }, '汇率暂未取到。')
         : h(HBars, { rows: fxChips.map((item) => ({ name: item.code, value: item.value, display: item.value >= 100 ? Math.round(item.value) : item.value.toFixed(3) })) })),
         OCard('汇率', '1 CNY =（数据时间 ' + fxStamp + '）', fxRow),
-        OCard('关税水平对比', '取该市场税率上限（含基础关税）',
+        OCard('关税水平对比', '左侧条形取税率上限，右侧文字为完整口径',
           tariffBarRows.length === 0
             ? h('div', { className: 'ap-empty' }, '暂无关税数据。')
-            : h(HBars, { rows: tariffBarRows })),
+            : h('div', null,
+              h(HBars, { rows: tariffBarRows }),
+              h('div', { style: { marginTop: 8, display: 'grid', gap: 4 } },
+                tariffs.map((row) => h('div', {
+                  key: row.market,
+                  style: { fontSize: 9.5, color: '#8aa0c0', lineHeight: 1.6 },
+                  title: String(row.rate) + '｜' + (row.detail || '')
+                },
+                h('span', { style: { color: '#9db4d6', fontWeight: 600 } }, row.market + '：'),
+                h('span', {
+                  style: { display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }
+                }, String(row.rate))))))),
         OCard('关税与贸易措施', tariffs.length + ' 个市场', tariffTable),
-        OCard('海外产能布局', factories.length + ' 处工厂',
-          h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 } }, factoryCards)),
+        OCard('海外产能布局', visibleFactories.length + ' 处工厂（' + factoryBrand + '）',
+          h('div', null,
+            h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 8 } },
+              factoryCompanies.map((company) => h('button', {
+                key: company,
+                type: 'button',
+                className: 'ap-tag',
+                'data-tone': factoryBrand === company ? 'up' : undefined,
+                style: { cursor: 'pointer', border: factoryBrand === company ? undefined : '1px solid rgba(120,180,255,.2)' },
+                onClick: () => setFactoryBrand(company)
+              }, company))),
+            h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 } }, factoryCards))),
         OCard('海外工厂产能', '名义年产能 · 按企业归集',
           factoryBarRows.length === 0
             ? h('div', { className: 'ap-empty' }, '暂无已披露产能。')
