@@ -1305,12 +1305,12 @@ function BrandStrip(props) {
       if (map.error) return h('div', { className: 'ap-empty' }, '地图暂不可用：' + map.error)
       if (!map.data || !map.data.countries) return null
 
+      // 绝对分档：销量越高颜色越深，档位固定，不随筛选后的最大值漂移
       const colorOf = (status) => {
         if (!status) return 'rgba(120,180,255,.07)'
         if (status.volume > 0) {
-          // 销量越多颜色越深：0 → .18，最大 → .92
-          const ratio = Math.min(1, status.volume / maxVolume)
-          const alpha = Math.round((0.18 + ratio * 0.74) * 100) / 100
+          const volume = status.volume
+          const alpha = volume >= 50000 ? 0.92 : volume >= 20000 ? 0.74 : volume >= 5000 ? 0.56 : volume >= 1000 ? 0.38 : 0.24
           return 'rgba(34,211,238,' + alpha + ')'
         }
         if (status.factory > 0) return 'rgba(103,232,249,.30)'
@@ -1318,11 +1318,24 @@ function BrandStrip(props) {
       }
 
       // 标记点：有工厂的国家画一个小圆，便于一眼看到产能落点
+      // 同一国家有多处工厂时按索引做小偏移，避免重叠成一个点
+      const seenByIso = new Map()
       const markers = (factories || [])
         .map((item) => {
           const country = map.data.countries.find((row) => row.id === item.iso)
           if (!country) return null
-          return { key: item.company + item.country + item.city, lon: country.lon, lat: country.lat, company: item.company, country: item.country }
+          const index = seenByIso.get(item.iso) || 0
+          seenByIso.set(item.iso, index + 1)
+          const angle = index * 2.4
+          const radius = index === 0 ? 0 : 3 + index * 1.2
+          return {
+            key: item.company + item.country + item.city,
+            lon: country.lon + Math.cos(angle) * radius * 0.9,
+            lat: country.lat + Math.sin(angle) * radius * 0.5,
+            company: item.company,
+            country: item.country,
+            city: item.city
+          }
         })
         .filter(Boolean)
 
@@ -1360,7 +1373,7 @@ function BrandStrip(props) {
           fill: '#f59e0b',
           stroke: 'rgba(8,18,32,.9)',
           strokeWidth: 1
-        }, h('title', null, marker.company + ' · ' + marker.country)))),
+        }, h('title', null, marker.company + ' · ' + marker.country + (marker.city && marker.city !== '—' ? ' ' + marker.city : ''))))),
         h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6, fontSize: 9.5, color: '#8aa0c0' } },
           brandLabel ? h('span', { style: { color: '#67e8f9' } }, '当前品牌：' + brandLabel) : null,
           h('span', null, h('i', { style: { display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: 'rgba(34,211,238,.90)', marginRight: 4 } }), '销量高'),
@@ -1480,7 +1493,9 @@ function BrandStrip(props) {
         小鹏: /小鹏|xpeng/i,
         零跑: /零跑|leapmotor/i
       }
-      const familyPattern = BRAND_FAMILY[brand] || null
+      // 映射表里没有的品牌（小米、特斯拉等）直接用品牌名匹配，避免退回「不过滤」导致显示全部品牌
+      const escapedBrand = String(brand || '').replace(/[.*+?^${}()|[\]\\]/g, '\\      const familyPattern = BRAND_FAMILY[brand] || null')
+      const familyPattern = BRAND_FAMILY[brand] || (brand ? new RegExp(escapedBrand, 'i') : null)
       const matchBrand = (name) => (familyPattern ? familyPattern.test(String(name || '')) : true)
       // 只保留该品牌家族相关的行；某市场若没有相关记录则整条去掉，避免留下空壳
       const markets = marketsAll
@@ -1621,7 +1636,10 @@ function BrandStrip(props) {
           h('tbody', null, marketDetailRows)))
 
       const marketBlock = h('div', null,
-        OCard('全球覆盖地图', '点高亮国家查看真实数据与来源',
+        OCard('全球覆盖地图',
+          familyPattern
+            ? '当前品牌：' + brand + ' · 覆盖 ' + markets.length + ' 个市场' + (markets.length === 0 ? '（该品牌暂无海外销量数据）' : '')
+            : '点高亮国家查看真实数据与来源 · 颜色越深销量越高',
           h(OverseasMap, { tariffs, factories, markets, brandLabel: familyPattern ? brand : '', onPick: onPickCountry })),
         OCard('各市场中国品牌销量 TOP 12', '条形图 · 按销量排序',
           marketBarRows.length === 0
@@ -1661,15 +1679,29 @@ function BrandStrip(props) {
               ? h('div', { className: 'ap-empty' }, '暂无跨月数据。')
               : h('div', null,
                 h(HBars, { rows: marketLatestBarRows }),
-                marketSeriesRows.filter((row) => row.values.filter((value) => value !== null).length > 1).length > 0
-                  ? h('div', { style: { marginTop: 8 } },
-                    h('div', { style: { fontSize: 9.5, color: '#7c9bc4', marginBottom: 2 } }, '多月趋势（仅连续月份连成线）'),
-                    h(MultiBrandChart, {
-                      months: marketMonths,
-                      rows: marketSeriesRows,
-                      selected: marketSeriesRows.map((row) => row.brand)
-                    }))
-                  : null,
+                (() => {
+                  const multi = marketSeriesRows.filter((row) => row.values.filter((value) => value !== null).length > 1)
+                  if (multi.length === 0) return null
+                  return h('div', { style: { marginTop: 8 } },
+                    h('div', { style: { fontSize: 9.5, color: '#7c9bc4', marginBottom: 4 } }, '多月明细（绿色为环比上升，红色为下降）'),
+                    h('div', { style: { maxHeight: 200, overflowY: 'auto' } },
+                      h('table', { className: 'ap-tbl' },
+                        h('thead', null, h('tr', null,
+                          h('th', null, '市场'),
+                          marketMonths.map((month) => h('th', { key: month, className: 'ap-mono' }, month.slice(2))))),
+                        h('tbody', null, multi.map((row) => h('tr', { key: row.brand },
+                          h('td', null, row.brand),
+                          row.values.map((value, index) => {
+                            const previous = index > 0 ? row.values[index - 1] : null
+                            const up = previous !== null && value !== null && value > previous
+                            const down = previous !== null && value !== null && value < previous
+                            return h('td', {
+                              key: row.brand + marketMonths[index],
+                              className: 'ap-mono',
+                              style: { color: value === null ? '#5d7593' : up ? '#86efac' : down ? '#fda4af' : '#9db4d6' }
+                            }, value === null ? '—' : num(value))
+                          })))))))
+                })(),
                 h('div', { style: { fontSize: 9.5, color: '#6f88ab', marginTop: 6, lineHeight: 1.7 } },
                   '条形图为各市场最近一个月中国品牌销量合计；折线仅市场有连续月份数据时出现（目前德国有 5 个月）。')))),
         OCard('各市场品牌明细', markets.length + ' 个市场 · 可滚动', marketCards),
