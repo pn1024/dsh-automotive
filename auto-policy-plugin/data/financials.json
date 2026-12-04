@@ -1,7 +1,7 @@
 {
   "source": "东方财富数据中心（业绩报表 / 港股主要指标）",
   "endpoint": "https://datacenter-web.eastmoney.com/api/data/v1/get",
-  "updatedAt": "2026-11-24T06:36:12.109Z",
+  "updatedAt": "2026-12-04T01:30:04.181Z",
   "note": "A 股为营业总收入与归母净利润，港股为营业额与股东应占溢利；各自本币，不做汇率折算；季度数据以官方定期报告为准。",
   "companies": [
     {
@@ -144,12 +144,12 @@
       ],
       "ratings": {
         "total": 30,
-        "recentCount": 19,
+        "recentCount": 18,
         "windowDays": 180,
         "breakdown": [
           {
             "name": "买入",
-            "count": 19
+            "count": 18
           }
         ],
         "targetPrice": {
@@ -158,6 +158,12 @@
           "mean": 125.53
         },
         "latest": [
+          {
+            "date": "2026-12-02",
+            "org": "东吴证券",
+            "rating": "买入",
+            "title": "比亚迪2026年11月销量点评：销量突破50万辆，本土持续修复、纯电占比提升"
+          },
           {
             "date": "2026-11-13",
             "org": "中航证券",
@@ -169,12 +175,6 @@
             "org": "华安证券",
             "rating": "买入",
             "title": "单车盈利企稳，海外本地化贡献利润弹性"
-          },
-          {
-            "date": "2026-11-02",
-            "org": "东吴证券",
-            "rating": "买入",
-            "title": "比亚迪2026年10月销量点评：销量连续环比改善，本土加速回升、出口维持高位"
           }
         ]
       },
@@ -194,17 +194,17 @@
           {
             "year": 2026,
             "mark": "E",
-            "eps": 4.0700625
+            "eps": 4.012
           },
           {
             "year": 2027,
             "mark": "E",
-            "eps": 5.418806451613
+            "eps": 5.3481
           },
           {
             "year": 2028,
             "mark": "E",
-            "eps": 6.5573
+            "eps": 6.497206896552
           }
         ]
       },
@@ -851,12 +851,12 @@
       ],
       "ratings": {
         "total": 30,
-        "recentCount": 9,
+        "recentCount": 8,
         "windowDays": 180,
         "breakdown": [
           {
             "name": "买入",
-            "count": 9
+            "count": 8
           }
         ],
         "targetPrice": {
@@ -896,7 +896,7 @@
           {
             "year": 2025,
             "mark": "A",
-            "eps": 1.150040317305
+            "eps": 1.150040313954
           },
           {
             "year": 2026,
@@ -1127,9 +1127,9 @@
         ]
       },
       "consensus": {
-        "ratingOrgNum": 17,
+        "ratingOrgNum": 18,
         "buy": 10,
-        "add": 6,
+        "add": 7,
         "neutral": 1,
         "reduce": 0,
         "sale": 0,
@@ -1142,17 +1142,17 @@
           {
             "year": 2026,
             "mark": "E",
-            "eps": 0.776222222222
+            "eps": 0.417333333333
           },
           {
             "year": 2027,
             "mark": "E",
-            "eps": 2.250277777778
+            "eps": 1.999722222222
           },
           {
             "year": 2028,
             "mark": "E",
-            "eps": 3.472
+            "eps": 3.092
           }
         ]
       },
@@ -1383,6 +1383,19 @@
       "currency": "HKD",
       "periods": [
         {
+          "reportDate": "2026-09-30",
+          "reportType": "三季报",
+          "revenue": 69806550000,
+          "netProfit": 248411000,
+          "grossMargin": 11.317928,
+          "roe": null,
+          "eps": 0.18,
+          "noticeDate": "2026-11-20",
+          "derived": true,
+          "derivedNote": "东方财富港股指标接口尚未收录该期，按公司 2026-11-20 公告的三季度单季数据（营收 317.0 亿元、归母净利 0.4 亿元、毛利率 10.9%）与本年中报合并计算；毛利率为加权推算，EPS 按中报隐含股本折算。",
+          "sourceUrl": "https://m.sohu.com/a/1104213379_122014422/"
+        },
+        {
           "reportDate": "2026-06-30",
           "reportType": "中报",
           "revenue": 38106550000,
@@ -1569,6 +1582,16 @@
       "currency": "HKD",
       "periods": [
         {
+          "reportDate": "2026-09-30",
+          "reportType": "三季报",
+          "revenue": 315302752000,
+          "netProfit": 18061106000,
+          "grossMargin": 20.625746076584,
+          "roe": null,
+          "eps": 0.7,
+          "noticeDate": ""
+        },
+        {
           "reportDate": "2026-06-30",
           "reportType": "中报",
           "revenue": 208063227000,
@@ -1637,16 +1660,6 @@
           "roe": null,
           "eps": 0.95,
           "noticeDate": ""
-        },
-        {
-          "reportDate": "2024-09-30",
-          "reportType": "三季报",
-          "revenue": 256901191000,
-          "netProfit": 14632467000,
-          "grossMargin": 21.060744712546,
-          "roe": null,
-          "eps": 0.59,
-          "noticeDate": ""
         }
       ],
       "forecasts": [],
@@ -1654,5 +1667,9 @@
       "consensus": null,
       "reports": []
     }
-  ]
+  ],
+  "dataset": {
+    "updatedAt": "2026-12-04",
+    "note": "A 股走 RPT_LICO_FN_CPD、港股走 RPT_HKF10_FN_MAININDICATOR，均为年初至今累计口径。港股 2026 三季报：奇瑞、吉利、小鹏、小米已由接口取到；零跑接口未收录，按公司公告单季数据与本年中报合并补录并标记 derived。港股暂无业绩预告、机构评级与一致预期——东方财富研报接口（reportapi）只覆盖 A 股，港股 code 查询 hits 为 0。"
+  }
 }
