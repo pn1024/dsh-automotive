@@ -1,0 +1,5 @@
+﻿n 161
+{"id": "P-INTL-FR-1163898854", "title": "Hercules Tire & Rubber Company, Grant of Petition for Decision of Inconsequential Noncompliance", "docNo": "2026-23665", "issuer": "Transportation Department �� National Highway Traffic Safety Administration", "level": 0, "region": "US", "regionName": "����", "publishDate": "2026-11-20", "docType": "����", "toolTypes": ["����", "��׼"], "supplyChain": ["����"], "nevSpecific": false, "summary": "Hercules Tire & Rubber Company, (Hercules), has determined that certain Hercules Power ST2 radial trailer tires do not fully comply with Federal Motor Vehicle S", "content": "<html> <head> <title>Federal Register, Volume 91 Issue 223 (Friday, November 20, 2026)</title> </head> <body><pre> [Federal Register Volume 91, Number 223 (Friday, November 20, 2026)] [Notices] [Pa
+Counter({1: 91, 0: 57, 2: 13})
+Counter({None: 161})
+[('100000', 91), ('US', 57), ('430000', 13)]

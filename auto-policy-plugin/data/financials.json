@@ -1194,7 +1194,7 @@
       "secucode": "09973.HK",
       "name": "奇瑞汽车",
       "market": "HK",
-      "currency": "HKD",
+      "currency": "CNY",
       "periods": [
         {
           "reportDate": "2026-09-30",
@@ -1278,16 +1278,99 @@
         }
       ],
       "forecasts": [],
-      "ratings": null,
-      "consensus": null,
-      "reports": []
+      "ratings": {
+        "total": 8,
+        "recentCount": 8,
+        "windowDays": 180,
+        "breakdown": [
+          {
+            "name": "买入",
+            "count": 5
+          },
+          {
+            "name": "增持",
+            "count": 3
+          }
+        ],
+        "targetPrice": {
+          "count": 8,
+          "median": 35,
+          "mean": 35.8
+        },
+        "currency": "HKD",
+        "latest": [
+          {
+            "date": "2026-11-27",
+            "org": "CLSA",
+            "rating": "增持",
+            "title": ""
+          },
+          {
+            "date": "2026-11-19",
+            "org": "UBS",
+            "rating": "买入",
+            "title": ""
+          },
+          {
+            "date": "2026-11-04",
+            "org": "CITIC SEC",
+            "rating": "买入",
+            "title": ""
+          }
+        ],
+        "source": "etnet 盈利预测（逐家券商）"
+      },
+      "consensus": {
+        "ratingOrgNum": 8,
+        "buy": 5,
+        "add": 3,
+        "neutral": 0,
+        "reduce": 0,
+        "sale": 0,
+        "years": [
+          {
+            "year": 2026,
+            "mark": "E",
+            "eps": 3.4445,
+            "profit": 19637500000,
+            "highest": 20234,
+            "lowest": 17285
+          },
+          {
+            "year": 2027,
+            "mark": "E",
+            "eps": 4.1095,
+            "profit": 23816500000,
+            "highest": 25115,
+            "lowest": 21710
+          },
+          {
+            "year": 2028,
+            "mark": "E",
+            "eps": 4.61,
+            "profit": 26067000000,
+            "highest": 29264,
+            "lowest": 24010
+          }
+        ],
+        "currency": "CNY",
+        "epsUnit": "元",
+        "source": "etnet 盈利预测（市场一致预期）"
+      },
+      "reports": [],
+      "forecastSource": {
+        "name": "etnet 盈利预测",
+        "url": "https://www.etnet.com.hk/www/eng/stocks/realtime/quote_profit.php?code=9973",
+        "fetchedAt": "2026-12-04"
+      },
+      "quoteCurrency": "HKD"
     },
     {
       "code": "00175",
       "secucode": "00175.HK",
       "name": "吉利汽车",
       "market": "HK",
-      "currency": "HKD",
+      "currency": "CNY",
       "periods": [
         {
           "reportDate": "2026-09-30",
@@ -1371,16 +1454,103 @@
         }
       ],
       "forecasts": [],
-      "ratings": null,
-      "consensus": null,
-      "reports": []
+      "ratings": {
+        "total": 17,
+        "recentCount": 17,
+        "windowDays": 180,
+        "breakdown": [
+          {
+            "name": "买入",
+            "count": 12
+          },
+          {
+            "name": "增持",
+            "count": 4
+          },
+          {
+            "name": "中性",
+            "count": 1
+          }
+        ],
+        "targetPrice": {
+          "count": 17,
+          "median": 25,
+          "mean": 24.71
+        },
+        "currency": "HKD",
+        "latest": [
+          {
+            "date": "2026-11-17",
+            "org": "CITIGROUP",
+            "rating": "买入",
+            "title": ""
+          },
+          {
+            "date": "2026-11-06",
+            "org": "CHINA MERCHANTS",
+            "rating": "买入",
+            "title": ""
+          },
+          {
+            "date": "2026-11-06",
+            "org": "HSBC",
+            "rating": "买入",
+            "title": ""
+          }
+        ],
+        "source": "etnet 盈利预测（逐家券商）"
+      },
+      "consensus": {
+        "ratingOrgNum": 17,
+        "buy": 12,
+        "add": 4,
+        "neutral": 1,
+        "reduce": 0,
+        "sale": 0,
+        "years": [
+          {
+            "year": 2026,
+            "mark": "E",
+            "eps": 1.9215,
+            "profit": 20027500000,
+            "highest": 22598.79,
+            "lowest": 18873
+          },
+          {
+            "year": 2027,
+            "mark": "E",
+            "eps": 2.4,
+            "profit": 24839500000,
+            "highest": 32200,
+            "lowest": 18850
+          },
+          {
+            "year": 2028,
+            "mark": "E",
+            "eps": 2.76,
+            "profit": 29510000000,
+            "highest": 39300,
+            "lowest": 19099
+          }
+        ],
+        "currency": "CNY",
+        "epsUnit": "元",
+        "source": "etnet 盈利预测（市场一致预期）"
+      },
+      "reports": [],
+      "forecastSource": {
+        "name": "etnet 盈利预测",
+        "url": "https://www.etnet.com.hk/www/eng/stocks/realtime/quote_profit.php?code=0175",
+        "fetchedAt": "2026-12-04"
+      },
+      "quoteCurrency": "HKD"
     },
     {
       "code": "09863",
       "secucode": "09863.HK",
       "name": "零跑汽车",
       "market": "HK",
-      "currency": "HKD",
+      "currency": "CNY",
       "periods": [
         {
           "reportDate": "2026-09-30",
@@ -1477,16 +1647,107 @@
         }
       ],
       "forecasts": [],
-      "ratings": null,
-      "consensus": null,
-      "reports": []
+      "ratings": {
+        "total": 10,
+        "recentCount": 10,
+        "windowDays": 180,
+        "breakdown": [
+          {
+            "name": "买入",
+            "count": 6
+          },
+          {
+            "name": "增持",
+            "count": 2
+          },
+          {
+            "name": "中性",
+            "count": 1
+          },
+          {
+            "name": "减持",
+            "count": 1
+          }
+        ],
+        "targetPrice": {
+          "count": 10,
+          "median": 43,
+          "mean": 44.11
+        },
+        "currency": "HKD",
+        "latest": [
+          {
+            "date": "2026-12-01",
+            "org": "HSBC",
+            "rating": "中性",
+            "title": ""
+          },
+          {
+            "date": "2026-11-23",
+            "org": "CMB INT'L SEC",
+            "rating": "买入",
+            "title": ""
+          },
+          {
+            "date": "2026-11-23",
+            "org": "UBS",
+            "rating": "买入",
+            "title": ""
+          }
+        ],
+        "source": "etnet 盈利预测（逐家券商）"
+      },
+      "consensus": {
+        "ratingOrgNum": 10,
+        "buy": 6,
+        "add": 2,
+        "neutral": 1,
+        "reduce": 1,
+        "sale": 0,
+        "years": [
+          {
+            "year": 2026,
+            "mark": "E",
+            "eps": 0.68,
+            "profit": 979500000,
+            "highest": 3427.5,
+            "lowest": 340
+          },
+          {
+            "year": 2027,
+            "mark": "E",
+            "eps": 2.23,
+            "profit": 3174000000,
+            "highest": 6338.2,
+            "lowest": 1652
+          },
+          {
+            "year": 2028,
+            "mark": "E",
+            "eps": 3.71,
+            "profit": 5270000000,
+            "highest": 8430,
+            "lowest": 2124
+          }
+        ],
+        "currency": "CNY",
+        "epsUnit": "元",
+        "source": "etnet 盈利预测（市场一致预期）"
+      },
+      "reports": [],
+      "forecastSource": {
+        "name": "etnet 盈利预测",
+        "url": "https://www.etnet.com.hk/www/eng/stocks/realtime/quote_profit.php?code=9863",
+        "fetchedAt": "2026-12-04"
+      },
+      "quoteCurrency": "HKD"
     },
     {
       "code": "09868",
       "secucode": "09868.HK",
       "name": "小鹏汽车-W",
       "market": "HK",
-      "currency": "HKD",
+      "currency": "CNY",
       "periods": [
         {
           "reportDate": "2026-09-30",
@@ -1570,16 +1831,103 @@
         }
       ],
       "forecasts": [],
-      "ratings": null,
-      "consensus": null,
-      "reports": []
+      "ratings": {
+        "total": 16,
+        "recentCount": 16,
+        "windowDays": 180,
+        "breakdown": [
+          {
+            "name": "买入",
+            "count": 9
+          },
+          {
+            "name": "增持",
+            "count": 4
+          },
+          {
+            "name": "中性",
+            "count": 3
+          }
+        ],
+        "targetPrice": {
+          "count": 16,
+          "median": 62,
+          "mean": 61.78
+        },
+        "currency": "HKD",
+        "latest": [
+          {
+            "date": "2026-12-01",
+            "org": "MORGAN STANLEY",
+            "rating": "增持",
+            "title": ""
+          },
+          {
+            "date": "2026-11-26",
+            "org": "CLSA",
+            "rating": "增持",
+            "title": ""
+          },
+          {
+            "date": "2026-11-25",
+            "org": "DAIWA",
+            "rating": "买入",
+            "title": ""
+          }
+        ],
+        "source": "etnet 盈利预测（逐家券商）"
+      },
+      "consensus": {
+        "ratingOrgNum": 16,
+        "buy": 9,
+        "add": 4,
+        "neutral": 3,
+        "reduce": 0,
+        "sale": 0,
+        "years": [
+          {
+            "year": 2026,
+            "mark": "E",
+            "eps": -2.2956,
+            "profit": -4398250000,
+            "highest": -1424.3,
+            "lowest": -5471
+          },
+          {
+            "year": 2027,
+            "mark": "E",
+            "eps": -0.724,
+            "profit": -1382000000,
+            "highest": 2121,
+            "lowest": -3767
+          },
+          {
+            "year": 2028,
+            "mark": "E",
+            "eps": 0.23,
+            "profit": 429000000,
+            "highest": 5176,
+            "lowest": -3226
+          }
+        ],
+        "currency": "CNY",
+        "epsUnit": "元",
+        "source": "etnet 盈利预测（市场一致预期）"
+      },
+      "reports": [],
+      "forecastSource": {
+        "name": "etnet 盈利预测",
+        "url": "https://www.etnet.com.hk/www/eng/stocks/realtime/quote_profit.php?code=9868",
+        "fetchedAt": "2026-12-04"
+      },
+      "quoteCurrency": "HKD"
     },
     {
       "code": "01810",
       "secucode": "01810.HK",
       "name": "小米集团-W",
       "market": "HK",
-      "currency": "HKD",
+      "currency": "CNY",
       "periods": [
         {
           "reportDate": "2026-09-30",
@@ -1663,13 +2011,100 @@
         }
       ],
       "forecasts": [],
-      "ratings": null,
-      "consensus": null,
-      "reports": []
+      "ratings": {
+        "total": 15,
+        "recentCount": 15,
+        "windowDays": 180,
+        "breakdown": [
+          {
+            "name": "买入",
+            "count": 6
+          },
+          {
+            "name": "增持",
+            "count": 5
+          },
+          {
+            "name": "中性",
+            "count": 4
+          }
+        ],
+        "targetPrice": {
+          "count": 15,
+          "median": 34,
+          "mean": 33.69
+        },
+        "currency": "HKD",
+        "latest": [
+          {
+            "date": "2026-11-25",
+            "org": "CITIGROUP",
+            "rating": "买入",
+            "title": ""
+          },
+          {
+            "date": "2026-11-25",
+            "org": "BANK OF AMERICA",
+            "rating": "买入",
+            "title": ""
+          },
+          {
+            "date": "2026-11-25",
+            "org": "CLSA",
+            "rating": "增持",
+            "title": ""
+          }
+        ],
+        "source": "etnet 盈利预测（逐家券商）"
+      },
+      "consensus": {
+        "ratingOrgNum": 15,
+        "buy": 6,
+        "add": 5,
+        "neutral": 4,
+        "reduce": 0,
+        "sale": 0,
+        "years": [
+          {
+            "year": 2026,
+            "mark": "E",
+            "eps": 0.878,
+            "profit": 22955000000,
+            "highest": 28956,
+            "lowest": 20600
+          },
+          {
+            "year": 2027,
+            "mark": "E",
+            "eps": 1.03,
+            "profit": 27337000000,
+            "highest": 43103,
+            "lowest": 19400
+          },
+          {
+            "year": 2028,
+            "mark": "E",
+            "eps": 1.52,
+            "profit": 38536500000,
+            "highest": 46008,
+            "lowest": 29495
+          }
+        ],
+        "currency": "CNY",
+        "epsUnit": "元",
+        "source": "etnet 盈利预测（市场一致预期）"
+      },
+      "reports": [],
+      "forecastSource": {
+        "name": "etnet 盈利预测",
+        "url": "https://www.etnet.com.hk/www/eng/stocks/realtime/quote_profit.php?code=1810",
+        "fetchedAt": "2026-12-04"
+      },
+      "quoteCurrency": "HKD"
     }
   ],
   "dataset": {
     "updatedAt": "2026-12-04",
-    "note": "A 股走 RPT_LICO_FN_CPD、港股走 RPT_HKF10_FN_MAININDICATOR，均为年初至今累计口径。港股 2026 三季报：奇瑞、吉利、小鹏、小米已由接口取到；零跑接口未收录，按公司公告单季数据与本年中报合并补录并标记 derived。港股暂无业绩预告、机构评级与一致预期——东方财富研报接口（reportapi）只覆盖 A 股，港股 code 查询 hits 为 0。"
+    "note": "A 股走 RPT_LICO_FN_CPD、港股走 RPT_HKF10_FN_MAININDICATOR，均为年初至今累计口径。港股 2026 三季报：奇瑞、吉利、小鹏、小米已由接口取到；零跑接口未收录，按公司公告单季数据与本年中报合并补录并标记 derived。港股暂无业绩预告、机构评级与一致预期——东方财富研报接口（reportapi）只覆盖 A 股，港股 code 查询 hits 为 0。 港股评级与一致预期来自 etnet 盈利预测页（东方财富研报接口不覆盖港股）；EPS 为人民币元、目标价为港元。"
   }
 }

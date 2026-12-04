@@ -217,9 +217,15 @@ window.__ModuleLoader__.load({
 .ap-dot { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
 /* ---------- 行情表 ---------- */
-.ap-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
-.ap-tbl th { text-align: left; font-weight: 500; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #6f88ab; padding: 0 8px 6px 0; border-bottom: 1px solid rgba(90,150,220,.2); white-space: nowrap; }
-.ap-tbl td { padding: 5px 8px 5px 0; border-bottom: 1px solid rgba(90,150,220,.09); color: #cfe4ff; font-variant-numeric: tabular-nums; }
+/* 表格统一排版：表头与数据列对齐、数字右对齐、可滚动时表头吸顶 */
+.ap-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.ap-tbl th { text-align: left; vertical-align: bottom; font-weight: 600; font-size: 10px; letter-spacing: .02em; color: #7f9ab8; padding: 0 10px 6px 0; border-bottom: 1px solid rgba(90,150,220,.28); white-space: nowrap; line-height: 1.4; position: sticky; top: 0; z-index: 1; background: rgba(12,22,38,.94); }
+.ap-tbl td { padding: 6px 10px 6px 0; border-bottom: 1px solid rgba(90,150,220,.09); color: #cfe4ff; font-variant-numeric: tabular-nums; vertical-align: middle; line-height: 1.5; }
+.ap-tbl th:last-child, .ap-tbl td:last-child { padding-right: 0; }
+.ap-tbl th.ap-num, .ap-tbl td.ap-num { text-align: right; }
+.ap-tbl th.ap-mono, .ap-tbl td.ap-mono { text-align: right; font-variant-numeric: tabular-nums; }
+.ap-tbl td.ap-wrap { max-width: 260px; white-space: normal; word-break: break-word; }
+.ap-tbl td.ap-nowrap, .ap-tbl th.ap-nowrap { white-space: nowrap; }
 .ap-tbl tr[data-focus="true"] td { background: rgba(34,211,238,.07); }
 .ap-tbl tr[data-focus="true"] td:first-child { border-left: 2px solid #22d3ee; padding-left: 6px; }
 .ap-tbl tr:last-child td { border-bottom: 0; }
@@ -230,7 +236,7 @@ window.__ModuleLoader__.load({
 
 /* ---------- 条款 ---------- */
 .ap-clauses { display: flex; flex-direction: column; }
-.ap-clause { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: start; padding: 7px 0; border-bottom: 1px dashed rgba(90,150,220,.14); }
+.ap-clause { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px dashed rgba(90,150,220,.14); }
 .ap-clause > * { min-width: 0; }
 .ap-clause .ap-tag { white-space: nowrap; }
 .ap-clause-policy { display: -webkit-box; width: 100%; max-width: 100%; border: 0; background: transparent; padding: 0; text-align: left; font-size: 11px; font-weight: 600; color: #dbeafe; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; word-break: break-word; line-height: 1.5; cursor: pointer; }
@@ -986,11 +992,11 @@ function BrandStrip(props) {
               h('thead', null,
                 h('tr', null,
                   h('th', null, '公司'),
-                  h('th', null, '现价'),
-                  h('th', null, '涨跌'),
-                  h('th', null, '市值(亿)'),
-                  h('th', null, 'PE'),
-                  h('th', null, '20日')
+                  h('th', { className: 'ap-num' }, '现价'),
+                  h('th', { className: 'ap-num' }, '涨跌'),
+                  h('th', { className: 'ap-num' }, '市值(亿)'),
+                  h('th', { className: 'ap-num' }, 'PE'),
+                  h('th', { className: 'ap-num' }, '20日')
                 )),
               h('tbody', null,
                 items.map((item) => {
@@ -1136,7 +1142,7 @@ function BrandStrip(props) {
           ? h(React.Fragment, null,
             h('div', { className: 'ap-eyebrow', style: { marginTop: 6 } }, '条款级影响'),
             h('table', { className: 'ap-tbl' },
-              h('thead', null, h('tr', null, h('th', null, '条款'), h('th', null, '影响对象'), h('th', null, '方向'), h('th', null, '强度'))),
+                      h('thead', null, h('tr', null, h('th', null, '条款'), h('th', null, '影响对象'), h('th', null, '方向'), h('th', { className: 'ap-num' }, '强度'))),
               h('tbody', null, policy.clauses.map((clause, index) => {
                 const impact = clause.impact || {}
                 const tone = DIRECTION[impact.direction] || DIRECTION.neutral
@@ -1444,7 +1450,7 @@ function BrandStrip(props) {
           h('div', { style: { marginBottom: 3 } },
             market.market + ' ' + market.month + '：市场合计 ' + num(market.marketTotal) + ' 辆（同比 +' + market.marketYoY + '%）'),
           h('table', { className: 'ap-tbl' },
-            h('thead', null, h('tr', null, h('th', null, '品牌'), h('th', null, '销量'), h('th', null, '份额'), h('th', null, '同比'))),
+                      h('thead', null, h('tr', null, h('th', null, '品牌'), h('th', { className: 'ap-num' }, '销量'), h('th', { className: 'ap-num' }, '份额'), h('th', { className: 'ap-num' }, '同比'))),
             h('tbody', null, market.brands.map((brand) => h('tr', { key: brand.brand },
               h('td', null, brand.brand),
               h('td', { className: 'ap-mono' }, num(brand.sales)),
@@ -1632,7 +1638,7 @@ function BrandStrip(props) {
         h('table', { className: 'ap-tbl' },
           h('thead', null, h('tr', null,
             h('th', null, '市场'), h('th', null, '月份'), h('th', null, '品牌'),
-            h('th', null, '销量'), h('th', null, '份额'), h('th', null, '同比'), h('th', null, '来源'))),
+                          h('th', { className: 'ap-num' }, '销量'), h('th', { className: 'ap-num' }, '份额'), h('th', { className: 'ap-num' }, '同比'), h('th', null, '来源'))),
           h('tbody', null, marketDetailRows)))
 
       const marketBlock = h('div', null,
@@ -1725,7 +1731,7 @@ function BrandStrip(props) {
       const tariffTable = h('table', { className: 'ap-tbl' },
         h('thead', null, h('tr', null,
           h('th', null, '市场'), h('th', null, '措施'), h('th', null, '税率'),
-          h('th', null, '生效'), h('th', null, '核验'), h('th', null, '来源'))),
+                          h('th', { className: 'ap-num' }, '生效'), h('th', { className: 'ap-num' }, '核验'), h('th', null, '来源'))),
         h('tbody', null, tariffs.map((row) => h('tr', { key: row.market },
           h('td', null, row.market),
           h('td', null, row.measure),
@@ -1801,8 +1807,8 @@ function BrandStrip(props) {
 
       const globalTable = h('table', { className: 'ap-tbl' },
         h('thead', null, h('tr', null,
-          h('th', null, '市场'), h('th', null, '月份'), h('th', null, '品牌'),
-          h('th', null, '来源国/背景'), h('th', null, '销量'), h('th', null, '份额'), h('th', null, '同比'))),
+                            h('th', null, '市场'), h('th', null, '月份'), h('th', null, '品牌'),
+                            h('th', null, '来源国/背景'), h('th', { className: 'ap-num' }, '销量'), h('th', { className: 'ap-num' }, '份额'), h('th', { className: 'ap-num' }, '同比'))),
         h('tbody', null, globalRows.map((row) => h('tr', { key: row.market + row.brand },
           h('td', null, row.market),
           h('td', { className: 'ap-mono' }, row.month),
@@ -1933,7 +1939,7 @@ function BrandStrip(props) {
       }
 
       const policyTable = (rows) => h('table', { className: 'ap-tbl' },
-        h('thead', null, h('tr', null, h('th', null, '日期'), h('th', null, '政策'), h('th', null, '工具'), h('th', null, '原文'))),
+        h('thead', null, h('tr', null, h('th', { className: 'ap-num' }, '日期'), h('th', null, '政策'), h('th', null, '工具'), h('th', null, '原文'))),
         h('tbody', null, rows.map((policy) => h('tr', { key: policy.id },
           h('td', { className: 'ap-mono' }, policy.publishDate),
           h('td', null, h('button', { type: 'button', className: 'ap-link', onClick: () => onOpenPolicy(policy.id) }, policy.title)),
@@ -1967,7 +1973,7 @@ function BrandStrip(props) {
             : null,
           models.length
             ? h('table', { className: 'ap-tbl' },
-              h('thead', null, h('tr', null, h('th', null, '车型'), h('th', null, '原始品牌'), h('th', null, '销量（辆）'), h('th', null, '占品牌'))),
+                  h('thead', null, h('tr', null, h('th', null, '车型'), h('th', null, '原始品牌'), h('th', { className: 'ap-num' }, '销量（辆）'), h('th', { className: 'ap-num' }, '占品牌'))),
               h('tbody', null, models.map((row) => h('tr', { key: row.model + row.rawBrand },
                 h('td', null, row.model),
                 h('td', null, row.rawBrand),
@@ -1979,7 +1985,7 @@ function BrandStrip(props) {
       } else if (metric === 'brands') {
         const rows = analysis.brands.rows || []
         body = h('table', { className: 'ap-tbl' },
-          h('thead', null, h('tr', null, h('th', null, '品牌'), h('th', null, '零售（辆）'), h('th', null, '全国份额'), h('th', null, '下钻'))),
+                  h('thead', null, h('tr', null, h('th', null, '品牌'), h('th', { className: 'ap-num' }, '零售（辆）'), h('th', { className: 'ap-num' }, '全国份额'), h('th', null, '下钻'))),
           h('tbody', null, rows.map((row) => h('tr', { key: row.brand },
             h('td', null, row.brand),
             h('td', { className: 'ap-mono' }, num(row.retail)),
@@ -1991,7 +1997,7 @@ function BrandStrip(props) {
         body = h(React.Fragment, null,
           h('div', { className: 'ap-readout' }, '渗透率 =（纯电 + 插混 + 增程零售）÷ 全量乘用车零售。没有有效分省数据，因此不展示湖南数值。'),
           h('table', { className: 'ap-tbl' },
-            h('thead', null, h('tr', null, h('th', null, '月份'), h('th', null, '乘用车（辆）'), h('th', null, '新能源（辆）'), h('th', null, '渗透率'))),
+                  h('thead', null, h('tr', null, h('th', null, '月份'), h('th', { className: 'ap-num' }, '乘用车（辆）'), h('th', { className: 'ap-num' }, '新能源（辆）'), h('th', { className: 'ap-num' }, '渗透率'))),
             h('tbody', null, rows.map((point) => h('tr', { key: point.month },
               h('td', { className: 'ap-mono' }, point.month),
               h('td', { className: 'ap-mono' }, num(point.national.total)),
@@ -2700,8 +2706,8 @@ function BrandStrip(props) {
                       h('table', { className: 'ap-tbl' },
                         h('thead', null,
                           h('tr', null,
-                            h('th', null, '公司'), h('th', null, '报告期'), h('th', null, '营业收入'),
-                            h('th', null, '净利润'), h('th', null, '毛利率'), h('th', null, 'ROE'))),
+                  h('th', null, '公司'), h('th', { className: 'ap-num' }, '报告期'), h('th', { className: 'ap-num' }, '营业收入'),
+                  h('th', { className: 'ap-num' }, '净利润'), h('th', { className: 'ap-num' }, '毛利率'), h('th', { className: 'ap-num' }, 'ROE'))),
                         h('tbody', null,
                           list.map((company) => {
                             const latest = company.periods[0]
@@ -2771,8 +2777,8 @@ function BrandStrip(props) {
                     h('table', { className: 'ap-tbl' },
                       h('thead', null,
                         h('tr', null,
-                          h('th', null, '季度'), h('th', null, '政策条数'), h('th', null, '季度 PSI'),
-                          h('th', null, '平均毛利率'), h('th', null, '平均营收同比'))),
+                          h('th', null, '季度'), h('th', { className: 'ap-num' }, '政策条数'), h('th', { className: 'ap-num' }, '季度 PSI'),
+                          h('th', { className: 'ap-num' }, '平均毛利率'), h('th', { className: 'ap-num' }, '平均营收同比'))),
                       h('tbody', null,
                         rows.map((row) =>
                           h('tr', { key: row.quarter, 'data-focus': peak && row.quarter === peak.quarter ? 'true' : 'false' },

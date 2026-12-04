@@ -1,0 +1,228 @@
+[0] style=Normal align=CENTER (1) first=0 before=0 after=304800 ls=457200 rule=EXACTLY (4)
+     text=关于设立存量资产盘活专项基金的研究报告
+     run font=方正小标宋简体/方正小标宋简体 size=22.0 bold=False
+[1] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=为贯彻落实公司“十五五”规划和“2254644”发展思路，服务“一体两翼”业务格
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[2] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=一、必要性和可行性
+     run font=黑体/黑体 size=16.0 bold=False
+[3] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=（一）政策依据充分。
+     run font=楷体_GB2312/楷体_GB2312 size=16.0 bold=False
+[4] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=国家层面，国办发〔2022〕19号文系统部署存量资产盘活，明确老旧厂房、国有企业
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[5] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=（二）公司战略有明确要求。
+     run font=楷体_GB2312/楷体_GB2312 size=16.0 bold=False
+[6] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=公司坚持以习近平新时代中国特色社会主义思想为指导，落实省委、省政府、省国资委和兴
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[7] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=发展思路的内涵是：坚定服务全省“大资产”治理新格局、服务国资国企改革大局两大功能
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[8] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=资产管理板块“十五五”目标已经明确：累计实现资产处置及租赁收入16.2亿元以上，
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[9] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=从资产基础看，公司管理房屋资产总量较大，但产权、手续、区位条件参差，相当部分存在
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[10] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=（三）现实问题倒逼转型。
+     run font=楷体_GB2312/楷体_GB2312 size=16.0 bold=False
+[11] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=一是改造投入大、回收期长。行业城市更新项目平均投资回收期约8.32年，单靠自有资
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[12] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=二、行业情况和经验借鉴
+     run font=黑体/黑体 size=16.0 bold=False
+[13] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=（一）市场情况。
+     run font=楷体_GB2312/楷体_GB2312 size=16.0 bold=False
+[14] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=一是城市更新投资保持高位。据住房城乡建设部数据，2024年全国实施城市更新项目6
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[15] style=Normal align=CENTER (1) first=0 before=76200 after=38100 ls=304800 rule=EXACTLY (4)
+     text=表1  各地城市更新基金设立情况（公开披露口径）
+     run font=黑体/黑体 size=12.0 bold=False
+[16] style=Normal align=LEFT (0) first=0 before=0 after=76200 ls=190500 rule=EXACTLY (4)
+     text=数据来源：住房城乡建设部、地方人民政府文件及人民网、新华日报等公开报道；江苏省南
+     run font=仿宋_GB2312/仿宋_GB2312 size=10.5 bold=False
+[17] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=需要说明的是，上述基金多为政府引导、国企发起，主要投向旧改、城中村和基础设施，真
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[18] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=二是公募REITs进入常态化发行。2021年首批上市以来，年度发行规模由364亿
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+[19] style=Normal align=JUSTIFY (3) first=406400 before=0 after=0 ls=355600 rule=EXACTLY (4)
+     text=三是资金供给相对充裕。2025年地方政府专项债券投向城市更新近4500亿元，开发
+     run font=仿宋_GB2312/仿宋_GB2312 size=16.0 bold=False
+== styles ==
+Normal :: 仿宋_GB2312 16.0 bold=None
+Heading 1 :: None 14.0 bold=True
+Heading 2 :: None 13.0 bold=True
+Heading 3 :: None None bold=True
+Heading 4 :: None None bold=True
+Heading 5 :: None None bold=None
+Heading 6 :: None None bold=None
+Heading 7 :: None None bold=None
+Heading 8 :: None 10.0 bold=None
+Heading 9 :: None 10.0 bold=None
+Default Paragraph Font :: None None bold=None
+Normal Table :: None None bold=None
+macro :: Courier 10.0 bold=None
+List 3 :: None None bold=None
+List Number 2 :: None None bold=None
+List Number :: None None bold=None
+Caption :: None 9.0 bold=True
+List Bullet :: None None bold=None
+Body Text 3 :: None 8.0 bold=None
+List Bullet 3 :: None None bold=None
+Body Text :: None None bold=None
+List Number 3 :: None None bold=None
+List 2 :: None None bold=None
+List Continue :: None None bold=None
+List Bullet 2 :: None None bold=None
+Footer :: None None bold=None
+Header :: None None bold=None
+Subtitle :: None 12.0 bold=None
+List :: None None bold=None
+Body Text 2 :: None None bold=None
+List Continue 2 :: None None bold=None
+List Continue 3 :: None None bold=None
+Title :: None 26.0 bold=None
+Table Grid :: None None bold=None
+Light Shading :: None None bold=None
+Light Shading Accent 1 :: None None bold=None
+Light Shading Accent 2 :: None None bold=None
+Light Shading Accent 3 :: None None bold=None
+Light Shading Accent 4 :: None None bold=None
+Light Shading Accent 5 :: None None bold=None
+Light Shading Accent 6 :: None None bold=None
+Light List :: None None bold=None
+Light List Accent 1 :: None None bold=None
+Light List Accent 2 :: None None bold=None
+Light List Accent 3 :: None None bold=None
+Light List Accent 4 :: None None bold=None
+Light List Accent 5 :: None None bold=None
+Light List Accent 6 :: None None bold=None
+Light Grid :: None None bold=None
+Light Grid Accent 1 :: None None bold=None
+Light Grid Accent 2 :: None None bold=None
+Light Grid Accent 3 :: None None bold=None
+Light Grid Accent 4 :: None None bold=None
+Light Grid Accent 5 :: None None bold=None
+Light Grid Accent 6 :: None None bold=None
+Medium Shading 1 :: None None bold=None
+Medium Shading 1 Accent 1 :: None None bold=None
+Medium Shading 1 Accent 2 :: None None bold=None
+Medium Shading 1 Accent 3 :: None None bold=None
+Medium Shading 1 Accent 4 :: None None bold=None
+Medium Shading 1 Accent 5 :: None None bold=None
+Medium Shading 1 Accent 6 :: None None bold=None
+Medium Shading 2 :: None None bold=None
+Medium Shading 2 Accent 1 :: None None bold=None
+Medium Shading 2 Accent 2 :: None None bold=None
+Medium Shading 2 Accent 3 :: None None bold=None
+Medium Shading 2 Accent 4 :: None None bold=None
+Medium Shading 2 Accent 5 :: None None bold=None
+Medium Shading 2 Accent 6 :: None None bold=None
+Medium List 1 :: None None bold=None
+Medium List 1 Accent 1 :: None None bold=None
+Medium List 1 Accent 2 :: None None bold=None
+Medium List 1 Accent 3 :: None None bold=None
+Medium List 1 Accent 4 :: None None bold=None
+Medium List 1 Accent 5 :: None None bold=None
+Medium List 1 Accent 6 :: None None bold=None
+Medium List 2 :: None None bold=None
+Medium List 2 Accent 1 :: None None bold=None
+Medium List 2 Accent 2 :: None None bold=None
+Medium List 2 Accent 3 :: None None bold=None
+Medium List 2 Accent 4 :: None None bold=None
+Medium List 2 Accent 5 :: None None bold=None
+Medium List 2 Accent 6 :: None None bold=None
+Medium Grid 1 :: None None bold=None
+Medium Grid 1 Accent 1 :: None None bold=None
+Medium Grid 1 Accent 2 :: None None bold=None
+Medium Grid 1 Accent 3 :: None None bold=None
+Medium Grid 1 Accent 4 :: None None bold=None
+Medium Grid 1 Accent 5 :: None None bold=None
+Medium Grid 1 Accent 6 :: None None bold=None
+Medium Grid 2 :: None None bold=None
+Medium Grid 2 Accent 1 :: None None bold=None
+Medium Grid 2 Accent 2 :: None None bold=None
+Medium Grid 2 Accent 3 :: None None bold=None
+Medium Grid 2 Accent 4 :: None None bold=None
+Medium Grid 2 Accent 5 :: None None bold=None
+Medium Grid 2 Accent 6 :: None None bold=None
+Medium Grid 3 :: None None bold=None
+Medium Grid 3 Accent 1 :: None None bold=None
+Medium Grid 3 Accent 2 :: None None bold=None
+Medium Grid 3 Accent 3 :: None None bold=None
+Medium Grid 3 Accent 4 :: None None bold=None
+Medium Grid 3 Accent 5 :: None None bold=None
+Medium Grid 3 Accent 6 :: None None bold=None
+Dark List :: None None bold=None
+Dark List Accent 1 :: None None bold=None
+Dark List Accent 2 :: None None bold=None
+Dark List Accent 3 :: None None bold=None
+Dark List Accent 4 :: None None bold=None
+Dark List Accent 5 :: None None bold=None
+Dark List Accent 6 :: None None bold=None
+Colorful Shading :: None None bold=None
+Colorful Shading Accent 1 :: None None bold=None
+Colorful Shading Accent 2 :: None None bold=None
+Colorful Shading Accent 3 :: None None bold=None
+Colorful Shading Accent 4 :: None None bold=None
+Colorful Shading Accent 5 :: None None bold=None
+Colorful Shading Accent 6 :: None None bold=None
+Colorful List :: None None bold=None
+Colorful List Accent 1 :: None None bold=None
+Colorful List Accent 2 :: None None bold=None
+Colorful List Accent 3 :: None None bold=None
+Colorful List Accent 4 :: None None bold=None
+Colorful List Accent 5 :: None None bold=None
+Colorful List Accent 6 :: None None bold=None
+Colorful Grid :: None None bold=None
+Colorful Grid Accent 1 :: None None bold=None
+Colorful Grid Accent 2 :: None None bold=None
+Colorful Grid Accent 3 :: None None bold=None
+Colorful Grid Accent 4 :: None None bold=None
+Colorful Grid Accent 5 :: None None bold=None
+Colorful Grid Accent 6 :: None None bold=None
+Strong :: None None bold=True
+Emphasis :: None None bold=None
+Header Char :: None None bold=None
+Footer Char :: None None bold=None
+No Spacing :: None 11.0 bold=None
+Heading 1 Char :: None 14.0 bold=True
+Heading 2 Char :: None 13.0 bold=True
+Heading 3 Char :: None None bold=True
+Title Char :: None 26.0 bold=None
+Subtitle Char :: None 12.0 bold=None
+List Paragraph :: None None bold=None
+Body Text Char :: None None bold=None
+Body Text 2 Char :: None None bold=None
+Body Text 3 Char :: None 8.0 bold=None
+Macro Text Char :: Courier 10.0 bold=None
+Quote :: None None bold=None
+Quote Char :: None None bold=None
+Heading 4 Char :: None None bold=True
+Heading 5 Char :: None None bold=None
+Heading 6 Char :: None None bold=None
+Heading 7 Char :: None None bold=None
+Heading 8 Char :: None 10.0 bold=None
+Heading 9 Char :: None 10.0 bold=None
+Intense Quote :: None None bold=True
+Intense Quote Char :: None None bold=True
+Subtle Emphasis :: None None bold=None
+Intense Emphasis :: None None bold=True
+Subtle Reference :: None None bold=None
+Intense Reference :: None None bold=True
+Book Title :: None None bold=True
+TOC Heading :: None None bold=None
+== footer ==
+'— 1 —' align=CENTER (1)
+<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wo

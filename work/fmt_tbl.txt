@@ -1,0 +1,45 @@
+[21] 图1  2021年以来公募REITs新发行情况 align=CENTER (1) before=25400 after=101600 ls=279400
+    run font=黑体/黑体 size=12.0 bold=False
+[24] 图2  2025年存量资产盘活与城市更新主要资金来源 align=CENTER (1) before=25400 after=101600 ls=279400
+    run font=黑体/黑体 size=12.0 bold=False
+== table xml head ==
+<w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wpsCustomData="http://www.wps.cn/officeDocument/2013/wpsCustomData">
+  <w:tblPr>
+    <w:tblStyle w:val="32"/>
+    <w:tblW w:w="8845" w:type="dxa"/>
+    <w:jc w:val="center"/>
+    <w:tblBorders>
+      <w:top w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+      <w:left w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+      <w:bottom w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+      <w:right w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+      <w:insideH w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+      <w:insideV w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+    </w:tblBorders>
+    <w:tblLayout w:type="fixed"/>
+    <w:tblCellMar>
+      <w:top w:w="0" w:type="dxa"/>
+      <w:left w:w="108" w:type="dxa"/>
+      <w:bottom w:w="0" w:type="dxa"/>
+      <w:right w:w="108" w:type="dxa"/>
+    </w:tblCellMar>
+  </w:tblPr>
+  <w:tblGrid>
+    <w:gridCol w:w="680"/>
+    <w:gridCol w:w="850"/>
+    <w:gridCol w:w="2551"/>
+    <w:gridCol w:w="1360"/>
+    <w:gridCol w:w="1077"/>
+    <w:gridCol w:w="2324"/>
+  </w:tblGrid>
+  <w:tr w14:paraId="49397987">
+    <w:tblPrEx>
+      <w:tblBorders>
+        <w:top w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+        <w:left w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+        <w:bottom w:val="single" w:color="000000" w:sz="4" w:space="0"/>
+        <w:right w:val="single" w:co
+== cell font ==
+  cell run font=黑体/黑体 size=9.5 bold=True
+  para align=LEFT (0) ls=222250
+  cell run font=仿宋_GB2312/仿宋_GB2312 size=9.5 bold=False

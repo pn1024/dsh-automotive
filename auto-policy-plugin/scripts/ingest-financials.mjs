@@ -378,7 +378,9 @@ async function main() {
       secucode: item.secucode,
       name: item.name,
       market: item.market,
-      currency: item.market === 'HK' ? 'HKD' : 'CNY',
+      // 港股财报以人民币列报（如奇瑞 2412 亿元），报价与目标价才是港元，因此这里固定为报表币种
+    currency: 'CNY',
+    quoteCurrency: item.market === 'HK' ? 'HKD' : 'CNY',
       periods: item.periods,
       forecasts: item.forecasts ?? [],
       ratings: item.ratings ?? null,

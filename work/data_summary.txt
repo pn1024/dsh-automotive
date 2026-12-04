@@ -1,0 +1,838 @@
+## sales.dataset
+{
+ "name": "全国乘用车销量（懂车帝公开榜）",
+ "mode": "live",
+ "updatedAt": "2026-11-23",
+ "note": "全国与品牌零售来自懂车帝公开销量榜（零售/上险口径，与乘联会发布口径不同）；接口不提供有效分省销量，湖南数据不展示、不在库中保留；奇瑞出口量见 chery-official.json。",
+ "fields": {
+  "total": "乘用车零售量，单位：辆",
+  "nev": "新能源乘用车零售量，单位：辆",
+  "yoyTotal": "同比，%",
+  "yoyNev": "新能源同比，%",
+  "brandMonthly": "品牌月度零售量（辆），来自同一榜单"
+ },
+ "hunanMode": "unavailable",
+ "source": "懂车帝公开销量榜（rank_data_type=11）"
+}
+## sales.monthly
+{"month": "2026-01", "national": {"total": 1542604, "nev": 475954, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 75762, "yoy": null, "export": null}}
+{"month": "2026-02", "national": {"total": 1027510, "nev": 388165, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 54563, "yoy": null, "export": null}}
+{"month": "2026-03", "national": {"total": 1650556, "nev": 723064, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 66629, "yoy": null, "export": null}}
+{"month": "2026-04", "national": {"total": 1389368, "nev": 709645, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 63783, "yoy": null, "export": null}}
+{"month": "2026-05", "national": {"total": 1518284, "nev": 802317, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 63879, "yoy": null, "export": null}}
+{"month": "2026-06", "national": {"total": 1609551, "nev": 845081, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 71914, "yoy": null, "export": null}}
+{"month": "2026-07", "national": {"total": 1464775, "nev": 807627, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 73939, "yoy": null, "export": null}}
+{"month": "2026-08", "national": {"total": 1546437, "nev": 861538, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 85184, "yoy": null, "export": null}}
+{"month": "2026-09", "national": {"total": 1623216, "nev": 938602, "yoyTotal": null, "yoyNev": null}, "chery": {"retail": 84807, "yoy": null, "export": null}}
+{"month": "2026-10", "national": {"total": 1652148, "nev": 940719, "yoyTotal": 4.1, "yoyNev": 25.4}, "chery": {"retail": 82352, "yoy": null, "export": null}}
+## brandMonthly brands: 奇瑞,比亚迪,吉利,长安,上汽,长城,特斯拉,理想,小鹏,蔚来,零跑,小米
+## sample brand series 奇瑞
+[{"month": "2026-01", "retail": 75762}, {"month": "2026-02", "retail": 54563}]
+## brands(2026-10) top
+[{"brand": "比亚迪", "retail": 200552, "yoy": null, "nevRatio": null}, {"brand": "吉利", "retail": 196255, "yoy": null, "nevRatio": null}, {"brand": "长安", "retail": 88706, "yoy": null, "nevRatio": null}, {"brand": "奇瑞", "retail": 82352, "yoy": null, "nevRatio": null}, {"brand": "零跑", "retail": 81893, "yoy": null, "nevRatio": null}, {"brand": "上汽", "retail": 76197, "yoy": null, "nevRatio": null}, {"brand": "长城", "retail": 51924, "yoy": null, "nevRatio": null}, {"brand": "小米", "retail": 50123, "yoy": null, "nevRatio": null}, {"brand": "小鹏", "retail": 36911, "yoy": null, "nevRatio": null}, {"brand": "理想", "retail": 27018, "yoy": null, "nevRatio": null}, {"brand": "蔚来", "retail": 26395, "yoy": null, "nevRatio": null}, {"brand": "特斯拉", "retail": 8817, "yoy": null, "nevRatio": null}]
+## modelMonthly sample
+[{"model": "小米YU7", "rawBrand": "小米汽车", "brand": "小米", "count": 37869}, {"model": "博越L", "rawBrand": "吉利汽车", "brand": "吉利", "count": 34176}]
+
+## chery source=奇瑞控股官网新闻中心 note=集团销量含出口；出口为公告口径。与懂车帝国内上险口径不可直接相加或对比。部分月份公告未抓到，序列不完整。
+[{"month": "2025-09", "groupSales": 280469, "listedSales": 255584, "export": null, "nev": 91590, "brands": null, "title": "奇瑞集团前三季度销量超200万辆！同比增长14.5% 新能源与全球化成效显著 实现“五大历史突破”", "sourceUrl": "https://www.cheryholding.com/article/1079.html", "publishedAt": "2025-10-03 11:24:52"}, {"month": "2025-10", "groupSales": 281161, "listedSales": null, "export": 126434, "nev": 110346, "brands": [{"brand": "奇瑞", "sales": 169696}, {"brand": "星途", "sales": 9494}, {"brand": "捷途", "sales": 59073}, {"brand": "iCAR", "sales": 12393}, {"brand": "智界", "sales": 12810}], "title": "奇瑞集团10月销量28.1万辆 全球累计用户突破1800万 新能源规模增速双突破 年内出口最快速度突破百万辆", "sourceUrl": "https://www.cheryholding.com/article/1080.html", "publishedAt": "2025-11-02 11:37:22"}, {"month": "2025-11", "groupSales": 272536, "listedSales": 255809, "export": 136728, "nev": 116794, "brands": [{"brand": "奇瑞", "sales": 165511}, {"brand": "星途", "sales": 12021}, {"brand": "捷途", "sales": 55088}, {"brand": "iCAR", "sales": 11428}, {"brand": "智界", "sales": 11761}], "title": "新能源销量四连涨、出口连续7个月超10万辆奇瑞集团前11月销量256万辆，新能源突破80万辆，同比大增69.4%", "sourceUrl": "https://www.cheryholding.com/article/1082.html", "publishedAt": "2025-12-01 23:00:00"}]
+{"month": "2021-04", "groupSales": 282000, "listedSales": null, "export": null, "nev": null, "brands": null, "title": "奇瑞集团4月销量“继续开挂”劲增91.6% 出口2.2万辆再创今年新高", "sourceUrl": "https://www.cheryholding.com/article/849.html", "publishedAt": "2021-05-06 15:07:13"}
+{"month": "2021-08", "groupSales": 67182, "listedSales": null, "export": 20491, "nev": 55372, "brands": null, "title": "奇瑞集团1-8月销售汽车57.6万辆，同比增长61.6%", "sourceUrl": "https://www.cheryholding.com/article/885.html", "publishedAt": "2021-09-10 13:23:13"}
+{"month": "2022-02", "groupSales": 60419, "listedSales": null, "export": 19997, "nev": 10702, "brands": null, "title": "奇瑞集团2月销售汽车6.04万辆，同比增长26.4%，1-2月销量14.7万辆，出口涨三成，新能源增长超2倍", "sourceUrl": "https://www.cheryholding.com/article/915.html", "publishedAt": "2022-03-10 09:45:13"}
+{"month": "2022-03", "groupSales": 81818, "listedSales": null, "export": 69907, "nev": 53054, "brands": null, "title": "奇瑞集团3月销售汽车8.18万辆，同比增长2.2%，一季度销量22.9万辆，新能源增长超2倍，海外市场持续热销", "sourceUrl": "https://www.cheryholding.com/article/919.html", "publishedAt": "2022-04-11 10:35:11"}
+{"month": "2023-02", "groupSales": 103877, "listedSales": null, "export": null, "nev": null, "brands": null, "title": "劲增71.9%，跑出“加速度”！奇瑞集团2月销量10.39万辆", "sourceUrl": "https://www.cheryholding.com/article/962.html", "publishedAt": "2023-03-06 10:15:03"}
+{"month": "2023-03", "groupSales": 124954, "listedSales": null, "export": null, "nev": null, "brands": null, "title": "同比增长52.7%！奇瑞集团3月销售汽车12.5万辆，一季度累计销量创历史新高", "sourceUrl": "https://www.cheryholding.com/article/967.html", "publishedAt": "2023-04-06 09:46:27"}
+{"month": "2023-04", "groupSales": 126713, "listedSales": null, "export": null, "nev": null, "brands": null, "title": "奇瑞集团4月销售汽车12.7万辆，同比增长128%", "sourceUrl": "https://www.cheryholding.com/article/973.html", "publishedAt": "2023-05-06 12:37:47"}
+{"month": "2023-06", "groupSales": 145235, "listedSales": null, "export": null, "nev": null, "brands": null, "title": "刷新纪录！奇瑞集团上半年销量超74万辆，同比增长56%", "sourceUrl": "https://www.cheryholding.com/article/982.html", "publishedAt": "2023-07-05 09:34:16"}
+{"month": "2023-11", "groupSales": 212076, "listedSales": null, "export": null, "nev": null, "brands": null, "title": "再创新高！奇瑞集团11月销量21.2万辆，同比增长111%", "sourceUrl": "https://www.cheryholding.com/article/1001.html", "publishedAt": "2023-12-02 11:14:34"}
+{"month": "2024-04", "groupSales": 182049, "listedSales": null, "export": 89377, "nev": 32995, "brands": null, "title": "奇瑞集团4月销量18.2万辆，同比增长43.7%，1-4月份累计销量71.2万辆，新能源、出口继续提速", "sourceUrl": "https://www.cheryholding.com/article/1026.html", "publishedAt": "2024-05-02 17:12:46"}
+{"month": "2024-05", "groupSales": 188556, "listedSales": null, "export": 92481, "nev": 42733, "brands": null, "title": "奇瑞集团5月销量18.9万辆，同比增长35.5 %，前五月累计突破90万辆", "sourceUrl": "https://www.cheryholding.com/article/1033.html", "publishedAt": "2024-06-03 09:52:56"}
+{"month": "2024-06", "groupSales": 200412, "listedSales": null, "export": 97034, "nev": 44851, "brands": null, "title": "历史新高！奇瑞集团上半年销量突破110万辆，同比增长48.4%，新能源18.1万辆，出口53.2万辆", "sourceUrl": "https://www.cheryholding.com/article/1038.html", "publishedAt": "2024-07-02 10:00:00"}
+{"month": "2024-10", "groupSales": 272155, "listedSales": null, "export": 111922, "nev": 7, "brands": null, "title": "创造新历史！奇瑞首次年内销量突破200万辆 1-10月同比增长39.3%，累计销量、单月销量、出口、新能源再创“历史新高”", "sourceUrl": "https://www.cheryholding.com/article/1051.html", "publishedAt": "2024-11-01 19:00:43"}
+{"month": "2024-11", "groupSales": 280463, "listedSales": null, "export": 104911, "nev": 77830, "brands": null, "title": "再创纪录！奇瑞集团单月销量首次突破28万辆 1-11月累计销量230.5万辆，同比增长38.4%", "sourceUrl": "https://www.cheryholding.com/article/1059.html", "publishedAt": "2024-12-01 19:31:22"}
+{"month": "2025-03", "groupSales": 214770, "listedSales": null, "export": null, "nev": 62210, "brands": null, "title": "同比增长171.8%！奇瑞集团一季度销售新能源汽车16.3万辆 “油电协同”持续夯实“新能源不客气”", "sourceUrl": "https://www.cheryholding.com/article/1071.html", "publishedAt": "2025-04-03 10:04:00"}
+{"month": "2025-06", "groupSales": 233607, "listedSales": null, "export": null, "nev": 71582, "brands": null, "title": "奇瑞集团上半年销售汽车126万辆，创历史同期新高 出口55万辆保持中国品牌第一 新能源增长98.6%突破35万辆", "sourceUrl": "https://www.cheryholding.com/article/1075.html", "publishedAt": "2025-07-02 14:17:13"}
+{"month": "2025-07", "groupSales": 224439, "listedSales": null, "export": null, "nev": 65357, "brands": null, "title": "“世界500强”增速全球车企第一、出口突破500万辆中国品牌第一 奇瑞集团7月销售汽车22.44万辆，同比增长14.7%", "sourceUrl": "https://www.cheryholding.com/article/1076.html", "publishedAt": "2025-08-01 16:40:31"}
+{"month": "2025-08", "groupSales": 242736, "listedSales": null, "export": null, "nev": 71218, "brands": null, "title": "奇瑞集团8月销售汽车24.3万辆，其中出口12.95万辆，创单月出口新高！ 保持出口第一、获得J.D.Power质量评价三项自主第一", "sourceUrl": "https://www.cheryholding.com/article/1077.html", "publishedAt": "2025-09-01 23:50:15"}
+{"month": "2025-09", "groupSales": 280469, "listedSales": 255584, "export": null, "nev": 91590, "brands": null, "title": "奇瑞集团前三季度销量超200万辆！同比增长14.5% 新能源与全球化成效显著 实现“五大历史突破”", "sourceUrl": "https://www.cheryholding.com/article/1079.html", "publishedAt": "2025-10-03 11:24:52"}
+{"month": "2025-10", "groupSales": 281161, "listedSales": null, "export": 126434, "nev": 110346, "brands": [{"brand": "奇瑞", "sales": 169696}, {"brand": "星途", "sales": 9494}, {"brand": "捷途", "sales": 59073}, {"brand": "iCAR", "sales": 12393}, {"brand": "智界", "sales": 12810}], "title": "奇瑞集团10月销量28.1万辆 全球累计用户突破1800万 新能源规模增速双突破 年内出口最快速度突破百万辆", "sourceUrl": "https://www.cheryholding.com/article/1080.html", "publishedAt": "2025-11-02 11:37:22"}
+{"month": "2025-11", "groupSales": 272536, "listedSales": 255809, "export": 136728, "nev": 116794, "brands": [{"brand": "奇瑞", "sales": 165511}, {"brand": "星途", "sales": 12021}, {"brand": "捷途", "sales": 55088}, {"brand": "iCAR", "sales": 11428}, {"brand": "智界", "sales": 11761}], "title": "新能源销量四连涨、出口连续7个月超10万辆奇瑞集团前11月销量256万辆，新能源突破80万辆，同比大增69.4%", "sourceUrl": "https://www.cheryholding.com/article/1082.html", "publishedAt": "2025-12-01 23:00:00"}
+
+## financials source=东方财富数据中心（业绩报表 / 港股主要指标） note=A 股为营业总收入与归母净利润，港股为营业额与股东应占溢利；各自本币，不做汇率折算；季度数据以官方定期报告为准。
+{"code": "002594", "secucode": "002594.SZ", "name": "比亚迪", "market": "A", "currency": "CNY", "periods": [{"reportDate": "2026-09-30", "reportType": "三季报", "revenue": 566303672000, "netProfit": 22344978000, "grossMargin": 18.5192343235, "roe": 8.72, "eps": 2.45, "noticeDate": "2026-10-30"}, {"reportDate": "2026-06-30", "reportType": "中报", "revenue": 344815421000, "netProfit": 12325408000, "grossMargin": 18.8473478975, "roe": 4.86, "eps": 1.35, "noticeDate": "2026-08-29"}, {"reportDate": "2026-03-31", "reportType": "一季报", "revenue": 150225314000, "netProfit": 4084551000, "grossMargin": 18.806213978, "roe": 1.65, "eps": 0.448, "noticeDate": "2026-04-29"}, {"reportDate": "2025-12-31", "reportType": "年报", "revenue": 803964958000, "netProfit": 32619022000, "grossMargin": 17.7445292336, "roe": 15.31, "eps": 3.58, "noticeDate": "2026-03-28"}, {"reportDate": "2025-09-30", "reportType": "三季报", "revenue": 566265546000, "netProfit": 23333173000, "grossMargin": 17.873574459, "roe": 10.83, "eps": 2.56, "noticeDate": "2025-10-31"}, {"reportDate": "2025-06-30", "reportType": "中报", "revenue": 371280948000, "netProfit": 15510533000, "grossMargin": 18.0095044898, "roe": 7.43, "eps": 1.71, "noticeDate": "2025-08-30"}, {"reportDate": "2025-03-31", "reportType": "一季报", "revenue": 170360448000, "netProfit": 9154985000, "grossMargin": 20.0663143361, "roe": 4.37, "eps": 1.0391, "noticeDate": "2025-04-26"}, {"reportDate": "2024-12-31", "reportType": "年报", "revenue": 777102455000, "netProfit": 40254346000, "grossMargin": 19.4383427858, "roe": 26.05, "eps": 4.61, "noticeDate": "2025-03-25"}], "forecasts": [{"noticeDate": "2025-04-08", "reportDate": "2025-03-31", "type": "预增", "item": "归属于上市公司股东的净利润", "lower": 8500000000, "upper": 10000000000, "growthLower": 86.04, "growthUpper": 118.88, "content": "预计2025年1-3月归属于上市公司股东的净利润盈利:850,000万元至1,000,000万元,同比上年增长:86.04%至118.88%。", "reason": "二零二五年第一季度,新能源汽车行业依旧保持强劲的增长势能,公司作为行业领军企业,新能源汽车销量再创同期历史新高,且海外新能源汽车销量实现跨越式增长,进一步巩固了全球新能源汽车销量第一的领先地位。此外,公司依托持续扩大的规模效应和垂直整合的战略布局,助力集团业务盈利实现大幅增长。"}, {"noticeDate": "2025-04-08", "reportDate": "2025-03-31", "type": "预增", "item": "每股收益", "lower": 2.91, "upper": 3.42, "growthLower": null, "growthUpper": null, "content": "预计2025年1-3月每股收益盈利:2.91元至3.42元。", "reason": "二零二五年第一季度,新能源汽车行业依旧保持强劲的增长势能,公司作为行业领军企业,新能源汽车销量再创同期历史新高,且海外新能源汽车销量实现跨越式增长,进一步巩固了全球新能源汽车销量第一的领先地位。此外,公司依托持续扩大的规模效应和垂直整合的战略布局,助力集团业务盈利实现大幅增长。"}, {"noticeDate": "2024-01-30", "reportDate": "2023-12-31", "type": "预增", "item": "归属于上市公司股东的净利润", "lower": 2900000
+
+## overseas-sales dataset
+{
+ "name": "海外市场销量",
+ "updatedAt": "2026-11-30",
+ "note": "英国 SMMT、挪威 OFV、德国 KBA 为自动采集；巴西为人工核对录入；其余市场缺口如实列出。只收录可核到来源的数字。"
+}
+[
+ {
+  "market": "挪威",
+  "iso": "NO",
+  "month": "2026-11",
+  "marketTotal": null,
+  "marketYoY": null,
+  "brands": [
+   {
+    "brand": "小鹏",
+    "sales": 72,
+    "share": 6,
+    "yoy": null
+   },
+   {
+    "brand": "比亚迪",
+    "sales": 47,
+    "share": 3.9,
+    "yoy": null
+   }
+  ],
+  "sourceName": "OFV：registreringsstatistikk（品牌注册量 Top 榜）",
+  "sourceUrl": "https://ofv.no/registreringsstatistikk",
+  "note": "仅覆盖 OFV 公布的品牌 Top 榜，未上榜的中国品牌不在统计内。",
+  "auto": true,
+  "verifiedAt": "2026-11-30"
+ },
+ {
+  "market": "英国",
+  "iso": "GB",
+  "month": "2026-10",
+  "marketTotal": 152730,
+  "marketYoY": null,
+  "brands": [
+   {
+    "brand": "名爵（上汽）",
+    "sales": 7837,
+    "share": 5.1,
+    "yoy": 85.1
+   },
+   {
+    "brand": "Jaecoo（奇瑞）",
+    "sales": 6089,
+    "share": 4,
+    "yoy": 113.6
+   },
+   {
+    "brand": "比亚迪",
+    "sales": 6065,
+    "share": 4,
+    "yoy": 73.3
+   },
+   {
+    "brand": "奇瑞",
+    "sales": 3707,
+    "share": 2.4,
+    "yoy": 193.5
+   },
+   {
+    "brand": "Omoda（奇瑞）",
+    "sales": 3137,
+    "share": 2.1,
+    "yoy": 49.2
+   },
+   {
+    "brand": "吉利",
+    "sales": 2269,
+    "share": 1.5,
+    "yoy": 0
+   },
+   {
+    "brand": "零跑",
+    "sales": 1773,
+    "share": 1.2,
+    "yoy": 107.1
+   },
+   {
+    "brand": "极星（吉利）",
+    "sales": 864,
+    "share": 0.6,
+    "yoy": -30.8
+   },
+   {
+    "brand": "小鹏",
+    "sales": 330,
+    "share": 0.2,
+    "yoy": 120
+   },
+   {
+    "brand": "长城",
+    "sales": 2,
+    "share": 0,
+    "yoy": -90
+   }
+  ],
+  "sourceName": "SMMT：UK car registrations（月度品牌注册量）",
+  "sourceUrl": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
+  "auto": true,
+  "verifiedAt": "2026-11-30"
+ },
+ {
+  "market": "德国",
+  "iso": "DE",
+  "month": "2026-10",
+  "marketTotal": 254492,
+  "marketYoY": null,
+  "brands": [
+   {
+    "brand": "比亚迪",
+    "sales": 5173,
+    "ytd": 47961,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "名爵（上汽）",
+    "sales": 4140,
+    "ytd": 31503,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "零跑",
+    "sales": 3661,
+    "ytd": 19705,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "小鹏",
+    "sales": 1380,
+    "ytd": 8403,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "吉利",
+    "sales": 981,
+    "ytd": 3248,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "smart（吉利）",
+    "sales": 772,
+    "ytd": 7403,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "极星（吉利）",
+    "sales": 292,
+    "ytd": 4097,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "长城",
+    "sales": 200,
+    "ytd": 1389,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "领克（吉利）",
+    "sales": 174,
+    "ytd": 1101,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "Jaecoo（奇瑞）",
+    "sales": 131,
+    "ytd": 599,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "极氪（吉利）",
+    "sales": 80,
+    "ytd": 555,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "Omoda（奇瑞）",
+    "sales": 34,
+    "ytd": 215,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "东风",
+    "sales": 18,
+    "ytd": 69,
+    "share": null,
+    "yoy": null
+   },
+   {
+    "brand": "腾势",
+    "sales": 6,
+    "ytd": 6,
+    "share": null,
+    "yoy": null
+   }
+  ],
+  "sourceName": "KBA：FZ 10 乘用车按品牌新注册量（月度）",
+  "sourceUrl": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_10.xlsx?__blob=publicationFile&v=2",
+  "auto": true,
+  "verifiedAt": "2026-11-30",
+  "note": "品牌名为 KBA 原始写法（如 MG ROEWE、LYNK & CO），已映射为中文；当月为「-」表示无注册。"
+ },
+ {
+  "market": "俄罗斯",
+  "iso": "RU",
+  "month": "2026-10",
+  "marketTotal": 132894,
+  "marketYoY": -19.8,
+  "sourceName": "Autostat／爱普搜：俄罗斯 2026 年 10 月乘用车品牌销量",
+  "sourceUrl": "https://apsoto.com/news/209777",
+  "crossCheckUrl": "https://www.gazeta.ru/auto/news/2026/11/05/29676385.shtml",
+  "auto": false,
+  "manual": true,
+  "verifiedAt": "2026-11-30",
+  "note": "TENET 为奇瑞技术授权的俄本土品牌、Belgee 为吉利参股的白俄品牌，均单列但不计入中国品牌合计。累计口径：前十合计 10 个月 110.07 万辆（同比 +3.7%）。",
+  "brands": [
+   {
+    "brand": "哈弗（长城）",
+    "sales": 16868,
+    "share": 12.7,
+    "yoy": -35.4
+   },
+   {
+    "brand": "吉利",
+    "sales": 7890,
+    "share": 5.9,
+    "yoy": -44.6
+   },
+   {
+    "brand": "长安",
+    "sales": 7706,
+    "share": 5.8,
+    "yoy": 21
+   },
+   {
+    "brand": "捷途（奇瑞）",
+    "sales": 3770,
+    "share": 2.8,
+    "yoy": 20.3
+   },
+   {
+    "brand": "JELAND（奇瑞系，俄合资）",
+    "sales": 3031,
+    "share": 2.3,
+    "yoy": null
+   },
+   {
+    "brand": "TENET（奇瑞技术授权，俄本土品牌）",
+    "sales": 15285,
+    "share": 11.5,
+    "yoy": 77.1,
+    "related": true
+   },
+   {
+    "brand": "Belgee（吉利参股，白俄品牌）",
+    "sales": 6341,
+    "share": 4.8,
+    "yoy": -41.2,
+    "related": true
+   }
+  ],
+  "topAll": [
+   {
+    "brand": "拉达 LADA",
+    "sales": 29696,
+    "share": 22.3,
+    "yoy": -10.7,
+    "origin": "俄罗斯"
+   },
+   {
+    "brand": "哈弗 Haval",
+    "sales": 16868,
+    "share": 12.7,
+    "yoy": -35.4,
+    "origin": "中国（长城）"
+   },
+   {
+    "brand": "TENET",
+    "sales": 15285,
+    "share": 11.5,
+    "yoy": 77.1,
+    "origin": "俄本土（奇瑞技术授权）"
+   },
+   {
+    "brand": "吉利 Geely",
+    "sales": 7890,
+    "share": 5.9,
+    "yoy": -44.6,
+    "origin": "中国"
+   },
+   {
+    "brand": "长安 Changan",
+    "sales": 7706,
+    "share": 5.8,
+    "yoy": 21,
+    "origin": "中国"
+   },
+   {
+    "brand": "Belgee",
+    "sales": 6341,
+    "share": 4.8,
+    "yoy": -41.2,
+    "origin": "白俄（吉利参股）"
+   },
+   {
+    "brand": "丰田 Toyota",
+    "sales": 3958,
+    "share": 3,
+    "yoy": -5,
+    "origin": "日本"
+   },
+   {
+    "brand": "捷途 Jetour",
+    "sales": 3770,
+    "share": 2.8,
+    "yoy": 20.3,
+    "origin": "中国（奇瑞）"
+   },
+   {
+    "brand": "JELAND",
+    "sales": 3031,
+    "share": 2.3,
+    "yoy": null,
+    "origin": "俄中合资（奇瑞系）"
+   },
+   {
+    "brand": "马自达 Mazda",
+    "sales": 2714,
+    "share": 2,
+    "yoy": 152.2,
+    "origin": "日本"
+   }
+  ]
+ },
+ {
+  "market": "德国",
+  "iso": "DE",
+  "month": "2026-09",
+  "marketTotal": 256774,
+  "marketYoY": null,
+  "brands": [
+   {
+    "brand": "比亚迪",
+    "sales": 6040,
+    "ytd": 42788,
+    "share": null,
+    "yoy": null
+  
+## companyOverseas
+[
+ {
+  "company": "比亚迪",
+  "period": "2026-06",
+  "metric": "海外月销量",
+  "value": 160000,
+  "note": "首次突破 16 万辆；主要增量来自东南亚（泰国、印尼）、南美（巴西、墨西哥）、中东与澳洲",
+  "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
+  "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
+  "verifiedAt": "2026-11-30"
+ },
+ {
+  "company": "比亚迪",
+  "period": "2026-H1",
+  "metric": "海外累计销量",
+  "value": 789000,
+  "yoy": 68,
+  "note": "全年海外目标上调至 150 万辆",
+  "sourceName": "爱集微：比亚迪回应海外布局",
+  "sourceUrl": "https://www.laoyaoba.com/n/1115889",
+  "verifiedAt": "2026-11-30"
+ },
+ {
+  "company": "奇瑞",
+  "period": "2026-01~05",
+  "metric": "累计出口",
+  "value": 752800,
+  "note": "占集团总销量 68.38%，创中国车企同期出口纪录",
+  "sourceName": "AsiaEcon：Chery 全球制造网络",
+  "sourceUrl": "https://asiaeconnews.com/en/cherys-multi-point-playbook-weaving-a-global-manufacturing-network-through-system-export/",
+  "verifiedAt": "2026-11-30"
+ }
+]
+## totals
+[{"market": "西班牙", "iso": "ES", "month": "2026-10", "total": 98487, "yoy": 1.8, "sourceName": "ANFAC：Cifras clave 乘用车月度注册量", "sourceUrl": "https://www.anfac.com/", "auto": true, "verifiedAt": "2026-11-30", "note": "只有市场合计（Turismos），分品牌数据需订阅 ANFAC 报告。"}, {"market": "俄罗斯", "iso": "RU", "month": "2026-10", "total": 136806, "yoy": -19.9, "aebTotal": 133824, "ppkTotal": 136806, "ytd": 1104797, "ytdYoy": 1.1, "sourceName": "AEB 月度新闻稿（PPK 口径）", "sourceUrl": "https://aebrus.ru/upload/iblock/e64/EN-Car-Sales-in-October-2026.pdf", "auto": true, "verifiedAt": "2026-11-30", "note": "只有市场总量；AEB 自 2022 年后不再公布分品牌明细，品牌级数据需 Autostat Info / PPK 订阅。"}]
+## gaps
+["法国 PFA / plateforme-automobile：站点响应超时且页面无结构化表格，未接入。", "意大利 UNRAE：官网仅有旧新闻稿 PDF，无月度品牌表，未接入。", "印尼 GAIKINDO、马来西亚 MAA、泰国 thaiauto：只公开年度或产销总量，品牌级数据需订阅，未接入。", "澳洲 FCAI VFACTS：完整报告需订阅，官网仅提供样例 PDF，未接入。", "中东（阿联酋、沙特）：统计门户不可达，未接入。", "俄罗斯：AEB 已不再公布分品牌明细，品牌级需 Autostat Info / PPK 订阅；当前品牌数据按 Autostat 公开口径人工核录，每月需复核。", "以上市场如需品牌级数据，用 scripts/add-overseas-sales.mjs 按核实来源人工补录（必须带 source-url）。"]
+
+## overseas.tariffs
+[
+ {
+  "market": "欧盟",
+  "region": "EU",
+  "measure": "反补贴税 + 基础进口关税",
+  "rate": "附加 7.8%–35.3%，叠加 10% 基础关税",
+  "detail": "比亚迪 17%、吉利 18.8%、上汽 35.3%（不配合企业同档）；特斯拉上海工厂适用较低档",
+  "scope": "中国产纯电动乘用车",
+  "effectiveFrom": "2024-10-30",
+  "asOf": "2026-02-11",
+  "note": "2026 年 2 月起可按车型申请价格承诺＋配额豁免（首个获批为 Cupra Tavascan），中国车企可循同一路径申请。",
+  "sourceName": "Reuters Factbox：EU tariffs on imports of China-made EVs",
+  "sourceUrl": "https://za.investing.com/news/stock-market-news/factboxeu-tariffs-on-imports-of-chinamade-evs-4108709",
+  "verifiedAt": "2026-11-30",
+  "isoList": [
+   "AT",
+   "BE",
+   "BG",
+   "HR",
+   "CY",
+   "CZ",
+   "DK",
+   "EE",
+   "FI",
+   "FR",
+   "DE",
+   "GR",
+   "HU",
+   "IE",
+   "IT",
+   "LV",
+   "LT",
+   "LU",
+   "MT",
+   "NL",
+   "PL",
+   "PT",
+   "RO",
+   "SK",
+   "SI",
+   "ES",
+   "SE"
+  ],
+  "iso": "EU"
+ },
+ {
+  "market": "美国",
+  "region": "US",
+  "measure": "301 关税 + 232 关税 + 附加关税",
+  "rate": "整车 ≥100%，新能源乘用车 >200%（多轮叠加）",
+  "detail": "2024 年 9 月起新能源车 100%；2025 年 2—3 月两次加征共 20%；232 条款对零部件再加 25%；另有基础与对等关税",
+  "scope": "中国产整车与汽车零部件",
+  "effectiveFrom": "2024-09-27",
+  "asOf": "2025-04-21",
+  "note": "中国自主品牌对美出口敞口很小（2024 年约 11 万辆、占总出口约 1.7%，且多为非中资品牌），美国不是主销方向。",
+  "sourceName": "中信证券：美国挑起关税纠纷，汽车板块机大于危",
+  "sourceUrl": "https://stock.jrj.com.cn/2025/04/21091349697969.shtml",
+  "verifiedAt": "2026-11-30",
+  "iso": "US",
+  "isoList": [
+   "US"
+  ]
+ },
+ {
+  "market": "巴西",
+  "region": "BR",
+  "measure": "进口关税（电动车恢复至上限）",
+  "rate": "整车 CBU 35%",
+  "detail": "2023 年 11 月公布的关税恢复时间表，2026 年 7 月 1 日到达 35% 上限；散件组装（SKD/CKD）仍保留零关税配额通道",
+  "scope": "进口纯电动整车",
+  "effectiveFrom": "2026-07-01",
+  "asOf": "2026-07-02",
+  "note": "零关税配额向本地组装倾斜，实际影响取决于是否本地化生产。",
+  "sourceName": "AutoPapo：Tax on imported electric cars jumps to 35%",
+  "sourceUrl": "https://autopapo.com/en/curta/tax-on-imported-electric-cars-jumps-to-35-but-there-is-a-loophole-for-chinese-cars/",
+  "verifiedAt": "2026-11-30",
+  "iso": "BR",
+  "isoList": [
+   "BR"
+  ]
+ },
+ {
+  "market": "土耳其",
+  "region": "TR",
+  "measure": "额外保障关税",
+  "rate": "整车额外 40%（合计约 50%）",
+  "detail": "2023 年 3 月对中国新能源车加征 40%；2024 年 6 月扩展到全部中国车辆及零部件并设 7000 美元最低进口价；2025 年 1 月燃油与部分混动车型额外税从 40% 提到 50%",
+  "scope": "中国产整车与零部件",
+  "effectiveFrom": "2023-03-01",
+  "asOf": "2025-01-02",
+  "note": "2024 年 7 月起提出本地建厂可豁免额外关税，比亚迪已在当地签约建厂。",
+  "sourceName": "CNBC-e：土耳其对中国进口车加税",
+  "sourceUrl": "https://www.cnbce.com/otomotiv/cinden-ithal-edilen-araclara-zam-yolda-h8196",
+  "verifiedAt": "2026-11-30",
+  "iso": "TR",
+  "isoList": [
+   "TR"
+  ]
+ },
+ {
+  "market": "印度",
+  "region": "IN",
+  "measure": "进口关税",
+  "rate": "整车 70%–100%",
+  "detail": "按 CIF 价格分档征收，电动车未获单独豁免；另有本地化与认证要求",
+  "scope": "进口整车",
+  "effectiveFrom": "长期有效",
+  "asOf": "2024-01-01",
+  "note": "税率结构长期稳定，具体分档以印度海关税则为准，需按车型复核。",
+  "sourceName": "印度中央间接税与海关委员会（CBIC）关税税则",
+  "sourceUrl": "https://www.cbic.gov.in/entities/customs-tariff",
+  "verifiedAt": "2026-11-30",
+  "iso": "IN",
+  "isoList": [
+   "IN"
+  ]
+ },
+ {
+  "market": "俄罗斯",
+  "region": "RU",
+  "iso": "RU",
+  "isoList": [
+   "RU"
+  ],
+  "measure": "报废税（回收税）+ 增值税",
+  "rate": "报废税约 80–90 万卢布/辆，增值税 22%",
+  "detail": "2026 年 1 月起增值税由 20% 提高到 22%；报废税新规落地后，正规商业进口单车需缴 80–90 万卢布；2026 年 3 月生效《出租车本地化法案》，营运车需累计 3200 分本地化积分才能进入采购名录。",
+  "scope": "进口整车（含中国品牌）",
+  "effectiveFrom": "2026-01-01",
+  "asOf": "2026-11-17",
+  "verifiedAt": "2026-11-30",
+  "note": "本地化生产是唯一有效的税费对冲方式：哈弗图拉工厂本地化率超 65%、奇瑞通过 Tenet/Jeland 授权组装、吉利借 Belgee 白俄组装。",
+  "sourceName": "有驾：俄罗斯 10 月车市放榜（含税费与本地化口径）",
+  "sourceUrl": "https://www.yoojia.com/article/9972213251533264837.html"
+ },
+ {
+  "market": "加拿大",
+  "region": "CA",
+  "iso": "CA",
+  "isoList": [
+   "CA"
+  ],
+  "measure": "进口配额 + 许可证（替代 100% 附加税）",
+  "rate": "配额内按最惠国关税 6.1%；原 100% 附加税已于 2026-03-01 废除",
+  "detail": "2024-10-01 起对中国产电动车征 100% 附加税；2026-02-26 CBSA 公告，自 2026-03-01 起改为配额＋指定付运进口许可证，配额内按 6.1% 征税，配额以先到先得管理。",
+  "scope": "中国产电动车及部分混动乘用车、卡车、巴士、货车",
+  "effectiveFrom": "2026-03-01",
+  "asOf": "2026-02-26",
+  "verifiedAt": "2026-11-30",
+  "note": "初始配额年度上半年（2026-03-01 至 2026-08-31）可用 24,500 辆，下半年另有 24,500 辆及未用完额度；许可证有效期 60 天。",
+  "sourceName": "香港工业贸易署：加拿大进口中国制造电动车许可证要求（引 CBSA 公告）",
+  "sourceUrl": "https://www.tid.gov.hk/sc/tradecircular/2026/ci2152026.html?categoryId=18"
+ },
+ {
+  "market": "墨西哥",
+  "region": "MX",
+  "iso": "MX",
+  "isoList": [
+   "MX"
+  ],
+  "measure": "对无自贸协定国家加征关税",
+  "rate": "多数类别 20%–35%，最高 50%",
+  "detail": "2025-12 墨西哥参议院通过上调关税措施，涉及 1,463 个税则项，覆盖汽车及零部件等；多数类别由最初提议的 50% 下调至 20% 或 35%，2026-01-01 起生效。",
+  "scope": "中国等与墨西哥无自贸协定国家的进口整车与零部件",
+  "effectiveFrom": "2026-01-01",
+  "asOf": "2025-12-11",
+  "verifiedAt": "2026-11-30",
+  "note": "具体税率取决于税则号，需按车型与零部件类别逐项核对；墨西哥同时是美国市场的中转与本地化跳板。",
+  "sourceName": "BSS/AFP：墨西哥批准上调对中国等国进口关税",
+  "sourceUrl": "https://www.bssnews.net/business/340922"
+ },
+ {
+  "market": "泰国",
+  "region": "TH",
+  "iso": "TH",
+  "isoList": [
+   "TH"
+  ],
+  "measure": "EV3.5 进口关税减免 + 强制本地生产",
+  "rate": "200 万泰铢以内乘用车最高 40% CBU 关税减免；超 200 万泰铢取消优惠",
+  "detail": "EV3.5 政策由 2024 年覆盖至 2027 年：只有售价 200 万泰铢以内车型可享最高 40% CBU 进口关税减免；消费税对 700 万泰铢以内电动车维持 2%；购车补贴由 EV3.0 最高 15 万泰铢降至 5–10 万泰铢（电池 ≥50kWh）/ 2–5 万泰铢（<50kWh）。",
+  "scope": "进口纯电乘用车",
+  "effectiveFrom": "2024-01-01",
+  "asOf": "2026-07-21",
+  "verifiedAt": "2026-11-30",
+  "note": "核心约束是「进口补偿生产」：享惠车企必须按刚性比例在本地生产，纯整车进口模式已难持续。",
+  "sourceName": "新浪财经：东南亚新能源汽车政策大转向（泰国 EV3.5 细则）",
+  "sourceUrl": "https://finance.sina.com.cn/wm/2026-07-21/doc-iniipxxe9344648.shtml"
+ },
+ {
+  "market": "东南亚（马来西亚/印尼）",
+  "region": "SEA",
+  "iso": "MY",
+  "isoList": [
+   "MY",
+   "ID"
+  ],
+  "measure": "进口门槛提高 + 本地化要求",
+  "rate": "非统一税率，按整车进口门槛与本地采购比例管理",
+  "detail": "马来西亚、印尼跟随泰国收紧中国产纯电整车进口条件，提高整车进口门槛与税负，同时要求增加本地生产与零部件采购；2025 年中国 EV 占东南亚约九成份额，是政策转向的直接背景。",
+  "scope": "进口纯电整车",
+  "effectiveFrom": "2026-01-01",
+  "asOf": "2026-09-03",
+  "verifiedAt": "2026-11-30",
+  "note": "两国尚未形成统一税率口径，实际以本地化比例与补贴资格为准；未接入分国销量数据。",
+  "sourceName": "观察者网：东南亚对中国 EV 收紧进口条件",
+  "sourceUrl": "https://m.163.com/dy/article/L5U72U8J051481US.html"
+ }
+]
+## overseas.markets
+[
+ {
+  "market": "欧洲",
+  "note": "关税壁垒最高，但价格带可承受；本地建厂与价格承诺是当前主要突破方式",
+  "watchUrl": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp"
+ },
+ {
+  "market": "东南亚（泰国、印尼、马来西亚）",
+  "note": "以本地化生产＋补贴资格为准入前提，关税本身不是主要壁垒",
+  "watchUrl": "https://www.asean.org/"
+ },
+ {
+  "market": "拉美（巴西、墨西哥）",
+  "note": "关税恢复到上限，零关税配额与本地组装绑定",
+  "watchUrl": "https://www.gov.br/mdic/pt-br"
+ },
+ {
+  "market": "中东（阿联酋、沙特）",
+  "note": "关税低、无本地化强制要求，是中国品牌增长最快的市场之一",
+  "watchUrl": "https://www.mofcom.gov.cn/"
+ }
+]
+
+## market-snapshot summary
+{"medianPct": -0.17, "medianPe": 21.2, "up": 2, "down": 6, "total": 10, "leader": {"name": "小鹏集团-W", "pct": 0.86}, "laggard": {"name": "比亚迪", "pct": -0.46}, "readout": "样本 10 家整车与生态公司：2 家上涨、6 家下跌，中位数 -0.17%。领涨 小鹏集团-W 0.86%，领跌 比亚迪 -0.46%。奇瑞汽车报 20.1 港元，0%，跑赢板块中位数 0.17 个百分点。奇瑞 PE(TTM) 5.4，同业正 PE 中位数 21.2，估值低于板块中位。行情为公开接口报价，可能存在延迟；仅作研究参考，不构成投资建议。"}
+{"secid": "116.09973", "code": "09973", "name": "奇瑞汽车", "market": "HK", "focus": true, "price": 20.1, "pct": 0, "pe": 5.4, "mcap": 116473748043, "currency": "HKD", "trend": [{"date": "2026-11-09", "close": 23.46}, {"date": "2026-11-10", "close": 23.54}, {"date": "2026-11-11", "close": 23.24}, {"date": "2026-11-12", "close": 22.52}, {"date": "2026-11-13", "close": 22.18}, {"date": "2026-11-16", "close": 22.46}, {"date": "2026-11-17", "close": 22.16}, {"date": "2026-11-18", "close": 22.52}, {"date": "2026-11-19", "close": 22}, {"date": "2026-11-20", "close": 21.36}, {"date": "2026-11-23", "close": 21.12}, {"date": "2026-11-24", "close": 21.12}, {"date": "2026-11-25", "close": 20.26}, {"date": "2026-11-26", "close": 20.26}, {"date": "2026-11-27", "close": 20.74}, {"date": "2026-11-30", "close": 21}, {"date": "2026-12-01", "close": 20.76}, {"date": "2026-12-02", "close": 20.12}, {"date": "2026-12-03", "close": 20.1}, {"date": "2026-12-04", "close": 20.1}]}
+
+## linkage
+{
+ "updatedAt": "2026-11-24T06:40:49.386Z",
+ "note": "由 lib/linkage.js 计算，供 Word 报告读取",
+ "rows": [
+  {
+   "quarter": "2026Q3",
+   "policyCount": 4,
+   "psi": 15.8,
+   "avgGrossMargin": 17.1,
+   "avgRevenueGrowth": -6.6,
+   "sampleCompanies": {
+    "margin": 5,
+    "growth": 5
+   }
+  },
+  {
+   "quarter": "2026Q2",
+   "policyCount": 3,
+   "psi": 16.3,
+   "avgGrossMargin": 17.3,
+   "avgRevenueGrowth": -2.9,
+   "sampleCompanies": {
+    "margin": 5,
+    "growth": 5
+   }
+  },
+  {
+   "quarter": "2026Q1",
+   "policyCount": 0,
+   "psi": 0,
+   "avgGrossMargin": 18.1,
+   "avgRevenueGrowth": 6.2,
+   "sampleCompanies": {
+    "margin": 5,
+    "growth": 5
+   }
+  },
+  {
+   "quarter": "2025Q4",
+   "policyCount": 7,
+   "psi": 38,
+   "avgGrossMargin": 18.1,
+   "avgRevenueGrowth": 6.9,
+   "sampleCompanies": {
+    "margin": 5,
+    "growth": 5
+   }
+  },
+  {
+   "quarter": "2025Q3",
+   "policyCount": 4,
+   "psi": 13.7,
+   "avgGrossMargin": 17.8,
+   "avgRevenueGrowth": null,
+   "sampleCompanies": {
+    "margin": 5,
+    "growth": 0
+   }
+  },
+  {
+   "quarter": "2025Q2",
+   "policyCount": 4,
+   "psi": 20.8,
+   "avgGrossMargin": 17.6,
+   "avgRevenueGrowth": null,
+   "sampleCompanies": {
+    "margin": 5,
+    "growth": 0
+   }
+  }
+ ]
+}
+
+## policies dataset
+{
+ "name": "汽车政策研究库（示例种子集）",
+ "mode": "live",
+ "version": "0.1.0",
+ "updatedAt": "2026-11-26",
+ "note": "政策来自国务院政策文件库、湖南省政府文件搜索、省工信厅规范性文件、省发改委通知公告、国家法律法规数据库与美国联邦公报；湖南条目 13 条。",
+ "fields": {
+  "level": "0=国际 1=国家 2=省 3=市",
+  "toolTypes": "补贴/税收/路权/双积分/标准/基建/贸易/以旧换新/规划",
+  "direction": "positive=利好需求或供给 negative=抑制需求或抬升成本",
+  "magnitude": "1=提示性 2=有量化条款 3=直接改变购车/用车成本结构"
+ }
+}
+{"id": "P-INTL-FR-1163898854", "title": "Hercules Tire & Rubber Company, Grant of Petition for Decision of Inconsequential Noncompliance", "docNo": "2026-23665", "issuer": "Transportation Department · National Highway Traffic Safety Administration", "level": 0, "region": "US", "regionName": "美国", "publishDate": "2026-11-20", "docType": "公告", "toolTypes": ["补贴", "标准"], "supplyChain": ["整车"], "nevSpecific": false, "summary": "Hercules Tire & Rubber Company, (Hercules), has determined that certain Hercules Power ST2 radial trailer tires do not fully comply with Federal Motor Vehicle S", "content": "<html> <head> <title>Federal Register, Volume 91 Issue 223 (Friday, November 20, 2026)</title> </head> <body><pre> [Federal Register Volume 91, Number 223 (Friday, November 20, 2026)] [Notices] [Pages 75436-75437] From the Federal Register Online via the Government Publishing Office [<a href=\"http://www.gpo.gov\">www.gpo.gov</a>] [FR Doc No: 2026-23665]\n-----------------------------------------------------------------------\nNational Highway Traffic Safety Administration\nHercules Tire & Rubber Company, Grant of Petition for Decision of Inconsequential Noncompliance\nAGENCY: National High
+
+## overseas factories
+[
+ {
+  "company": "比亚迪",
+  "country": "泰国",
+  "city": "罗勇",
+  "capacity": 150000,
+  "mode": "全工艺（DKD 起步）",
+  "status": "已投产",
+  "startYear": 2024,
+  "note": "当前唯一已投产的海外全工艺工厂",
+  "sourceName": "网通社：比亚迪海外月销首破 16 万辆",
+  "sourceUrl": "https://siteapp.news18a.com/m/news/storys_262631.html?ina_from=xiaoxiongyouhao",
+  "verifiedAt": "2026-11-30",
+  "iso": "TH"
+ },
+ {
+  "company": "比亚迪",
+  "country": "乌兹别克斯坦",
+  "city": "—",
+  "capacity": 50000,
+  "mode": "CKD（UzAuto 合资）",
+  "status": "已投产",
+  "startYear": 2024,
+  "note": "规划长期扩至 50 万辆",
+  "sourceName": "Motor Fan：中国 OEM 海外工厂一览",
+  "sourceUrl": "https://motor-fan.jp/article/1630683/",
+  "verifiedAt": "2026-11-30",
+  "iso": "UZ"
+ },
+ {
+  "company": "比亚迪",
+  "country": "印尼",
+  "city": "Subang",
+  "capacity": 150000,
+  "mode": "全工艺",
+  "status": "2026 量产",
+  "startYear": 2026,
+  "note": "与 Subang Smartpolitan 合作",
+  "sourceName": "Motor Fan：中国 OEM 海外工厂一览",
+  "sourceUrl": "https://motor-fan.jp/article/1630683/",
+  "verifiedAt": "2026-11-30",
+  "iso": "ID"
+ }
+]

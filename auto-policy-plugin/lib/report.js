@@ -408,14 +408,16 @@ export function renderReport(analysis, extras = {}) {
         `${consensus.ratingOrgNum ?? '—'} 家`,
         `${consensus.buy ?? 0}/${consensus.add ?? 0}/${consensus.neutral ?? 0}`,
         years.map((item) => `${item.year}E ${Number(item.eps).toFixed(2)}`).join(' · ') || '—',
-        target ? `${target.median} 元（${target.count} 份）` : '—'
+        target
+          ? `${target.median} ${company.ratings?.currency === 'HKD' ? '港元' : '元'}（${target.count} 份）`
+          : '—'
       ])
     }
     if (consensusRows.length > 0) {
       lines.push('### 一致预期与目标价')
       lines.push('')
       table(lines, ['公司', '覆盖机构', '买入/增持/中性', '未来两年 EPS 预期', '目标价中位数'], consensusRows)
-      lines.push('一致预期来自东方财富一致预期数据，目标价取自卖方研报的非空目标价中位数。预测值不是事实，实际业绩可能偏离。〔D-FIN-CONSENSUS〕')
+      lines.push('A 股一致预期来自东方财富，港股来自 etnet 盈利预测页（东方财富研报接口不覆盖港股）；EPS 为人民币元、港股目标价为港元。目标价取卖方研报的非空目标价中位数。预测值不是事实，实际业绩可能偏离。〔D-FIN-CONSENSUS〕')
       lines.push('')
     }
 
