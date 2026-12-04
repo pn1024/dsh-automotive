@@ -788,22 +788,44 @@ export function apply(ctx, config) {
   const tools = buildTools(ctx, config)
   const disposers = tools.map((tool) => ctx.tools.register(tool))
 
-  // The panel in the browser reads the same engine through one read-only route.
-  // Absent in headless runs, so a missing web server must not fail activation.
+  // 面板数据路由。
+  // 关键：宿主启动时 webServer 服务可能还没就绪，此刻 tryGet 返回 undefined。
+  // 早期写法在这里直接 return，导致重启后路由永久不注册（面板报 HTTP 404），
+  // 必须靠「禁用再启用插件」才恢复。现在改为带退避的重试，最多等 60 秒。
   ctx.effect(() => {
-    const webServer = tryGet(ctx, 'webServer')
-    if (!webServer) return () => {}
     const resource = createOverviewResource(config)
     const disposers = []
-    for (const path of OVERVIEW_PATHS) {
-      try {
-        disposers.push(webServer.register({ kind: 'prefix', path, resource }))
-        break
-      } catch {
-        // 该路径被上一代实例占着（重载不回收），换下一个
+    let timer = null
+    let attempts = 0
+    let stopped = false
+
+    const register = () => {
+      if (stopped || disposers.length > 0) return
+      const webServer = tryGet(ctx, 'webServer')
+      if (!webServer) {
+        attempts += 1
+        // 无头运行没有 webServer：重试一段时间后安静放弃，不让插件激活失败
+        if (attempts <= 60) timer = setTimeout(register, 1000)
+        return
       }
+      for (const candidate of OVERVIEW_PATHS) {
+        try {
+          disposers.push(webServer.register({ kind: 'prefix', path: candidate, resource }))
+          return
+        } catch {
+          // 该路径被上一代实例占着（热重载不回收），换下一个候选
+        }
+      }
+      // 所有候选都被占：1 秒后再试一轮
+      attempts += 1
+      if (attempts <= 60) timer = setTimeout(register, 1000)
     }
+
+    register()
+
     return () => {
+      stopped = true
+      if (timer) clearTimeout(timer)
       for (const dispose of disposers) dispose()
     }
   }, 'auto-policy: overview route')
